@@ -1,0 +1,71 @@
+name: New entry
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "Entry type: agenda (upcoming activity), passada (past activity) or entrada (blog post)"
+        required: true
+        type: choice
+        options:
+          - agenda
+          - passada
+          - entrada
+      title:
+        description: "Entry title (the filename is derived from it)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure workflow runs from main
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_NAME" != "main" ]; then
+            echo "::error::Run this workflow from the main branch (selected: $REF_NAME)."
+            exit 1
+          fi
+
+      - name: Create entry file
+        id: create
+        env:
+          ENTRY_TYPE: ${{ inputs.type }}
+          ENTRY_TITLE: ${{ inputs.title }}
+        run: |
+          set -euo pipefail
+          path="$(python3 .github/scripts/new_entry.py "$ENTRY_TYPE" "$ENTRY_TITLE")"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
+      - name: Commit new entry
+        env:
+          ENTRY_TYPE: ${{ inputs.type }}
+          ENTRY_TITLE: ${{ inputs.title }}
+          ENTRY_PATH: ${{ steps.create.outputs.path }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$ENTRY_PATH"
+          git commit -m "New ${ENTRY_TYPE} entry: ${ENTRY_TITLE}"
+          git push
+
+      - name: Link to the new entry
+        env:
+          ENTRY_PATH: ${{ steps.create.outputs.path }}
+        run: |
+          set -euo pipefail
+          base="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          {
+            echo "## New entry created"
+            echo ""
+            echo "- [View file](${base}/blob/${GITHUB_REF_NAME}/${ENTRY_PATH})"
+            echo "- [Edit file](${base}/edit/${GITHUB_REF_NAME}/${ENTRY_PATH})"
+          } >> "$GITHUB_STEP_SUMMARY"
