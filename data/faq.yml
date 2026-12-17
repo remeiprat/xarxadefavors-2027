@@ -1,0 +1,28 @@
+groups:
+  - title: "Sobre la filosofia i els favors"
+    icon: heart
+    items:
+      - question: "Això és un banc de temps o una xarxa d'intercanvi?"
+        answer: "No. A la Xarxa de Favors de Terrassa no comptem hores, no portem registres ni fem intercanvis d'avui per tu, demà per mi. Tota l'ajuda és completament altruista i voluntària: qui ajuda ho fa perquè li ve de gust, i qui rep suport no queda en deute amb ningú."
+      - question: "I si rebo un favor, però ara mateix no tinc temps, salut o habilitats per tornar-lo?"
+        answer: "Cap problema. No hi ha cap obligació de reciprocitat. A la vida hi ha etapes en què podem cuidar i etapes en què necessitem ser cuidats. Acceptar suport amb senzillesa i un somriure ja és una gran contribució a la xarxa."
+      - question: "Hi ha alguna quota o cost per formar-ne part?"
+        answer: "Cap ni un. És una iniciativa veïnal totalment gratuïta i autogestionada sense afany de lucre. Mai ningú et demanarà diners per participar ni per cap favor que es dugui a terme."
+  - title: "Sobre WhatsApp i com participar-hi"
+    icon: whatsapp
+    items:
+      - question: "Com funciona l'entrada? He d'omplir algun formulari?"
+        answer: "No has d'omplir cap formulari ni donar dades bancàries o privades. Només cal clicar a l'enllaç d'invitació de WhatsApp per entrar a la Comunitat oberta. Tan ràpid i senzill com això."
+      - question: "He entrat a la Comunitat de WhatsApp, però només veig el canal d'Avisos. On són els grups?"
+        answer: "Quan entres a una Comunitat de WhatsApp, has de tocar a la part superior sobre el nom de la comunitat. Allà s'obrirà el menú desplegable amb els diferents grups temàtics i podràs afegir-te només a aquells que t'interessin."
+      - question: "Em fa por que el mòbil soni tota l'estona. He d'estar a tots els grups?"
+        answer: "De cap manera. Aquest és el motiu pel qual tenim grups separats. Pots entrar a un sol grup, el que més et convingui, i silenciar les notificacions per consultar els missatges quan tinguis una estona de tranquil·litat."
+  - title: "Sobre confiança, convivència i organització"
+    icon: handshake
+    items:
+      - question: "Em fa una mica de vergonya demanar un favor a persones que encara no conec."
+        answer: "És un sentiment molt comú al principi. T'adonaràs de seguida que el to de la comunitat és càlid, respectuós i sense judicis. Demanar ajuda és normalitzar que tots ens necessitem, i els veïns i veïnes responen amb molta il·lusió."
+      - question: "Com s'evita que algú s'aprofiti de la bona voluntat o trenqui el bon ambient?"
+        answer: "Comptem amb un equip de moderadors veïnals voluntaris que vetllen pel compliment de les normes de convivència. No es permet publicitat comercial, missatges polítics partidistes ni faltes de respecte; qualsevol conducta inadequada comporta l'avís o l'expulsió immediata."
+      - question: "Qui hi ha al darrere de la Xarxa de Favors?"
+        answer: "Som un col·lectiu obert de ciutadans i ciutadanes de Terrassa que treballem amb el suport del Casal de Sant Pere com a entitat paraigües cívica, amb la il·lusió de recuperar els lligams de barri i la solidaritat de proximitat."

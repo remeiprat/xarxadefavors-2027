@@ -1,0 +1,49 @@
+{
+  "title": "Normes de convivència i codi ètic",
+  "eyebrow": "Condicions d'ús de la comunitat",
+  "intro": "La Xarxa de Favors és un espai veïnal altruista. En formar part de la comunitat de WhatsApp i participar-hi, acceptes aquestes normes per cuidar el bon ambient entre totes.",
+  "sections": [
+    {
+      "title": "1. Ajuda 100 % gratuïta, voluntària i sense ànim de lucre",
+      "text": "Tots els favors són gratuïts i voluntaris. Ningú no ha de pagar ni rebre cap compensació econòmica per ajudar. No es permet cap activitat comercial dins la comunitat."
+    },
+    {
+      "title": "2. Sense deute ni obligació de retorn",
+      "text": "No som un banc de temps ni una xarxa d'intercanvi. Qui rep un favor no queda en deute amb ningú. Demanar ajuda és un dret digne, i rebre-la amb un somriure ja és una contribució a la xarxa."
+    },
+    {
+      "title": "3. Cooperació veïnal, no serveis professionals",
+      "text": "La Xarxa és per a petits favors quotidians i suport de proximitat. No substitueix serveis professionals de fontaneria, electricitat, reformes, gestoria, atenció sanitària o cures continuades."
+    },
+    {
+      "title": "4. Protecció de la salut i rigor",
+      "text": "Si un favor implica risc per a la salut o la seguretat, cal valorar-lo amb prudència i derivar-lo a un professional quan calgui. No es poden oferir tractaments, diagnòstics ni cures que requereixin titulació."
+    },
+    {
+      "title": "5. Respecte i gestió privada de discrepàncies",
+      "text": "Tracta les persones amb respecte, paciència i sense judicis. Si sorgeix un problema, parla'n en privat amb la persona implicada o amb l'equip de moderació. No alimentis discussions públiques ni faltis al respecte."
+    },
+    {
+      "title": "6. Privacitat i ús responsable dels contactes",
+      "text": "Comparteix només la informació necessària. No publiquis adreces, telèfons, dades de salut o converses privades sense permís. Els contactes que et facin arribar altres persones són per a aquell favor concret, no per a altres usos."
+    },
+    {
+      "title": "Moderació i conseqüències",
+      "text": "L'equip de moderació veïnal vetlla pel compliment d'aquestes normes. Davant d'una conducta inadequada, pot fer un avís o expulsar la persona de la comunitat. L'objectiu no és castigar, sinó protegir un espai segur i amable per a tothom."
+    }
+  ],
+  "notAllowed": {
+    "title": "Què NO acceptem",
+    "intro": "Per cuidar la comunitat, no es permeten aquestes conductes:",
+    "items": [
+      "Publicitat comercial, vendes o promoció de serveis professionals.",
+      "Missatges polítics partidistes o propaganda electoral.",
+      "Faltes de respecte, insults, amenaces o discriminació.",
+      "Sol·licituds de diners, préstecs o qualsevol transacció econòmica.",
+      "Atenció sanitària o cures professionals continuades.",
+      "Difondre dades privades d'altres persones sense permís.",
+      "Missatges repetitius, spam o cadenes."
+    ]
+  },
+  "contact": "Si tens qualsevol dubte sobre aquestes normes, escriu-nos abans de publicar res."
+}
