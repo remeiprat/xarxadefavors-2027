@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  {{ block "head" . }}{{ partial "head.html" . }}{{ end }}
+</head>
+<body class="page">
+  {{ partial "svg-sprite.html" . }}
+  <a class="skip-link" href="#main">Salta al contingut</a>
+  {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ block "footer" . }}{{ partial "footer.html" . }}{{ end }}
+  {{ partial "community-dialog.html" . }}
+  {{- with resources.Get "js/community-dialog.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+</body>
+</html>

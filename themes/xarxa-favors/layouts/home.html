@@ -1,0 +1,76 @@
+{{ define "title" }}{{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        {{ with .Params.eyebrow }}<span class="eyebrow">{{ partial "icon.html" (dict "name" "sparkle" "class" "icon") }}{{ . }}</span>{{ end }}
+        <h1 class="hero__title">{{ .Params.heroTitle | default site.Title }}</h1>
+        <p class="hero__lead">{{ .Params.heroText }}</p>
+        <div class="hero__actions">
+          {{ with site.Params.whatsappURL }}
+            <a class="button button--whatsapp button--large" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">
+              {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+              <span>{{ $.Params.heroPrimaryLabel | default "Entra a la Comunitat de WhatsApp" }}</span>
+            </a>
+          {{ end }}
+          {{ with .Params.heroSecondaryURL }}
+            <a class="button button--ghost button--large" href="{{ . | relURL }}">{{ $.Params.heroSecondaryLabel | default "Descobreix els valors" }}</a>
+          {{ end }}
+        </div>
+        {{ with .Params.heroNote }}<p class="hero__note">{{ . }}</p>{{ end }}
+      </div>
+
+      {{- $favours := slice -}}
+      {{- range .Params.favourExamples -}}
+        {{- $favours = $favours | append (dict "icon" .icon "title" .title) -}}
+      {{- end -}}
+      <div class="hero__art" data-hero-favours data-favours="{{ printf "%s" ($favours | jsonify) }}">
+        {{ partial "dandelion.html" (dict "class" "hero__mark") }}
+        <ul class="hero__chips" aria-label="Exemples de favors">
+          {{ range first 3 $favours }}
+            <li><span class="hero-chip">{{ partial "icon.html" (dict "name" .icon "class" "icon") }}<span class="hero-chip__label">{{ .title }}</span></span></li>
+          {{ end }}
+        </ul>
+        <p class="visually-hidden" aria-live="polite" data-hero-favours-live></p>
+        <button class="hero__art-toggle" type="button" aria-label="Mostra altres exemples de favors" hidden></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="pillars-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict "eyebrow" "Els nostres pilars" "title" "Una altra manera d'ajudar-nos" "text" "No comptem favors ni hores. Comptem persones que es tenen al costat." "center" true "id" "pillars-title") }}
+      <div class="pillar-grid">
+        {{ range .Params.pillars }}
+          {{ partial "pillar-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--brand" aria-labelledby="steps-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict "eyebrow" "Com funciona" "title" "Tres passes i ja ets a la xarxa" "text" "No hi ha fórmules complicades ni compromisos eterns. Només ganes de participar." "center" true "id" "steps-title") }}
+      <div class="step-grid">
+        {{ range $index, $step := .Params.steps }}
+          {{ partial "step-card.html" (dict "item" $step "index" (add $index 1)) }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--meadow" aria-labelledby="faq-preview-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict "eyebrow" "Dubtes freqüents" "title" "Les preguntes que més ens fan" "text" "Si et queda cap dubte, a la pàgina de preguntes freqüents hi trobaràs respostes clares." "center" true "id" "faq-preview-title") }}
+      {{ partial "faq-preview.html" . }}
+    </div>
+  </section>
+
+  {{ partial "cta.html" (dict "title" .Params.ctaTitle "text" .Params.ctaText) }}
+
+  {{- with resources.Get "js/hero-favours.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+{{ end }}

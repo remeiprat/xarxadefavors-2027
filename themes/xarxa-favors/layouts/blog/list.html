@@ -1,0 +1,77 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  {{- $agenda := where site.RegularPages "Type" "agenda" -}}
+  {{- $upcoming := sort $agenda "Params.eventDate" "asc" -}}
+  {{- $agendaPreview := first 3 $upcoming -}}
+  {{- $passades := where site.RegularPages "Type" "passades" -}}
+  {{- $passades = sort $passades "Params.eventDate" "desc" -}}
+  {{- $passadesPreview := first 3 $passades -}}
+  {{- $posts := where site.RegularPages "Type" "entrades" -}}
+  {{- $posts = $posts.ByDate.Reverse -}}
+  {{- $postPreview := first 3 $posts -}}
+
+  <section class="section section--tight">
+    <div class="container">
+      {{ partial "blog-tabs.html" . }}
+
+      <div class="blog-preview" aria-labelledby="hub-agenda-title">
+        <div class="blog-preview__head">
+          <h2 id="hub-agenda-title">Properes activitats</h2>
+          <a class="blog-preview__all" href="{{ "/blog/agenda/" | relURL }}">Veure tota l'agenda {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
+        </div>
+        {{ if $agendaPreview }}
+          <div class="event-list">
+            {{ range $agendaPreview }}
+              {{ partial "event-card.html" . }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="empty-state">
+            <p>Encara no hi ha activitats properes. Consulta l'agenda completa o els grups de WhatsApp.</p>
+          </div>
+        {{ end }}
+      </div>
+
+      <div class="blog-preview" aria-labelledby="hub-passades-title">
+        <div class="blog-preview__head">
+          <h2 id="hub-passades-title">Activitats passades</h2>
+          <a class="blog-preview__all" href="{{ "/blog/passades/" | relURL }}">Veure totes les activitats passades {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
+        </div>
+        {{ if $passadesPreview }}
+          <div class="event-list">
+            {{ range $passadesPreview }}
+              {{ partial "event-card.html" . }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="empty-state">
+            <p>Encara no hi ha activitats passades.</p>
+          </div>
+        {{ end }}
+      </div>
+
+      <div class="blog-preview" aria-labelledby="hub-posts-title">
+        <div class="blog-preview__head">
+          <h2 id="hub-posts-title">Temes d'interès</h2>
+          <a class="blog-preview__all" href="{{ "/blog/entrades/" | relURL }}">Veure tots els temes d'interès {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
+        </div>
+        {{ if $postPreview }}
+          <div class="post-grid">
+            {{ range $postPreview }}
+              {{ partial "post-card.html" . }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="empty-state">
+            <p>Encara no hi ha temes publicats. Torna aviat per llegir les properes idees i cròniques.</p>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova.") }}
+{{ end }}

@@ -1,0 +1,15 @@
+{{ define "title" }}Pàgina no trobada · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Error 404</span>
+      <h1>Aquesta llavor ha volat massa lluny</h1>
+      <p class="page-hero__lead">No hem trobat la pàgina que busques. Potser el camí ha canviat o l'enllaç ja no hi és.</p>
+      <div class="hero__actions">
+        <a class="button button--primary button--large" href="{{ "/" | relURL }}">Torna a l'inici</a>
+        <a class="button button--ghost button--large" href="{{ "/faq/" | relURL }}">Consulta les preguntes freqüents</a>
+      </div>
+    </div>
+  </section>
+{{ end }}

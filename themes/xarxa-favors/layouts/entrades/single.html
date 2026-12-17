@@ -1,0 +1,27 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  <article class="article">
+    <div class="container">
+      <a class="back-link" href="{{ "/blog/entrades/" | relURL }}">
+        {{ partial "icon.html" (dict "name" "arrow-left" "class" "icon") }}
+        <span>Tornar a Temes d'interès</span>
+      </a>
+      <header class="article__header">
+        <h1>{{ .Title }}</h1>
+        <ul class="article__meta">
+          <li>
+            {{ partial "icon.html" (dict "name" "calendar" "class" "icon") }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "format" "long") }}</time>
+          </li>
+        </ul>
+        {{ with .Params.summary }}<p class="article__lead">{{ . }}</p>{{ end }}
+      </header>
+      <div class="prose article__body">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+
+  {{ partial "cta.html" (dict "title" "Vols compartir una història o una idea?" "text" "Escriu-nos si tens una crònica, una idea o una experiència que vulguis explicar a Temes d'interès.") }}
+{{ end }}

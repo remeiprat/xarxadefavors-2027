@@ -1,0 +1,17 @@
+{{- $groups := hugo.Data.faq.groups -}}
+<div class="faq-preview">
+  {{ range first 2 $groups }}
+    {{ range first 2 .items }}
+      <article class="card faq-preview__item">
+        <h3>{{ .question }}</h3>
+        <p>{{ .answer }}</p>
+      </article>
+    {{ end }}
+  {{ end }}
+</div>
+<div class="faq-preview__more">
+  <a class="button button--ghost" href="{{ "/faq/" | relURL }}">
+    <span>Veure totes les preguntes</span>
+    {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+  </a>
+</div>

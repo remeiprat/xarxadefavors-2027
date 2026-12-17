@@ -1,0 +1,104 @@
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/google-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/google-sans-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/google-sans-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Quattrocento Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/quattrocento-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Quattrocento Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/quattrocento-sans-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Quattrocento Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/quattrocento-sans-700.woff2") format("woff2");
+}
+
+:root {
+  --paper: #fcf7ef;
+  --card: #fefbf9;
+  --ink: #2c2b2a;
+  --ink-70: #6a6865;
+  --line: #ddd8d1;
+
+  --brand: #3cbee1;
+  --brand-70: #76cfe5;
+  --brand-40: #afe0e9;
+  --brand-15: #dfeeed;
+  --brand-deep: #3899b3;
+  --brand-text: #1f6f80;
+
+  --sun: #f5c942;
+  --sun-70: #f7d776;
+  --sun-40: #f9e5aa;
+  --sun-15: #fbf0d5;
+
+  --meadow: #67be93;
+  --meadow-70: #94cfaf;
+  --meadow-40: #c0e0ca;
+  --meadow-15: #e6eee1;
+
+  --error: #b31b25;
+  --error-15: #f1d6d1;
+  --whatsapp: #25d366;
+
+  --font-heading: "Google Sans", system-ui, sans-serif;
+  --font-body: "Quattrocento Sans", Georgia, serif;
+
+  --container: 1120px;
+  --gutter: 1.25rem;
+
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 4px 18px rgb(44 43 42 / 0.06);
+  --shadow: 0 16px 48px rgb(44 43 42 / 0.09);
+  --transition: 180ms ease;
+}
+
+@media (min-width: 700px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --gutter: 3rem;
+  }
+}

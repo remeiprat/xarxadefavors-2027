@@ -1,0 +1,5 @@
+<div class="section-heading{{ if .center }} section-heading--center{{ end }}">
+  {{ with .eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+  {{ with .title }}<h2{{ with $.id }} id="{{ . }}"{{ end }}>{{ . }}</h2>{{ end }}
+  {{ with .text }}<p>{{ . }}</p>{{ end }}
+</div>

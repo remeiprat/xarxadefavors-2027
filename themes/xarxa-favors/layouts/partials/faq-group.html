@@ -1,0 +1,18 @@
+<section class="faq-group">
+  <h2>
+    <span class="icon-badge">
+      {{ partial "icon.html" (dict "name" (.group.icon | default "heart") "class" "icon") }}
+    </span>
+    {{ .group.title }}
+  </h2>
+  <div class="faq-list">
+    {{ range .group.items }}
+      <details class="faq-item">
+        <summary>{{ .question }}</summary>
+        <div class="faq-item__body">
+          <p>{{ .answer }}</p>
+        </div>
+      </details>
+    {{ end }}
+  </div>
+</section>

@@ -1,0 +1,22 @@
+{{- if not .date -}}{{ return "" }}{{- end -}}
+{{- $format := .format | default "short" -}}
+{{- $d := time.AsTime .date -}}
+{{- $monthsShort := slice "" "gen." "febr." "març" "abr." "maig" "juny" "jul." "ag." "set." "oct." "nov." "des." -}}
+{{- $monthsLong := slice "" "gener" "febrer" "març" "abril" "maig" "juny" "juliol" "agost" "setembre" "octubre" "novembre" "desembre" -}}
+{{- $weekdays := slice "diumenge" "dilluns" "dimarts" "dimecres" "dijous" "divendres" "dissabte" -}}
+{{- $month := int ($d.Format "1") -}}
+{{- if eq $format "iso" -}}
+  {{- return $d.Format "2006-01-02" -}}
+{{- else if eq $format "day" -}}
+  {{- return $d.Format "2" -}}
+{{- else if eq $format "month" -}}
+  {{- return index $monthsShort $month -}}
+{{- else if eq $format "month-long" -}}
+  {{- return index $monthsLong $month -}}
+{{- else if eq $format "weekday" -}}
+  {{- return index $weekdays (int $d.Weekday) -}}
+{{- else if eq $format "long" -}}
+  {{- return printf "%d de %s de %d" $d.Day (index $monthsLong $month) $d.Year -}}
+{{- else -}}
+  {{- return printf "%d %s %d" $d.Day (index $monthsShort $month) $d.Year -}}
+{{- end -}}

@@ -1,0 +1,52 @@
+{{ define "title" }}{{ hugo.Data.normes.title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ $norms := hugo.Data.normes }}
+  <header class="page-hero">
+    <div class="container">
+      {{ with $norms.eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+      <h1>{{ $norms.title }}</h1>
+      {{ with $norms.intro }}<p class="page-hero__lead">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="prose">
+        {{ range $norms.sections }}
+          <h2>{{ .title }}</h2>
+          <p>{{ .text }}</p>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{ with $norms.notAllowed }}
+    <section class="section section--tight">
+      <div class="container">
+        <div class="not-allowed">
+          <h2>
+            {{ partial "icon.html" (dict "name" "shield" "class" "icon") }}
+            {{ .title }}
+          </h2>
+          <p>{{ .intro }}</p>
+          <ul>
+            {{ range .items }}
+              <li>{{ . }}</li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with $norms.contact }}
+    <section class="section section--tight">
+      <div class="container">
+        <p class="page-hero__lead">{{ . }}</p>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ partial "cta.html" (dict "title" "Vols formar part d'un espai de favors amb cura?" "text" "Entra a la comunitat i llegeix les normes amb calma. Si tens qualsevol dubte, escriu-nos.") }}
+{{ end }}

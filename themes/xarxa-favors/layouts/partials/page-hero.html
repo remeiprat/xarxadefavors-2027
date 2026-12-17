@@ -1,0 +1,7 @@
+<header class="page-hero">
+  <div class="container">
+    {{ with .Params.eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro }}<p class="page-hero__lead">{{ . }}</p>{{ end }}
+  </div>
+</header>

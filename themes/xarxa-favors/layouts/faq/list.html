@@ -1,0 +1,46 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="faq-groups">
+        {{ range hugo.Data.faq.groups }}
+          {{ partial "faq-group.html" (dict "group" .) }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--brand" aria-labelledby="contact-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict "title" .Params.contactTitle "text" .Params.contactText "center" true "id" "contact-title") }}
+      <div class="contact-grid">
+        <article class="card contact-card">
+          <span class="icon-badge">
+            {{ partial "icon.html" (dict "name" "mail" "class" "icon") }}
+          </span>
+          <h2>Escriu-nos per correu electrònic</h2>
+          <p>Per a qualsevol consulta, proposta d'entitat o si necessites ajuda detallada per entrar als grups de WhatsApp.</p>
+          {{ with site.Params.email }}
+            <a class="button button--primary" href="mailto:{{ . }}">{{ . }}</a>
+          {{ end }}
+        </article>
+        <article class="card contact-card">
+          <span class="icon-badge icon-badge--meadow">
+            {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+          </span>
+          <h2>Entra directament a la Comunitat</h2>
+          <p>Si ja ho tens clar, uneix-te a la Comunitat de WhatsApp i tria els grups al teu ritme. També ens pots venir a saludar a la propera trobada.</p>
+          {{ with site.Params.whatsappURL }}
+            <a class="button button--whatsapp" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">
+              {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+              <span>Entra a la Comunitat de WhatsApp</span>
+            </a>
+          {{ end }}
+        </article>
+      </div>
+    </div>
+  </section>
+{{ end }}

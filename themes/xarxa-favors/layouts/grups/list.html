@@ -1,0 +1,24 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight" aria-labelledby="grups-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict "eyebrow" "Grups de WhatsApp" "title" "Tria el grup que et vingui de gust" "text" "Cada grup és un espai independent: pots entrar-hi, silenciar-lo o sortir-ne quan vulguis." "center" true "id" "grups-title") }}
+      <div class="groups-grid">
+        {{ range .Params.groups }}
+          <article class="card group-card">
+            <span class="icon-badge">
+              {{ partial "icon.html" (dict "name" (.icon | default "users") "class" "icon") }}
+            </span>
+            <h3>{{ .name }}</h3>
+            <p>{{ .description }}</p>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{ partial "cta.html" (dict "title" "Vols entrar a la comunitat?" "text" "Uneix-te a la Comunitat de WhatsApp i tria els grups que t'interessin. Sempre pots començar per un sol grup i participar-hi al teu ritme.") }}
+{{ end }}

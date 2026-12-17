@@ -1,0 +1,40 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  {{ with .Params.values }}
+    <section class="section section--tight" aria-labelledby="valors-title">
+      <div class="container">
+        {{ partial "section-heading.html" (dict "eyebrow" "Els cinc valors" "title" "Allò que no és negociable" "text" "No són paraules boniques per penjar a la paret: són la manera com ens tractem i com ens organitzem." "center" true "id" "valors-title") }}
+        <div class="value-grid">
+          {{ range . }}
+            {{ partial "value-card.html" . }}
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+
+  {{ with .Params.manifestTitle }}
+    <section class="section">
+      <div class="container">
+        <div class="manifest">
+          <span class="eyebrow">Manifest</span>
+          <h2>{{ . }}</h2>
+          {{ with $.Params.manifestText }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ partial "cta.html" (dict "title" "T'identifiques amb aquesta manera de fer barri?" "text" "Entra a la comunitat i participa al teu ritme. Sempre hi ha lloc per a una mà més.") }}
+{{ end }}

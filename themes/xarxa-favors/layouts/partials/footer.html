@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  {{ partial "dandelion.html" (dict "class" "site-footer__mark") }}
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-brand site-brand--footer" href="{{ "/" | relURL }}" aria-label="Xarxa de Favors de Terrassa — Inici">
+        {{ partial "logo.html" (dict "variant" "white" "class" "site-brand__logo" "alt" "") }}
+      </a>
+      <p class="site-footer__tagline">Una xarxa de veïns que s’ajuden, de favor a favor.</p>
+    </div>
+
+    <nav class="site-footer__links" aria-label="Enllaços del peu">
+      {{ range site.Menus.main }}
+        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+      {{ end }}
+    </nav>
+
+    <div class="site-footer__contact">
+      {{ with site.Params.whatsappURL }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" data-community-link>
+          {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+          <span>Comunitat de WhatsApp</span>
+        </a>
+      {{ end }}
+      {{ with site.Params.email }}
+        <a href="mailto:{{ . }}">
+          {{ partial "icon.html" (dict "name" "mail" "class" "icon") }}
+          <span>{{ . }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {{ now.Year }} Xarxa de Favors de Terrassa</p>
+    <p>Fet amb cura, de veí a veí.</p>
+  </div>
+</footer>

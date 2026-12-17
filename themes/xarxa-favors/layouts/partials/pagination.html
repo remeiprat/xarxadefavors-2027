@@ -1,0 +1,15 @@
+{{- with . -}}
+  {{- if gt .TotalPages 1 -}}
+    <nav class="pagination" aria-label="Paginació">
+      {{ with .Prev }}
+        <a class="pagination__link" href="{{ .URL }}" rel="prev">Anterior</a>
+      {{ end }}
+      {{ range .Pagers }}
+        <a class="pagination__link" href="{{ .URL }}"{{ if eq .PageNumber $.PageNumber }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+      {{ end }}
+      {{ with .Next }}
+        <a class="pagination__link" href="{{ .URL }}" rel="next">Següent</a>
+      {{ end }}
+    </nav>
+  {{- end -}}
+{{- end -}}

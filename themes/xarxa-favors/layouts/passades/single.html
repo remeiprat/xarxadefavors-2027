@@ -1,0 +1,22 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  <article class="article">
+    <div class="container">
+      <a class="back-link" href="{{ "/blog/passades/" | relURL }}">
+        {{ partial "icon.html" (dict "name" "arrow-left" "class" "icon") }}
+        <span>Tornar a les activitats passades</span>
+      </a>
+      <header class="article__header">
+        <h1>{{ .Title }}</h1>
+        {{ partial "event-details.html" . }}
+        {{ with .Params.summary }}<p class="article__lead">{{ . }}</p>{{ end }}
+      </header>
+      <div class="prose article__body">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+
+  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova.") }}
+{{ end }}

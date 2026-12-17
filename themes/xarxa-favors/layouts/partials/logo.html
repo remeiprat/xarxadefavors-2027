@@ -1,0 +1,4 @@
+{{- $variant := .variant | default "color" -}}
+{{- $alt := .alt | default site.Title -}}
+{{- $file := printf "brand/logo-%s-horizontal.svg" $variant -}}
+<img class="brand-logo {{ .class }}" src="{{ $file | relURL }}" alt="{{ $alt }}" width="855" height="272">

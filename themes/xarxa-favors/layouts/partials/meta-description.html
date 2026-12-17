@@ -1,0 +1,3 @@
+{{- $description := .Description | default .Params.description | default .Params.summary | default .Params.intro | default .Summary | default site.Params.description | plainify | htmlUnescape -}}
+{{- $description = replaceRE `\s+` " " $description | strings.TrimSpace -}}
+{{- return (truncate 155 $description) -}}

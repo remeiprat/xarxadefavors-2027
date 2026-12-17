@@ -1,0 +1,7 @@
+<article class="card value-card">
+  <span class="icon-badge icon-badge--meadow">
+    {{ partial "icon.html" (dict "name" (.icon | default "heart") "class" "icon") }}
+  </span>
+  <h3>{{ .title }}</h3>
+  <p>{{ .text }}</p>
+</article>

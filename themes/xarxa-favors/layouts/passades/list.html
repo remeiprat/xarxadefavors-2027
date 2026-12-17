@@ -1,0 +1,30 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight">
+    <div class="container">
+      {{ partial "blog-tabs.html" . }}
+
+      {{- $past := sort .Pages "Params.eventDate" "desc" -}}
+
+      <div class="agenda-group agenda-group--past" aria-labelledby="past-title">
+        <h2 id="past-title">Activitats passades</h2>
+        {{ if $past }}
+          <div class="event-list">
+            {{ range $past }}
+              {{ partial "event-card.html" . }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="empty-state">
+            <p>Encara no hi ha activitats passades.</p>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova.") }}
+{{ end }}

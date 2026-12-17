@@ -1,0 +1,17 @@
+{{- $date := .Params.eventDate | default .Date -}}
+<div class="event-details">
+  {{ with .Params.category }}<span class="chip">{{ . }}</span>{{ end }}
+  {{ if eq .Type "passades" }}<span class="past-badge">Ja ha passat</span>{{ end }}
+  <ul class="event-meta">
+    <li>
+      {{ partial "icon.html" (dict "name" "calendar" "class" "icon") }}
+      <time datetime="{{ partial "date.html" (dict "date" $date "format" "iso") }}">{{ partial "date.html" (dict "date" $date "format" "long") }}</time>
+    </li>
+    {{ with .Params.eventTime }}
+      <li>{{ partial "icon.html" (dict "name" "clock" "class" "icon") }}<span>{{ . }}</span></li>
+    {{ end }}
+    {{ with .Params.location }}
+      <li>{{ partial "icon.html" (dict "name" "pin" "class" "icon") }}<span>{{ . }}</span></li>
+    {{ end }}
+  </ul>
+</div>

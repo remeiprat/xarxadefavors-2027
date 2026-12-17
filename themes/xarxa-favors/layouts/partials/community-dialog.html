@@ -1,0 +1,49 @@
+{{ $norms := hugo.Data.normes }}
+{{ with site.Params.whatsappURL }}
+<dialog id="community-dialog" class="community-dialog" data-community-dialog aria-labelledby="community-dialog-title" aria-describedby="community-dialog-intro">
+  <div class="community-dialog__panel">
+    <header class="community-dialog__header">
+      <h2 id="community-dialog-title">{{ $norms.title }}</h2>
+      <button class="community-dialog__close" type="button" data-community-close aria-label="Tanca les normes">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="community-dialog__scroll" data-community-scroll tabindex="0" role="region" aria-labelledby="community-dialog-title">
+      <div data-community-content>
+      <p id="community-dialog-intro" class="community-dialog__intro">{{ $norms.intro }}</p>
+      {{ range $norms.sections }}
+        <section class="community-dialog__section">
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </section>
+      {{ end }}
+      {{ with $norms.notAllowed }}
+        <section class="community-dialog__section community-dialog__section--warning">
+          <h4>{{ .title }}</h4>
+          <p>{{ .intro }}</p>
+          <ul>
+            {{ range .items }}
+              <li>{{ . }}</li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+      <p class="community-dialog__contact">{{ $norms.contact }}</p>
+      </div>
+    </div>
+
+    <div class="community-dialog__footer">
+      <p class="community-dialog__status" data-community-status aria-live="polite">Llegeix les normes fins al final per poder-les acceptar.</p>
+      <label class="community-dialog__accept">
+        <input type="checkbox" data-community-accept disabled>
+        <span>He llegit i accepto les normes</span>
+      </label>
+      <a class="button button--whatsapp button--large community-dialog__join" href="{{ . }}" target="_blank" rel="noopener noreferrer" data-community-join aria-disabled="true">
+        {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+        <span>Entra a la Comunitat de WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</dialog>
+{{ end }}

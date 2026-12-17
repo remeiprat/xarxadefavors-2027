@@ -1,0 +1,27 @@
+{{- $date := .Params.eventDate | default .Date -}}
+<article class="card event-card">
+  <div class="event-card__date" aria-hidden="true">
+    <span class="event-card__day">{{ partial "date.html" (dict "date" $date "format" "day") }}</span>
+    <span class="event-card__month">{{ partial "date.html" (dict "date" $date "format" "month") }}</span>
+  </div>
+  <div class="event-card__body">
+    <div class="event-card__labels">
+      {{ with .Params.category }}<span class="chip">{{ . }}</span>{{ end }}
+      {{ if eq .Type "passades" }}<span class="past-badge">Ja ha passat</span>{{ end }}
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.summary }}<p class="event-card__summary">{{ . }}</p>{{ end }}
+    <ul class="event-meta">
+      <li>
+        {{ partial "icon.html" (dict "name" "calendar" "class" "icon") }}
+        <time datetime="{{ partial "date.html" (dict "date" $date "format" "iso") }}">{{ partial "date.html" (dict "date" $date "format" "long") }}</time>
+      </li>
+      {{ with .Params.eventTime }}
+        <li>{{ partial "icon.html" (dict "name" "clock" "class" "icon") }}<span>{{ . }}</span></li>
+      {{ end }}
+      {{ with .Params.location }}
+        <li>{{ partial "icon.html" (dict "name" "pin" "class" "icon") }}<span>{{ . }}</span></li>
+      {{ end }}
+    </ul>
+  </div>
+</article>

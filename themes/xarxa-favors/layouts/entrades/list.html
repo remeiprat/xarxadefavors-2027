@@ -1,0 +1,26 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight">
+    <div class="container">
+      {{ partial "blog-tabs.html" . }}
+      {{ $paginator := .Paginate .Pages }}
+      {{ if $paginator.Pages }}
+        <div class="post-grid">
+          {{ range $paginator.Pages }}
+            {{ partial "post-card.html" . }}
+          {{ end }}
+        </div>
+        {{ partial "pagination.html" $paginator }}
+      {{ else }}
+        <div class="empty-state">
+          <p>Encara no hi ha temes publicats. Torna aviat per llegir les properes idees i cròniques.</p>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+
+  {{ partial "cta.html" (dict "title" "Vols compartir una història o una idea?" "text" "Escriu-nos si tens una crònica, una idea o una experiència que vulguis explicar a Temes d'interès.") }}
+{{ end }}

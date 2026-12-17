@@ -1,0 +1,147 @@
+(function () {
+  var dialog = document.querySelector("[data-community-dialog]");
+  if (!dialog || typeof dialog.showModal !== "function") {
+    return;
+  }
+
+  var scrollArea = dialog.querySelector("[data-community-scroll]");
+  var content = dialog.querySelector("[data-community-content]");
+  var accept = dialog.querySelector("[data-community-accept]");
+  var join = dialog.querySelector("[data-community-join]");
+  var close = dialog.querySelector("[data-community-close]");
+  var status = dialog.querySelector("[data-community-status]");
+  if (!scrollArea || !accept || !join || !close || !status) {
+    return;
+  }
+
+  var joinURL = join.getAttribute("href");
+  if (!joinURL) {
+    return;
+  }
+
+  var initialStatus = status.textContent;
+  var readyStatus = "Ja pots acceptar les normes.";
+  var acceptedStatus = "Normes acceptades. Ja pots entrar a la Comunitat de WhatsApp.";
+  var uncheckedStatus = "Marca la casella per acceptar les normes.";
+  var activeTrigger = null;
+
+  function lockJoin() {
+    join.removeAttribute("href");
+    join.setAttribute("aria-disabled", "true");
+    join.setAttribute("tabindex", "-1");
+  }
+
+  function unlockJoin() {
+    join.setAttribute("href", joinURL);
+    join.removeAttribute("aria-disabled");
+    join.removeAttribute("tabindex");
+  }
+
+  function reset() {
+    scrollArea.scrollTop = 0;
+    accept.checked = false;
+    accept.disabled = true;
+    lockJoin();
+    status.textContent = initialStatus;
+  }
+
+  function atEnd() {
+    return scrollArea.scrollHeight - scrollArea.scrollTop - scrollArea.clientHeight <= 2;
+  }
+
+  function checkScrollable(relock) {
+    if (!dialog.open || accept.checked) {
+      return;
+    }
+    if (atEnd()) {
+      if (accept.disabled) {
+        accept.disabled = false;
+        status.textContent = readyStatus;
+      }
+    } else if (relock) {
+      accept.disabled = true;
+      status.textContent = initialStatus;
+    }
+  }
+
+  function openDialog(trigger) {
+    activeTrigger = trigger;
+    dialog.showModal();
+    reset();
+    scrollArea.focus({ preventScroll: true });
+    window.requestAnimationFrame(function () {
+      checkScrollable(true);
+    });
+  }
+
+  reset();
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var trigger = target && target.closest ? target.closest("[data-community-link]") : null;
+    if (!trigger) {
+      return;
+    }
+    event.preventDefault();
+    openDialog(trigger);
+  });
+
+  document.addEventListener("auxclick", function (event) {
+    var target = event.target;
+    var trigger = target && target.closest ? target.closest("[data-community-link]") : null;
+    if (!trigger) {
+      return;
+    }
+    event.preventDefault();
+  });
+
+  scrollArea.addEventListener("scroll", function () {
+    checkScrollable(false);
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    checkScrollable(true);
+  });
+
+  if (typeof window.ResizeObserver === "function") {
+    var observer = new window.ResizeObserver(function () {
+      checkScrollable(true);
+    });
+    observer.observe(scrollArea);
+    if (content) {
+      observer.observe(content);
+    }
+  }
+
+  accept.addEventListener("change", function () {
+    if (accept.checked) {
+      unlockJoin();
+      status.textContent = acceptedStatus;
+    } else {
+      lockJoin();
+      if (atEnd()) {
+        status.textContent = uncheckedStatus;
+      } else {
+        accept.disabled = true;
+        status.textContent = initialStatus;
+      }
+    }
+  });
+
+  close.addEventListener("click", function () {
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener("close", function () {
+    reset();
+    if (activeTrigger) {
+      activeTrigger.focus();
+      activeTrigger = null;
+    }
+  });
+})();

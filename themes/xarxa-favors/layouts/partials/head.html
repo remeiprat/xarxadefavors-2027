@@ -1,0 +1,39 @@
+{{- $description := partial "meta-description.html" . -}}
+{{- $title := .Title | default site.Title -}}
+<meta name="description" content="{{ $description }}">
+<meta name="theme-color" content="#FCF7EF">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "brand/favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "brand/apple-touch-icon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/google-sans-500.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/quattrocento-sans-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:type" content="{{ if eq .Type "entrades" }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with site.Params.ogImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- with site.Params.ogImage }}
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{- end }}
+
+{{- $cssFiles := slice "css/00-tokens.css" "css/10-base.css" "css/20-layout.css" "css/30-components.css" "css/40-pages.css" "css/90-print.css" -}}
+{{- $styles := slice -}}
+{{- range $cssFiles -}}
+  {{- with resources.Get . -}}{{- $styles = $styles | append . -}}{{- end -}}
+{{- end -}}
+{{- with $styles -}}
+  {{- $bundle := . | resources.Concat "css/main.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}">
+{{- end -}}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{ partial "jsonld.html" . }}

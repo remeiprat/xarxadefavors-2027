@@ -1,0 +1,12 @@
+{{- $summary := .Params.summary | default (.Summary | plainify) -}}
+<article class="card post-card">
+  <p class="post-card__meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "format" "short") }}</time>
+  </p>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with $summary }}<p>{{ . }}</p>{{ end }}
+  <a class="post-card__link" href="{{ .RelPermalink }}">
+    <span>Llegeix l'entrada</span>
+    {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+  </a>
+</article>

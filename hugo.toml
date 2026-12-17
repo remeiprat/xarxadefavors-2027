@@ -1,0 +1,46 @@
+baseURL = 'https://example.org/'
+locale = 'ca-ES'
+defaultContentLanguage = 'ca'
+title = 'Xarxa de Favors de Terrassa'
+theme = 'xarxa-favors'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+
+[pagination]
+  pagerSize = 9
+
+[params]
+  description = "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer barri a Terrassa."
+  whatsappURL = 'https://chat.whatsapp.com/GekxmhnIVbIJYywhRTPf0N'
+  email = 'xarxadefavors@gmail.com'
+  ogImage = '/brand/og-image.jpg'
+
+[[menus.main]]
+  name = 'Inici'
+  url = '/'
+  weight = 10
+
+[[menus.main]]
+  name = 'Valors'
+  url = '/valors/'
+  weight = 20
+
+[[menus.main]]
+  name = 'Grups'
+  url = '/grups/'
+  weight = 25
+
+[[menus.main]]
+  name = 'FAQ'
+  url = '/faq/'
+  weight = 30
+
+[[menus.main]]
+  name = 'Normes'
+  url = '/normes/'
+  weight = 40
+
+[[menus.main]]
+  name = 'Blog'
+  url = '/blog/'
+  weight = 50

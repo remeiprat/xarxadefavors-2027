@@ -1,0 +1,36 @@
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .blog-tabs,
+  .cta-band,
+  .pagination {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 12pt;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .prose {
+    max-width: none;
+  }
+
+  .article,
+  .page-hero,
+  .section {
+    padding-block: 0;
+  }
+}
