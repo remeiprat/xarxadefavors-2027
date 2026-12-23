@@ -1,13 +1,13 @@
 <section class="cta-band">
   <div class="container">
-    <div class="cta-band__inner">
+    <div class="cta-band__inner{{ if .extraAction }} cta-band__inner--stacked{{ end }}">
       <div>
         <h2>{{ .title | default "T'hi sumes? Aquí tothom hi té un lloc" }}</h2>
         <p>{{ .text | default "Entra a la comunitat, mira els grups amb calma i participa al teu ritme. Si tens qualsevol dubte, escriu-nos." }}</p>
       </div>
       <div class="cta-band__actions">
         {{ with .extraAction }}
-          <a class="button button--primary button--large" href="{{ .url | relURL }}">
+          <a class="button button--primary button--large" href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">
             {{ with .icon }}{{ partial "icon.html" (dict "name" . "class" "icon") }}{{ end }}
             <span>{{ .label }}</span>
           </a>
