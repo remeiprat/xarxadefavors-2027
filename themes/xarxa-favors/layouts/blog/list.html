@@ -3,34 +3,16 @@
 {{ define "main" }}
   {{ partial "page-hero.html" . }}
 
-  {{- $passades := where site.RegularPages "Type" "passades" -}}
-  {{- $passades = sort $passades "Params.eventDate" "desc" -}}
-  {{- $passadesPreview := first 3 $passades -}}
   {{- $posts := where site.RegularPages "Type" "entrades" -}}
   {{- $posts = $posts.ByDate.Reverse -}}
   {{- $postPreview := first 3 $posts -}}
+  {{- $passades := where site.RegularPages "Type" "passades" -}}
+  {{- $passades = sort $passades "Params.eventDate" "desc" -}}
+  {{- $passadesPreview := first 3 $passades -}}
 
   <section class="section section--tight">
     <div class="container">
       {{ partial "blog-tabs.html" . }}
-
-      <div class="blog-preview" aria-labelledby="hub-passades-title">
-        <div class="blog-preview__head">
-          <h2 id="hub-passades-title">Activitats passades</h2>
-          <a class="blog-preview__all" href="{{ "/blog/passades/" | relURL }}">Veure totes les activitats passades {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
-        </div>
-        {{ if $passadesPreview }}
-          <div class="event-list">
-            {{ range $passadesPreview }}
-              {{ partial "event-card.html" . }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <div class="empty-state">
-            <p>Encara no hi ha activitats passades.</p>
-          </div>
-        {{ end }}
-      </div>
 
       <div class="blog-preview" aria-labelledby="hub-posts-title">
         <div class="blog-preview__head">
@@ -49,8 +31,30 @@
           </div>
         {{ end }}
       </div>
+
+      <div class="blog-preview" aria-labelledby="hub-passades-title">
+        <div class="blog-preview__head">
+          <h2 id="hub-passades-title">Activitats passades</h2>
+          <a class="blog-preview__all" href="{{ "/blog/passades/" | relURL }}">Veure totes les activitats passades {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
+        </div>
+        {{ if $passadesPreview }}
+          <div class="event-list">
+            {{ range $passadesPreview }}
+              {{ partial "event-card.html" . }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="empty-state">
+            <p>Encara no hi ha activitats passades.</p>
+          </div>
+        {{ end }}
+      </div>
     </div>
   </section>
 
-  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Entra al grup de WhatsApp per assabentar-te de les properes activitats. Sempre hi ha lloc per a una cara nova.") }}
+  {{ partial "cta.html" (dict
+    "title" "T'animes a venir a la propera trobada?"
+    "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova."
+    "extraAction" (dict "label" "Entra a l'agenda de la Xarxa" "url" "/blog/agenda/" "icon" "calendar")
+  ) }}
 {{ end }}
