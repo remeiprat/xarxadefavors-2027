@@ -47,5 +47,5 @@ disableKinds = ['taxonomy', 'term']
 
 [[menus.main]]
   name = 'Agenda'
-  url = 'https://xarxadefavors.cat/xarxadefavors-agenda/agenda.html'
+  url = '/agenda/'
   weight = 60
