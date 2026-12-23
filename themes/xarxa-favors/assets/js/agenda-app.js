@@ -13,18 +13,70 @@
   let calMonth = now.getMonth();
   let toastTimer = null;
 
-  // Utilitats de nom d'usuari (sense comptes ni contrasenyes)
-  function getSavedName() {
-    return (localStorage.getItem('xarxa_nom') || '').trim();
-  }
+  // Estat dels filtres i cercador
+  const filters = {
+    search: '',
+    origin: '', // '' | 'Proposta Xarxa' | 'Agent'
+    hasAttendees: false,
+    mine: false,
+    themes: new Set() // 'xerrades' | 'caminades' | 'musica' | 'exposicions' | 'tallers'
+  };
 
-  function normalizeName(str) {
+  // Patrons de classificació temàtica automàtica (sense accents, en minúscules)
+  const THEME_PATTERNS = {
+    xerrades: /\b(xerrad\w*|conferenci\w*|col.?loqui\w*|presentacio\w*|club de lectura|tertuli\w*|debat\w*|taula rodona|ponenci\w*|recital\w*|poetic\w*|poesia|llibre\w*|literari\w*|dialeg\w*|conversa\w*|cineforum|forum)\b/,
+    caminades: /\b(caminad\w*|caminar|passejad\w*|ruta|rutes|excursio\w*|senderism\w*|muntanya|bici\w*|biciclet\w*|correr|running|marxa\b|sortida a peu|cames i rodes|nordic walking)\b/,
+    musica: /\b(concert\w*|music\w*|coral\w*|cantem|cantada\w*|nadala|nadales|carillo\w*|audicio\w*|sardan\w*|cobla|jazz|orquestr\w*|banda|cor\b|cantautor\w*|canco\w*|guitarra|piano|simfonic\w*|opera|flamenc\w*|jam session)\b/,
+    exposicions: /\b(exposicio\w*|mostra\w*|visita\w*|galeria|fotografic\w*|pintura|escultura|espai expositiu|videomapping|projeccio\w*|cinema|pel.?licula|teatre|espectacle\w*|arts visuals|instal.?lacio|patrimoni|museu\b.*(visita|porta|oberta|exposicio))\b/,
+    tallers: /\b(taller\w*|joc|jocs|cartes|escacs|domino|taula\b.*joc|brodat\w*|tatris|manualitat\w*|creatiu\w*|iniciacio|curs\b|gimkana|bingo|cuina|ceramica|cosir|teixir|ludic\w*|scrabble|trivial)\b/
+  };
+
+  const EXPLICIT_CATEGORY_MAP = [
+    { key: 'xerrades', rx: /xerrad|conferen|lectura|col.?loqui/ },
+    { key: 'caminades', rx: /caminad|passejad|ruta|bici|sender/ },
+    { key: 'musica', rx: /music|concert|coral/ },
+    { key: 'exposicions', rx: /exposic|visita|museu|cinema|teatre/ },
+    { key: 'tallers', rx: /taller|joc/ }
+  ];
+
+  function normalizeText(str) {
     return String(str || '')
       .trim()
       .replace(/\s+/g, ' ')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
+  }
+
+  function detectThemes(act) {
+    const found = new Set();
+
+    // 1) Respectar categoria explícita si el Google Sheet en té una
+    const explicit = normalizeText(act.categoria || act.tematica || '');
+    if (explicit) {
+      EXPLICIT_CATEGORY_MAP.forEach(function (entry) {
+        if (entry.rx.test(explicit)) found.add(entry.key);
+      });
+    }
+
+    // 2) Classificació automàtica sobre títol i descripció (no sobre adreça/lloc per evitar falsos positius)
+    const haystack = normalizeText((act.titol || '') + ' ' + (act.descripcio || ''));
+    Object.keys(THEME_PATTERNS).forEach(function (key) {
+      if (THEME_PATTERNS[key].test(haystack)) {
+        found.add(key);
+      }
+    });
+
+    return found;
+  }
+
+  // Utilitats de nom d'usuari (sense comptes ni contrasenyes)
+  function getSavedName() {
+    return (localStorage.getItem('xarxa_nom') || '').trim();
+  }
+
+  function normalizeName(str) {
+    return normalizeText(str);
   }
 
   function findMySignupName(act, userName) {
@@ -202,6 +254,137 @@
     return 'https://wa.me/?text=' + encodeURIComponent(text);
   }
 
+  // Filtratge combinat (origen + participació + temàtiques + cerca + data)
+  function countActiveFilterChips() {
+    let count = 0;
+    if (filters.origin) count++;
+    if (filters.hasAttendees) count++;
+    if (filters.mine) count++;
+    count += filters.themes.size;
+    return count;
+  }
+
+  function hasAnyFilterOrSearch() {
+    return countActiveFilterChips() > 0 || Boolean(filters.search.trim()) || Boolean(selectedDate);
+  }
+
+  function getFilteredActivities(options) {
+    const opts = options || {};
+    const q = normalizeText(filters.search);
+    const userName = getSavedName();
+
+    return allActivities.filter(function (act) {
+      if (!opts.ignoreDate && selectedDate && act.data !== selectedDate) {
+        return false;
+      }
+
+      if (filters.origin) {
+        const isXarxa = act.origen === 'Proposta Xarxa';
+        if (filters.origin === 'Proposta Xarxa' && !isXarxa) return false;
+        if (filters.origin === 'Agent' && isXarxa) return false;
+      }
+
+      if (filters.hasAttendees && (!act.apuntats || act.apuntats.length === 0)) {
+        return false;
+      }
+
+      if (filters.mine) {
+        if (!userName || !findMySignupName(act, userName)) return false;
+      }
+
+      if (filters.themes.size > 0) {
+        let matchTheme = false;
+        filters.themes.forEach(function (t) {
+          if (act._themes && act._themes.has(t)) matchTheme = true;
+        });
+        if (!matchTheme) return false;
+      }
+
+      if (q) {
+        const words = q.split(' ').filter(Boolean);
+        const searchBlob = act._searchBlob || '';
+        for (let i = 0; i < words.length; i++) {
+          if (searchBlob.indexOf(words[i]) === -1) return false;
+        }
+      }
+
+      return true;
+    });
+  }
+
+  function updateFilterUI() {
+    const chipCount = countActiveFilterChips();
+    const badge = document.getElementById('activeFiltersBadge');
+    const toggleBtn = document.getElementById('toggleFiltersBtn');
+    const clearAllBtn = document.getElementById('clearAllFiltersBtn');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const countEl = document.getElementById('agendaResultsCount');
+
+    if (badge) {
+      badge.textContent = String(chipCount);
+      badge.hidden = chipCount === 0;
+    }
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('has-active', chipCount > 0);
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.hidden = !filters.search;
+    }
+    if (clearAllBtn) {
+      clearAllBtn.hidden = !hasAnyFilterOrSearch();
+    }
+
+    document.querySelectorAll('[data-filter-origin]').forEach(function (btn) {
+      const active = filters.origin === btn.getAttribute('data-filter-origin');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('[data-filter-participation]').forEach(function (btn) {
+      const key = btn.getAttribute('data-filter-participation');
+      const active = Boolean(filters[key]);
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('[data-filter-theme]').forEach(function (btn) {
+      const key = btn.getAttribute('data-filter-theme');
+      const active = filters.themes.has(key);
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (countEl && hasLoadedActivities) {
+      const shown = getFilteredActivities().length;
+      const total = allActivities.length;
+      if (hasAnyFilterOrSearch()) {
+        countEl.textContent = shown + ' de ' + total + (total === 1 ? ' activitat' : ' activitats');
+      } else {
+        countEl.textContent = total === 1 ? '1 activitat propera' : total + ' activitats properes';
+      }
+    }
+  }
+
+  function clearAllFilters() {
+    filters.search = '';
+    filters.origin = '';
+    filters.hasAttendees = false;
+    filters.mine = false;
+    filters.themes.clear();
+    selectedDate = null;
+
+    const searchInput = document.getElementById('agendaSearchInput');
+    if (searchInput) searchInput.value = '';
+    const clearDateBtn = document.getElementById('clearDateBtn');
+    if (clearDateBtn) clearDateBtn.style.display = 'none';
+
+    applyFiltersAndRender();
+  }
+
+  function applyFiltersAndRender() {
+    updateFilterUI();
+    renderCalendar();
+    renderActivities();
+  }
+
   // Carregar activitats des d'Apps Script
   async function loadActivities() {
     const container = document.getElementById('activitiesContainer');
@@ -214,15 +397,26 @@
       const todayISO = toISO(new Date());
       allActivities = (data.activitats || [])
         .map(function (a) {
-          return Object.assign({}, a, {
+          const apuntats = Array.isArray(a.apuntats)
+            ? a.apuntats.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
+            : [];
+          const normalized = Object.assign({}, a, {
             data: normalizeISO(a.data),
             hora: normalizeHora(a.hora),
             hora_fi: extractEndHora(a.hora),
             enllac_font: sanitizeUrl(a.enllac_font),
-            apuntats: Array.isArray(a.apuntats)
-              ? a.apuntats.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
-              : []
+            apuntats: apuntats
           });
+          normalized._themes = detectThemes(normalized);
+          normalized._searchBlob = normalizeText([
+            normalized.titol,
+            normalized.descripcio,
+            normalized.lloc,
+            normalized.adreca_maps,
+            normalized.origen === 'Proposta Xarxa' ? 'proposta xarxa' : 'agenda terrassa',
+            apuntats.join(' ')
+          ].join(' '));
+          return normalized;
         })
         .filter(function (a) { return a.data && a.data >= todayISO; })
         .sort(function (a, b) {
@@ -233,13 +427,13 @@
           return (a.titol || '').localeCompare(b.titol || '', 'ca');
         });
 
-      renderCalendar();
       hasLoadedActivities = true;
-      renderActivities();
+      applyFiltersAndRender();
       renderMyActivities();
     } catch (err) {
-      renderCalendar();
       hasLoadedActivities = true;
+      updateFilterUI();
+      renderCalendar();
       const errMsg = '<div class="empty-state">No s\'han pogut carregar les activitats ara mateix. Torna-ho a provar en uns segons.</div>';
       container.innerHTML = errMsg;
       document.getElementById('myActivitiesContainer').innerHTML = errMsg;
@@ -248,7 +442,7 @@
     }
   }
 
-  // Renderitzar calendari mensual
+  // Renderitzar calendari mensual (sincronitzat amb els filtres actius)
   function renderCalendar() {
     const monthNames = ['Gener', 'Febrer', 'Març', 'Abril', 'Maig', 'Juny', 'Juliol', 'Agost', 'Setembre', 'Octubre', 'Novembre', 'Desembre'];
     document.getElementById('calMonthLabel').textContent = monthNames[calMonth] + ' ' + calYear;
@@ -256,6 +450,7 @@
     const grid = document.getElementById('calGrid');
     grid.innerHTML = '';
 
+    const filteredForCal = getFilteredActivities({ ignoreDate: true });
     const firstDay = new Date(calYear, calMonth, 1);
     const startWeekday = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
@@ -269,7 +464,7 @@
 
     for (let day = 1; day <= daysInMonth; day++) {
       const iso = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      const dayActs = allActivities.filter(function (a) { return a.data === iso; });
+      const dayActs = filteredForCal.filter(function (a) { return a.data === iso; });
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -290,8 +485,7 @@
       btn.addEventListener('click', function () {
         selectedDate = (selectedDate === iso) ? null : iso;
         document.getElementById('clearDateBtn').style.display = selectedDate ? 'inline' : 'none';
-        renderCalendar();
-        renderActivities();
+        applyFiltersAndRender();
       });
       grid.appendChild(btn);
     }
@@ -438,7 +632,7 @@
       localStorage.setItem('xarxa_nom', newName);
       isEditingIdentity = false;
       showToast('Mostrant les activitats de ' + newName);
-      renderActivities();
+      applyFiltersAndRender();
       renderMyActivities();
     });
 
@@ -488,16 +682,19 @@
 
   function renderActivities() {
     const container = document.getElementById('activitiesContainer');
-    const filtered = selectedDate
-      ? allActivities.filter(function (a) { return a.data === selectedDate; })
-      : allActivities;
+    const filtered = getFilteredActivities();
 
     if (filtered.length === 0) {
-      container.innerHTML = '<div class="empty-state">' +
-        (selectedDate
-          ? 'No hi ha activitats programades per a aquest dia.'
-          : 'Encara no hi ha activitats properes. Proposa la primera amb el botó «＋ Proposar activitat»!') +
-        '</div>';
+      if (hasAnyFilterOrSearch()) {
+        container.innerHTML =
+          '<div class="empty-state">' +
+            '<p style="margin-bottom: 1rem;">No s\'ha trobat cap activitat amb aquests filtres' +
+              (selectedDate ? ' el ' + formatDisplayDate(selectedDate) : '') + '.</p>' +
+            '<button type="button" class="button button--primary" data-action="clear-filters">Netejar filtres</button>' +
+          '</div>';
+      } else {
+        container.innerHTML = '<div class="empty-state">Encara no hi ha activitats properes. Proposa la primera amb el botó «＋ Proposar activitat»!</div>';
+      }
       return;
     }
 
@@ -566,9 +763,77 @@
     if (action === 'join') openJoinModal(btn.dataset.id, btn.dataset.titol);
     else if (action === 'leave') desapuntar(btn.dataset.id, btn.dataset.nom, btn);
     else if (action === 'go-agenda') setActiveTab('agenda');
+    else if (action === 'clear-filters') clearAllFilters();
   }
 
-  // Inicialització d'esdeveniments
+  // Estat inicial del panell de filtres (obert a ordinador, plegat a mòbil <= 640px)
+  const filtersPanel = document.getElementById('agendaFiltersPanel');
+  const toggleFiltersBtn = document.getElementById('toggleFiltersBtn');
+  if (filtersPanel && toggleFiltersBtn) {
+    const startCollapsed = window.matchMedia('(max-width: 640px)').matches;
+    if (startCollapsed) {
+      filtersPanel.classList.add('is-collapsed');
+      toggleFiltersBtn.setAttribute('aria-expanded', 'false');
+    }
+    toggleFiltersBtn.addEventListener('click', function () {
+      const collapsed = filtersPanel.classList.toggle('is-collapsed');
+      toggleFiltersBtn.setAttribute('aria-expanded', String(!collapsed));
+    });
+  }
+
+  // Esdeveniments del cercador i xips de filtres
+  const searchInput = document.getElementById('agendaSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      filters.search = searchInput.value;
+      applyFiltersAndRender();
+    });
+  }
+
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener('click', function () {
+      filters.search = '';
+      if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+      applyFiltersAndRender();
+    });
+  }
+
+  const clearAllBtn = document.getElementById('clearAllFiltersBtn');
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', clearAllFilters);
+  }
+
+  document.querySelectorAll('[data-filter-origin]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const val = btn.getAttribute('data-filter-origin');
+      filters.origin = (filters.origin === val) ? '' : val;
+      applyFiltersAndRender();
+    });
+  });
+
+  document.querySelectorAll('[data-filter-participation]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const key = btn.getAttribute('data-filter-participation');
+      const nextVal = !filters[key];
+      if (key === 'mine' && nextVal && !getSavedName()) {
+        showToast('Primer guarda el teu nom a «Les meves activitats» o apunta\'t a una activitat.');
+      }
+      filters[key] = nextVal;
+      applyFiltersAndRender();
+    });
+  });
+
+  document.querySelectorAll('[data-filter-theme]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const key = btn.getAttribute('data-filter-theme');
+      if (filters.themes.has(key)) filters.themes.delete(key);
+      else filters.themes.add(key);
+      applyFiltersAndRender();
+    });
+  });
+
+  // Inicialització d'esdeveniments principals
   document.getElementById('tabAgenda').addEventListener('click', function () { setActiveTab('agenda'); });
   document.getElementById('tabMine').addEventListener('click', function () { setActiveTab('mine'); });
   document.getElementById('activitiesContainer').addEventListener('click', handleActivitiesClick);
@@ -692,8 +957,7 @@
   document.getElementById('clearDateBtn').addEventListener('click', function () {
     selectedDate = null;
     document.getElementById('clearDateBtn').style.display = 'none';
-    renderCalendar();
-    renderActivities();
+    applyFiltersAndRender();
   });
 
   document.querySelectorAll('.agenda-modal-backdrop').forEach(function (bg) {
