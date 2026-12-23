@@ -1,7 +1,9 @@
 {{- $current := .RelPermalink -}}
-{{- $isPassades := hasPrefix $current "/blog/passades" -}}
 {{- $isEntrades := hasPrefix $current "/blog/entrades" -}}
+{{- $isPassades := hasPrefix $current "/blog/passades" -}}
+{{- $isAgenda := hasPrefix $current "/blog/agenda" -}}
 <nav class="blog-tabs" aria-label="Seccions del blog">
-  <a class="blog-tabs__link" href="{{ "/blog/passades/" | relURL }}"{{ if $isPassades }} aria-current="page"{{ end }}>Activitats Passades</a>
   <a class="blog-tabs__link" href="{{ "/blog/entrades/" | relURL }}"{{ if $isEntrades }} aria-current="page"{{ end }}>Temes d'interès</a>
+  <a class="blog-tabs__link" href="{{ "/blog/passades/" | relURL }}"{{ if $isPassades }} aria-current="page"{{ end }}>Activitats passades</a>
+  <a class="blog-tabs__link" href="{{ "/blog/agenda/" | relURL }}"{{ if $isAgenda }} aria-current="page"{{ end }}>Agenda</a>
 </nav>
