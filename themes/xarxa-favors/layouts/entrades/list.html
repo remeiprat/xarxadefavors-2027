@@ -22,5 +22,9 @@
     </div>
   </section>
 
-  {{ partial "cta.html" (dict "title" "Vols compartir una història o una idea?" "text" "Escriu-nos si tens una crònica, una idea o una experiència que vulguis explicar a Temes d'interès.") }}
+  {{ partial "cta.html" (dict
+    "title" "Vols compartir una història o una idea?"
+    "text" "Escriu-nos si tens una crònica, una idea o una experiència que vulguis explicar a Temes d'interès."
+    "hideWhatsapp" true
+  ) }}
 {{ end }}
