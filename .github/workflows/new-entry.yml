@@ -4,11 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: "Entry type: agenda (upcoming activity), passada (past activity) or entrada (blog post)"
+        description: "Entry type: passada (past activity) or entrada (blog post)"
         required: true
         type: choice
         options:
-          - agenda
           - passada
           - entrada
       title:

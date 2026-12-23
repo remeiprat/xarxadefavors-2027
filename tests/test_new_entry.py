@@ -47,25 +47,15 @@ class CreateEntryTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_create_agenda_entry(self):
-        path = self.mod.create_entry(self.root, "agenda", "Trobada de juny", self.today)
-        self.assertEqual(path, self.root / "content/blog/agenda/trobada-de-juny.md")
-        content = path.read_text(encoding="utf-8")
-        self.assertIn('title: "Trobada de juny"', content)
-        self.assertIn("date: 2026-12-16", content)
-        self.assertIn("eventDate: 2026-12-16", content)
-        self.assertIn('eventTime: ""', content)
-        self.assertIn('location: ""', content)
-        self.assertIn('category: ""', content)
-        self.assertIn('summary: ""', content)
-        self.assertIn("reviewNotes: []", content)
-
-    def test_create_passada_uses_agenda_fields(self):
+    def test_create_passada_entry(self):
         path = self.mod.create_entry(self.root, "passada", "Cafè de la Xarxa", self.today)
         self.assertEqual(path, self.root / "content/blog/passades/cafe-de-la-xarxa.md")
         content = path.read_text(encoding="utf-8")
+        self.assertIn('title: "Cafè de la Xarxa"', content)
+        self.assertIn("date: 2026-12-16", content)
         self.assertIn("eventDate: 2026-12-16", content)
         self.assertIn('location: ""', content)
+        self.assertIn("reviewNotes: []", content)
 
     def test_create_entrada_entry(self):
         path = self.mod.create_entry(self.root, "entrada", "Demanar ajuda", self.today)
@@ -79,37 +69,37 @@ class CreateEntryTests(unittest.TestCase):
         self.assertNotIn("eventDate", content)
 
     def test_existing_file_not_overwritten(self):
-        path = self.mod.create_entry(self.root, "agenda", "Trobada de juny", self.today)
+        path = self.mod.create_entry(self.root, "passada", "Trobada de juny", self.today)
         original = path.read_bytes()
         with self.assertRaises(FileExistsError):
-            self.mod.create_entry(self.root, "agenda", "Trobada de juny", self.today)
+            self.mod.create_entry(self.root, "passada", "Trobada de juny", self.today)
         self.assertEqual(path.read_bytes(), original)
 
     def test_existing_file_not_overwritten_when_exists_check_misses_race(self):
-        path = self.mod.create_entry(self.root, "agenda", "Trobada de juny", self.today)
+        path = self.mod.create_entry(self.root, "passada", "Trobada de juny", self.today)
         original = path.read_bytes()
         with mock.patch.object(self.mod.Path, "exists", return_value=False):
             with self.assertRaises(FileExistsError):
-                self.mod.create_entry(self.root, "agenda", "Trobada de juny", date(2027, 1, 1))
+                self.mod.create_entry(self.root, "passada", "Trobada de juny", date(2027, 1, 1))
         self.assertEqual(path.read_bytes(), original)
 
     def test_rejects_overlong_slug(self):
         with self.assertRaises(ValueError):
-            self.mod.create_entry(self.root, "agenda", "a" * 252, self.today)
+            self.mod.create_entry(self.root, "passada", "a" * 252, self.today)
 
     def test_existing_file_error_links_to_existing_file(self):
-        self.mod.create_entry(self.root, "agenda", "Trobada de juny", self.today)
+        self.mod.create_entry(self.root, "passada", "Trobada de juny", self.today)
         env = {
             "GITHUB_REPOSITORY": "xarxa/favors",
             "GITHUB_REF_NAME": "main",
         }
         with mock.patch.dict(os.environ, env, clear=False):
             with self.assertRaises(FileExistsError) as ctx:
-                self.mod.create_entry(self.root, "agenda", "Trobada de juny", self.today)
-        self.assertIn("https://github.com/xarxa/favors/edit/main/content/blog/agenda/trobada-de-juny.md", str(ctx.exception))
+                self.mod.create_entry(self.root, "passada", "Trobada de juny", self.today)
+        self.assertIn("https://github.com/xarxa/favors/edit/main/content/blog/passades/trobada-de-juny.md", str(ctx.exception))
 
     def test_title_with_quotes_is_escaped(self):
-        path = self.mod.create_entry(self.root, "agenda", 'Trobada "gran"', self.today)
+        path = self.mod.create_entry(self.root, "passada", 'Trobada "gran"', self.today)
         content = path.read_text(encoding="utf-8")
         self.assertIn('title: "Trobada \\"gran\\""', content)
 
@@ -120,15 +110,19 @@ class CreateEntryTests(unittest.TestCase):
 
     def test_rejects_blank_title(self):
         with self.assertRaises(ValueError):
-            self.mod.create_entry(self.root, "agenda", "   ", self.today)
+            self.mod.create_entry(self.root, "passada", "   ", self.today)
 
     def test_rejects_unknown_type(self):
         with self.assertRaises(ValueError):
             self.mod.create_entry(self.root, "altre", "Trobada", self.today)
 
+    def test_rejects_agenda_type(self):
+        with self.assertRaises(ValueError):
+            self.mod.create_entry(self.root, "agenda", "Trobada", self.today)
+
     def test_rejects_symbol_only_title(self):
         with self.assertRaises(ValueError):
-            self.mod.create_entry(self.root, "agenda", "¡¡!!", self.today)
+            self.mod.create_entry(self.root, "passada", "¡¡!!", self.today)
 
 
 class CliTests(unittest.TestCase):
@@ -146,9 +140,9 @@ class CliTests(unittest.TestCase):
         with mock.patch.object(self.mod, "date") as fake_date, mock.patch("pathlib.Path.cwd", return_value=self.root):
             fake_date.today.return_value = self.today
             with redirect_stdout(out):
-                code = self.mod.main(["agenda", "Trobada de juny"])
+                code = self.mod.main(["passada", "Trobada de juny"])
         self.assertEqual(code, 0)
-        self.assertEqual(out.getvalue().strip(), "content/blog/agenda/trobada-de-juny.md")
+        self.assertEqual(out.getvalue().strip(), "content/blog/passades/trobada-de-juny.md")
 
     def test_cli_reports_error_and_fails(self):
         err = io.StringIO()

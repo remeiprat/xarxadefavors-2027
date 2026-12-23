@@ -46,9 +46,9 @@ The theme marks the current item with `aria-current="page"`.
 
 ## Content types
 
-### Agenda and passades
+### Passades
 
-Activities live in `content/blog/agenda/` (upcoming) or `content/blog/passades/` (past). Each section’s `_index.md` sets its `type` and a `cascade` so child pages inherit it:
+Past activities live in `content/blog/passades/`. The section’s `_index.md` sets its `type` and a `cascade` so child pages inherit it:
 
 ```yaml
 type: passades
@@ -71,7 +71,7 @@ reviewNotes: []
 ---
 ```
 
-`eventTime`, `location` and `reviewNotes` are optional. `/blog/agenda/` renders upcoming activities sorted by `eventDate` ascending; `/blog/passades/` renders past activities sorted descending and shows the text “Ja ha passat”. To mark an activity as past, move its file from `content/blog/agenda/` to `content/blog/passades/`; the cascade supplies `type: passades` and the URL changes accordingly.
+`eventTime`, `location` and `reviewNotes` are optional. `/blog/passades/` renders past activities sorted descending and shows the text “Ja ha passat”.
 
 ### Temes d'interès (blog posts)
 
@@ -106,9 +106,8 @@ groups:
 
 ### Blog hub
 
-`content/blog/_index.md` renders `layouts/blog/list.html`. It previews upcoming activities, past activities and the latest posts. The child sections are:
+`content/blog/_index.md` renders `layouts/blog/list.html`. It previews past activities and the latest posts. The child sections are:
 
-- `content/blog/agenda/_index.md` with `type: agenda` and `cascade.type: agenda`
 - `content/blog/passades/_index.md` with `type: passades` and `cascade.type: passades`
 - `content/blog/entrades/_index.md` with `type: entrades` and `cascade.type: entrades`
 
@@ -118,7 +117,7 @@ groups:
 - `assets/css/10-base.css` — reset, typography and focus styles.
 - `assets/css/20-layout.css` — containers, header and footer.
 - `assets/css/30-components.css` — buttons, chips, cards, badges and the community norms dialog.
-- `assets/css/40-pages.css` — landing, prose, FAQ, agenda and blog layouts.
+- `assets/css/40-pages.css` — landing, prose, FAQ, event and blog layouts.
 - `assets/css/90-print.css` — print styles.
 - `static/fonts/` — local woff2 files.
 - `static/brand/` — logos, mark, favicon and OG image.

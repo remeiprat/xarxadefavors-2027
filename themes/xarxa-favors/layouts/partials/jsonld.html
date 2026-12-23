@@ -10,7 +10,7 @@
 {{- else if eq .Type "entrades" -}}
   {{- $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $organization "publisher" $organization "mainEntityOfPage" .Permalink) -}}
   {{- with site.Params.ogImage -}}{{- $schema = merge $schema (dict "image" (. | absURL)) -}}{{- end -}}
-{{- else if or (eq .Type "agenda") (eq .Type "passades") -}}
+{{- else if eq .Type "passades" -}}
   {{- $schema = merge $schema (dict "@type" "Event" "name" .Title "startDate" .Params.eventDate "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "eventStatus" "https://schema.org/EventScheduled" "organizer" $organization) -}}
   {{- $schema = merge $schema (dict "location" (dict "@type" "Place" "name" (.Params.location | default "Terrassa"))) -}}
 {{- end -}}

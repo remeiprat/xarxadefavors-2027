@@ -10,12 +10,11 @@ from datetime import date
 from pathlib import Path
 
 ENTRY_TYPES = {
-    "agenda": ("content/blog/agenda", "agenda"),
-    "passada": ("content/blog/passades", "agenda"),
+    "passada": ("content/blog/passades", "event"),
     "entrada": ("content/blog/entrades", "entrades"),
 }
 
-AGENDA_TEMPLATE = """---
+EVENT_TEMPLATE = """---
 title: {title}
 date: {day}
 eventDate: {day}
@@ -58,7 +57,7 @@ def create_entry(repo_root: Path, entry_type: str, title: str, today: date) -> P
         raise ValueError(f"Title produces a filename longer than 251 characters: {title!r}")
     destination = repo_root / folder / f"{slug}.md"
 
-    template = AGENDA_TEMPLATE if kind == "agenda" else ENTRADA_TEMPLATE
+    template = EVENT_TEMPLATE if kind == "event" else ENTRADA_TEMPLATE
     content = template.format(title=json.dumps(title, ensure_ascii=False), day=today.isoformat())
 
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -83,7 +82,7 @@ def _already_exists_message(repo_root: Path, destination: Path) -> str:
 def main(argv=None) -> int:
     args = sys.argv[1:] if argv is None else list(argv)
     if len(args) != 2:
-        print("Usage: new_entry.py <agenda|passada|entrada> <title>", file=sys.stderr)
+        print("Usage: new_entry.py <passada|entrada> <title>", file=sys.stderr)
         return 1
 
     entry_type, title = args

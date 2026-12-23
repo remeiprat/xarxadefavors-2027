@@ -493,11 +493,11 @@
   color: var(--ink);
 }
 
-.agenda-group + .agenda-group {
+.event-group + .event-group {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.agenda-group h2 {
+.event-group h2 {
   margin-bottom: 1rem;
 }
 

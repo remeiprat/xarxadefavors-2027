@@ -9,7 +9,7 @@
 
       {{- $past := sort .Pages "Params.eventDate" "desc" -}}
 
-      <div class="agenda-group agenda-group--past" aria-labelledby="past-title">
+      <div class="event-group" aria-labelledby="past-title">
         <h2 id="past-title">Activitats passades</h2>
         {{ if $past }}
           <div class="event-list">
@@ -26,5 +26,5 @@
     </div>
   </section>
 
-  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova.") }}
+  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Entra al grup de WhatsApp per assabentar-te de les properes activitats. Sempre hi ha lloc per a una cara nova.") }}
 {{ end }}

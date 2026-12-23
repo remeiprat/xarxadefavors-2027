@@ -3,9 +3,6 @@
 {{ define "main" }}
   {{ partial "page-hero.html" . }}
 
-  {{- $agenda := where site.RegularPages "Type" "agenda" -}}
-  {{- $upcoming := sort $agenda "Params.eventDate" "asc" -}}
-  {{- $agendaPreview := first 3 $upcoming -}}
   {{- $passades := where site.RegularPages "Type" "passades" -}}
   {{- $passades = sort $passades "Params.eventDate" "desc" -}}
   {{- $passadesPreview := first 3 $passades -}}
@@ -16,24 +13,6 @@
   <section class="section section--tight">
     <div class="container">
       {{ partial "blog-tabs.html" . }}
-
-      <div class="blog-preview" aria-labelledby="hub-agenda-title">
-        <div class="blog-preview__head">
-          <h2 id="hub-agenda-title">Properes activitats</h2>
-          <a class="blog-preview__all" href="{{ "/blog/agenda/" | relURL }}">Veure tota l'agenda {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
-        </div>
-        {{ if $agendaPreview }}
-          <div class="event-list">
-            {{ range $agendaPreview }}
-              {{ partial "event-card.html" . }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <div class="empty-state">
-            <p>Encara no hi ha activitats properes. Consulta l'agenda completa o els grups de WhatsApp.</p>
-          </div>
-        {{ end }}
-      </div>
 
       <div class="blog-preview" aria-labelledby="hub-passades-title">
         <div class="blog-preview__head">
@@ -73,5 +52,5 @@
     </div>
   </section>
 
-  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova.") }}
+  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Entra al grup de WhatsApp per assabentar-te de les properes activitats. Sempre hi ha lloc per a una cara nova.") }}
 {{ end }}
