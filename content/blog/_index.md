@@ -1,5 +1,5 @@
 ---
-title: "Vida de la Xarxa"
-eyebrow: "Cròniques i trobades"
-intro: "Més enllà del mòbil, ens trobem als carrers, places i casals de Terrassa. Revisa les activitats que ja hem viscut, descobreix per què fer barri ens fa bé i llegeix les cròniques i idees de la Xarxa."
+title: "El blog de la Xarxa"
+eyebrow: "Idees, cròniques i trobades"
+intro: "Descobreix lectures i reflexions sobre fer barri, revisa moments compartits i consulta les properes trobades de la Xarxa."
 ---
