@@ -1,6 +1,6 @@
 <section class="cta-band">
   <div class="container">
-    <div class="cta-band__inner{{ if .extraAction }} cta-band__inner--stacked{{ end }}">
+    <div class="cta-band__inner{{ if and .extraAction (not .hideWhatsapp) }} cta-band__inner--stacked{{ end }}">
       <div>
         <h2>{{ .title | default "T'hi sumes? Aquí tothom hi té un lloc" }}</h2>
         <p>{{ .text | default "Entra a la comunitat, mira els grups amb calma i participa al teu ritme. Si tens qualsevol dubte, escriu-nos." }}</p>
@@ -12,11 +12,13 @@
             <span>{{ .label }}</span>
           </a>
         {{ end }}
-        {{ with site.Params.whatsappURL }}
-          <a class="button button--whatsapp button--large" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">
-            {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
-            <span>Entra a la Comunitat de WhatsApp</span>
-          </a>
+        {{ if not .hideWhatsapp }}
+          {{ with site.Params.whatsappURL }}
+            <a class="button button--whatsapp button--large" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">
+              {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+              <span>Entra a la Comunitat de WhatsApp</span>
+            </a>
+          {{ end }}
         {{ end }}
         {{ with site.Params.email }}
           <a class="button button--light button--large" href="mailto:{{ . }}">
