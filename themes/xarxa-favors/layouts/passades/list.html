@@ -26,5 +26,10 @@
     </div>
   </section>
 
-  {{ partial "cta.html" (dict "title" "T'animes a venir a la propera trobada?" "text" "Entra al grup de WhatsApp per assabentar-te de les properes activitats. Sempre hi ha lloc per a una cara nova.") }}
+  {{ partial "cta.html" (dict
+    "title" "T'animes a venir a la propera trobada?"
+    "text" "Consulta l'agenda i suma't a l'activitat que més et vingui de gust. Sempre hi ha lloc per a una cara nova."
+    "hideWhatsapp" true
+    "extraAction" (dict "label" "Entra a l'agenda" "url" "https://xarxadefavors.cat/xarxadefavors-agenda/agenda.html" "icon" "calendar")
+  ) }}
 {{ end }}
