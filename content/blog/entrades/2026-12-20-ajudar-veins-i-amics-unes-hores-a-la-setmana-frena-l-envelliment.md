@@ -1,7 +1,7 @@
 ---
 title: "Ajudar veïns i amics unes hores a la setmana frena l'envelliment cognitiu entre un 15 % i un 20 %"
 date: 2026-12-20
-draft: false
+draft: true
 summary: "Un estudi longitudinal amb més de 30.000 adults demostra que ajudar veïns, amics o fer voluntariat de 2 a 4 hores setmanals redueix entre un 15 % i un 20 % el ritme de deteriorament cognitiu."
 description: "Un estudi longitudinal amb més de 30.000 adults demostra que ajudar veïns, amics o fer voluntariat de 2 a 4 hores setmanals redueix entre un 15 % i un 20 % el ritme de deteriorament cognitiu."
 xarxaId: "XF-0002"
