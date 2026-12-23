@@ -6,6 +6,12 @@
         <p>{{ .text | default "Entra a la comunitat, mira els grups amb calma i participa al teu ritme. Si tens qualsevol dubte, escriu-nos." }}</p>
       </div>
       <div class="cta-band__actions">
+        {{ with .extraAction }}
+          <a class="button button--primary button--large" href="{{ .url | relURL }}">
+            {{ with .icon }}{{ partial "icon.html" (dict "name" . "class" "icon") }}{{ end }}
+            <span>{{ .label }}</span>
+          </a>
+        {{ end }}
         {{ with site.Params.whatsappURL }}
           <a class="button button--whatsapp button--large" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">
             {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
