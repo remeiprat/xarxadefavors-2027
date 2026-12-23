@@ -1,0 +1,165 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "head" }}
+  {{ partial "head.html" . }}
+  {{- with resources.Get "css/agenda-app.css" -}}
+    {{- $css := . | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- end -}}
+{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight agenda-app">
+    <div class="container agenda-app__container">
+
+      <!-- Barra superior: pestanyes estil Blog + botó Proposar activitat -->
+      <div class="agenda-toolbar">
+        <nav class="blog-tabs agenda-tabs" aria-label="Seccions de l'Agenda" role="tablist">
+          <button id="tabAgenda" class="blog-tabs__link agenda-tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="agendaPanel">
+            {{ partial "icon.html" (dict "name" "calendar" "class" "icon") }}
+            <span>Agenda</span>
+          </button>
+          <button id="tabMine" class="blog-tabs__link agenda-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="myActivitiesPanel">
+            {{ partial "icon.html" (dict "name" "check" "class" "icon") }}
+            <span>Les meves activitats</span>
+            <span id="myCountBadge" class="agenda-tab-badge" aria-label="Activitats apuntades">0</span>
+          </button>
+        </nav>
+
+        <button id="openProposalBtn" type="button" class="button button--primary agenda-propose-btn">
+          <span aria-hidden="true">＋</span>
+          <span>Proposar activitat</span>
+        </button>
+      </div>
+
+      <!-- Pestanya 1: Agenda general -->
+      <div id="agendaPanel" class="agenda-tab-panel is-active" role="tabpanel" aria-labelledby="tabAgenda">
+        <section class="card agenda-calendar" aria-label="Calendari mensual">
+          <div class="agenda-cal-header">
+            <h2 id="calMonthLabel">Desembre 2026</h2>
+            <div class="agenda-cal-nav">
+              <button id="prevMonthBtn" type="button" aria-label="Mes anterior">‹</button>
+              <button id="nextMonthBtn" type="button" aria-label="Mes següent">›</button>
+            </div>
+          </div>
+
+          <div class="agenda-cal-weekdays">
+            <div>DL</div><div>DT</div><div>DC</div><div>DJ</div><div>DV</div><div>DS</div><div>DG</div>
+          </div>
+          <div id="calGrid" class="agenda-cal-grid"></div>
+
+          <div class="agenda-cal-legend">
+            <div class="agenda-legend-items">
+              <span class="agenda-legend-item"><span class="agenda-dot agenda-dot--agent"></span> Agenda Terrassa</span>
+              <span class="agenda-legend-item"><span class="agenda-dot agenda-dot--xarxa"></span> Proposta Xarxa</span>
+            </div>
+            <button id="clearDateBtn" type="button" class="agenda-btn-clear-date">Veure tots els dies</button>
+          </div>
+        </section>
+
+        <div id="activitiesContainer">
+          <div class="empty-state">Carregant les activitats...</div>
+        </div>
+      </div>
+
+      <!-- Pestanya 2: Les meves activitats -->
+      <div id="myActivitiesPanel" class="agenda-tab-panel" role="tabpanel" aria-labelledby="tabMine">
+        <section id="myIdentityBar" class="card agenda-identity-card" aria-label="Identificació d'usuari"></section>
+        <div id="myActivitiesContainer">
+          <div class="empty-state">Carregant les teves activitats...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Apuntar-se -->
+  <div id="joinModal" class="agenda-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+    <div class="agenda-modal">
+      <h2 id="joinModalTitle">M'hi apunto!</h2>
+      <p id="joinActivityTitle" class="agenda-modal-subtitle"></p>
+      <form id="joinForm" novalidate>
+        <input type="hidden" id="joinActivityId" />
+        <div class="agenda-field">
+          <label for="joinName">El teu nom (sense contrasenya)</label>
+          <input type="text" id="joinName" placeholder="Ex: Maria R." required maxlength="40" />
+        </div>
+        <div class="agenda-modal-actions">
+          <button type="button" class="button button--ghost" data-close-modal="joinModal">Cancel·lar</button>
+          <button type="submit" class="button button--primary" id="joinSubmitBtn">Apuntar-me</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Proposar nova activitat -->
+  <div id="proposalModal" class="agenda-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proposalModalTitle">
+    <div class="agenda-modal">
+      <h2 id="proposalModalTitle">Proposar una activitat</h2>
+      <p class="agenda-modal-subtitle">
+        Es publicarà a l'agenda i al Google Calendar un cop validada.
+      </p>
+      <form id="proposalForm" novalidate>
+        <div class="agenda-field">
+          <label for="propTitol">Títol de l'activitat *</label>
+          <input type="text" id="propTitol" placeholder="Ex: Caminada suau per Vallparadís" required />
+        </div>
+        <div class="agenda-field-row">
+          <div class="agenda-field">
+            <label for="propData">Data *</label>
+            <input type="date" id="propData" required />
+          </div>
+          <div class="agenda-field">
+            <label for="propHora">Hora</label>
+            <input type="time" id="propHora" value="10:00" />
+          </div>
+        </div>
+        <div class="agenda-field">
+          <label for="propLloc">Lloc / Equipament *</label>
+          <input type="text" id="propLloc" placeholder="Ex: Biblioteca Central de Terrassa" required />
+        </div>
+        <div class="agenda-field">
+          <label for="propAdreca">Adreça exacta (per a Google Maps)</label>
+          <input type="text" id="propAdreca" placeholder="Ex: Passeig de les Lletres, 1, Terrassa" />
+        </div>
+        <div class="agenda-field">
+          <label for="propDesc">Descripció breu</label>
+          <textarea id="propDesc" rows="3" placeholder="En què consisteix, punt de trobada..."></textarea>
+        </div>
+        <div class="agenda-field">
+          <label for="propLink">Enllaç amb més informació (opcional)</label>
+          <input type="url" id="propLink" placeholder="https://..." />
+        </div>
+        <div class="agenda-field">
+          <label class="agenda-checkbox-label">
+            <input type="checkbox" id="propGratuita" required />
+            <span>Confirmo que aquesta activitat és 100% gratuïta i sense ànim de lucre.</span>
+          </label>
+        </div>
+        <div class="agenda-modal-actions">
+          <button type="button" class="button button--ghost" data-close-modal="proposalModal">Cancel·lar</button>
+          <button type="submit" class="button button--primary" id="propSubmitBtn">Enviar proposta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmació de proposta enviada (només es tanca amb la creueta) -->
+  <div id="proposalSuccessModal" class="agenda-modal-backdrop" data-close-only-x="true" role="dialog" aria-modal="true" aria-labelledby="proposalSuccessTitle">
+    <div class="agenda-modal agenda-modal--confirm">
+      <button type="button" class="agenda-modal-close-x" data-close-modal="proposalSuccessModal" aria-label="Tancar">✕</button>
+      <div class="agenda-confirm-icon" aria-hidden="true">✅</div>
+      <h2 id="proposalSuccessTitle">Gràcies! Proposta enviada</h2>
+      <p>La teva proposta s'ha registrat correctament i ha quedat pendent de validació. Un cop aprovada, apareixerà publicada a l'agenda de la Xarxa de Favors.</p>
+      <div id="proposalSuccessActivity" class="agenda-confirm-title" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div id="agendaToast" class="agenda-toast" role="status" aria-live="polite"></div>
+
+  {{- with resources.Get "js/agenda-app.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+{{ end }}
