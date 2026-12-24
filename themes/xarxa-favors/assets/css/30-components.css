@@ -40,7 +40,7 @@
 }
 
 .button--secondary:hover {
-  background: #454240;
+  background: var(--ink-hover);
   color: var(--paper);
 }
 
@@ -208,7 +208,7 @@ html:has(.community-dialog[open]) {
   border-radius: 1.25rem;
   background: var(--card);
   color: var(--ink);
-  box-shadow: 0 1.5rem 4rem rgba(44, 43, 42, 0.25);
+  box-shadow: 0 1.5rem 4rem rgb(22 32 64 / 0.28);
   overflow: hidden;
 }
 
@@ -218,7 +218,7 @@ html:has(.community-dialog[open]) {
 }
 
 .community-dialog::backdrop {
-  background: rgba(44, 43, 42, 0.55);
+  background: rgb(22 32 64 / 0.55);
 }
 
 .community-dialog__panel {
