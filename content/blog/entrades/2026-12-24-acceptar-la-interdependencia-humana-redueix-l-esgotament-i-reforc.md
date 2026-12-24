@@ -1,7 +1,7 @@
 ---
 title: "Acceptar la interdependència humana redueix l'esgotament i reforça la cohesió social"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "Estudiar i validar l'acceptació de la interdependència revela que la col·laboració mútua prevé l'esgotament psicològic i fomenta la cohesió."
 description: "Estudiar i validar l'acceptació de la interdependència revela que la col·laboració mútua prevé l'esgotament psicològic i fomenta la cohesió."
 xarxaId: "XF-0006"
