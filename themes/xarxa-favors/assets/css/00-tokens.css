@@ -49,8 +49,9 @@
 :root {
   --paper: #fcf7ef;
   --card: #fefbf9;
-  --ink: #2c2b2a;
-  --ink-70: #6a6865;
+  --ink: #162040;
+  --ink-70: #4b5575;
+  --ink-hover: #25335c;
   --line: #ddd8d1;
 
   --brand: #3cbee1;
@@ -74,6 +75,13 @@
   --error-15: #f1d6d1;
   --whatsapp: #25d366;
 
+  --magenta: #c92a76;
+  --magenta-bright: #f472b6;
+  --magenta-15: #f9e0ec;
+  --magenta-text: #8f1851;
+  --orange: #ea7317;
+  --orange-bright: #fb923c;
+
   --font-heading: "Google Sans", system-ui, sans-serif;
   --font-body: "Quattrocento Sans", Georgia, serif;
 
@@ -86,8 +94,8 @@
   --radius-xl: 2rem;
   --radius-full: 9999px;
 
-  --shadow-sm: 0 4px 18px rgb(44 43 42 / 0.06);
-  --shadow: 0 16px 48px rgb(44 43 42 / 0.09);
+  --shadow-sm: 0 4px 18px rgb(22 32 64 / 0.07);
+  --shadow: 0 16px 48px rgb(22 32 64 / 0.11);
   --transition: 180ms ease;
 }
 
