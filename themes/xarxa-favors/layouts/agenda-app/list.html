@@ -14,14 +14,6 @@
   <section class="section section--tight agenda-app">
     <div class="container agenda-app__container">
 
-      <!-- Barra superior: botó Proposar activitat -->
-      <div class="agenda-toolbar">
-        <button id="openProposalBtn" type="button" class="button button--primary agenda-propose-btn">
-          <span aria-hidden="true">＋</span>
-          <span>Proposar activitat</span>
-        </button>
-      </div>
-
       <!-- Agenda general -->
       <div id="agendaPanel">
         <!-- Cercador i filtres -->
@@ -125,6 +117,12 @@
     </div>
   </section>
 
+  <!-- Botó flotant per proposar una activitat -->
+  <button id="openProposalBtn" type="button" class="button button--primary agenda-fab">
+    <span aria-hidden="true">＋</span>
+    <span>Proposar activitat</span>
+  </button>
+
   <!-- Modal: Apuntar-se -->
   <div id="joinModal" class="agenda-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
     <div class="agenda-modal">
@@ -181,6 +179,11 @@
         <div class="agenda-field">
           <label for="propLink">Enllaç amb més informació (opcional)</label>
           <input type="url" id="propLink" placeholder="https://..." />
+        </div>
+        <div class="agenda-field">
+          <label for="propWhatsapp">El teu número de WhatsApp *</label>
+          <input type="tel" id="propWhatsapp" placeholder="Ex: 612 345 678" required inputmode="tel" autocomplete="tel" />
+          <p class="agenda-field-hint">Només s'utilitzarà en privat per contactar-te si cal validar o coordinar l'activitat. No es publicarà al web.</p>
         </div>
         <div class="agenda-field">
           <label class="agenda-checkbox-label">
