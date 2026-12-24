@@ -209,7 +209,7 @@
 }
 
 .agenda-filter-chip.is-active .agenda-dot--xarxa {
-  background: var(--magenta-bright);
+  background: var(--brand);
   box-shadow: none;
 }
 
@@ -383,7 +383,7 @@
 }
 
 .agenda-dot--xarxa {
-  background: var(--magenta);
+  background: var(--brand);
 }
 
 .agenda-dot-more {
@@ -398,7 +398,7 @@
 }
 
 .agenda-cal-day.is-selected .agenda-dot--xarxa {
-  background: var(--magenta-bright);
+  background: var(--brand);
 }
 
 .agenda-cal-day.is-selected .agenda-dot-more {
@@ -474,7 +474,7 @@
 }
 
 .agenda-card.is-xarxa {
-  border-left: 4px solid var(--magenta);
+  border-left: 4px solid var(--brand);
 }
 
 .agenda-card-top {
@@ -498,8 +498,8 @@
 }
 
 .agenda-xarxa-badge {
-  background: var(--magenta-15);
-  color: var(--magenta-text);
+  background: var(--brand-15);
+  color: var(--brand-text);
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 700;
