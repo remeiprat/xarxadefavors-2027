@@ -1,7 +1,7 @@
 ---
 title: "La conducta d'ajuda durant l'aïllament social activa circuits cerebrals prosocials i redueix l'estrès biològic"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "Ajudar als altres durant situacions d'aïllament social activa els circuits cerebrals del benestar i protegeix contra l'estrès biològic segons la ciència."
 description: "Ajudar als altres durant situacions d'aïllament social activa els circuits cerebrals del benestar i protegeix contra l'estrès biològic segons la ciència."
 xarxaId: "XF-0004"
