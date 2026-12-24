@@ -23,7 +23,3 @@ La Núria, la Joi i la Remei vam fer una bicicletada molt maca amb diferents rac
 ![Passejada matinal en bici per Can Bonvilar — foto 3](/passades/2026-12-16-passejada-matinal-en-bici-per-can-bonvilar-3.jpg)
 
 ![Passejada matinal en bici per Can Bonvilar — foto 4](/passades/2026-12-16-passejada-matinal-en-bici-per-can-bonvilar-4.jpg)
-
-![Passejada matinal en bici per Can Bonvilar — foto 5](/passades/2026-12-16-passejada-matinal-en-bici-per-can-bonvilar-5.jpg)
-
-![Passejada matinal en bici per Can Bonvilar — foto 6](/passades/2026-12-16-passejada-matinal-en-bici-per-can-bonvilar-6.jpg)
