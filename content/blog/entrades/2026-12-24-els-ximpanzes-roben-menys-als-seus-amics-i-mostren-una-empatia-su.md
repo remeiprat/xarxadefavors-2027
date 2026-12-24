@@ -1,7 +1,7 @@
 ---
 title: "Els ximpanzés roben menys als seus amics i mostren una empatia superior en la resolució de conflictes"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "La recerca etològica demostra que els ximpanzés limiten els actes egoistes amb els seus amics, evidenciant arrels evolutives profundes en la cooperació."
 description: "La recerca etològica demostra que els ximpanzés limiten els actes egoistes amb els seus amics, evidenciant arrels evolutives profundes en la cooperació."
 xarxaId: "XF-0005"
