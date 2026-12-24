@@ -14,28 +14,16 @@
   <section class="section section--tight agenda-app">
     <div class="container agenda-app__container">
 
-      <!-- Barra superior: pestanyes estil Blog + botó Proposar activitat -->
+      <!-- Barra superior: botó Proposar activitat -->
       <div class="agenda-toolbar">
-        <nav class="blog-tabs agenda-tabs" aria-label="Seccions de l'Agenda" role="tablist">
-          <button id="tabAgenda" class="blog-tabs__link agenda-tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="agendaPanel">
-            {{ partial "icon.html" (dict "name" "calendar" "class" "icon") }}
-            <span>Agenda</span>
-          </button>
-          <button id="tabMine" class="blog-tabs__link agenda-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="myActivitiesPanel">
-            {{ partial "icon.html" (dict "name" "check" "class" "icon") }}
-            <span>Les meves activitats</span>
-            <span id="myCountBadge" class="agenda-tab-badge" aria-label="Activitats apuntades">0</span>
-          </button>
-        </nav>
-
         <button id="openProposalBtn" type="button" class="button button--primary agenda-propose-btn">
           <span aria-hidden="true">＋</span>
           <span>Proposar activitat</span>
         </button>
       </div>
 
-      <!-- Pestanya 1: Agenda general -->
-      <div id="agendaPanel" class="agenda-tab-panel is-active" role="tabpanel" aria-labelledby="tabAgenda">
+      <!-- Agenda general -->
+      <div id="agendaPanel">
         <!-- Cercador i filtres -->
         <section class="card agenda-filters-card" aria-label="Cercador i filtres d'activitats">
           <div class="agenda-search-row">
@@ -132,14 +120,6 @@
 
         <div id="activitiesContainer">
           <div class="empty-state">Carregant les activitats...</div>
-        </div>
-      </div>
-
-      <!-- Pestanya 2: Les meves activitats -->
-      <div id="myActivitiesPanel" class="agenda-tab-panel" role="tabpanel" aria-labelledby="tabMine">
-        <section id="myIdentityBar" class="card agenda-identity-card" aria-label="Identificació d'usuari"></section>
-        <div id="myActivitiesContainer">
-          <div class="empty-state">Carregant les teves activitats...</div>
         </div>
       </div>
     </div>
