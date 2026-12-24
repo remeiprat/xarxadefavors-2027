@@ -152,6 +152,22 @@
     return '';
   }
 
+  function buildWhatsappLink(rawPhone) {
+    let cleaned = String(rawPhone || '').trim();
+    if (!cleaned) return '';
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(cleaned)) return cleaned;
+    const hasPlus = cleaned.startsWith('+');
+    let digits = cleaned.replace(/\D/g, '');
+    if (!digits) return '';
+    if (!hasPlus && digits.startsWith('00')) {
+      digits = digits.slice(2);
+    } else if (!hasPlus && digits.length === 9) {
+      digits = '34' + digits;
+    }
+    if (digits.length < 9 || digits.length > 15) return '';
+    return 'https://wa.me/' + digits;
+  }
+
   function formatDisplayDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || 'Data pendent';
     const d = new Date(iso + 'T00:00:00');
@@ -747,18 +763,22 @@
     const dataEl = document.getElementById('propData');
     const llocEl = document.getElementById('propLloc');
     const linkEl = document.getElementById('propLink');
+    const whatsappEl = document.getElementById('propWhatsapp');
     const gratuitaEl = document.getElementById('propGratuita');
 
     const titol = titolEl.value.trim();
     const dataVal = dataEl.value;
     const lloc = llocEl.value.trim();
     const link = linkEl.value.trim();
+    const whatsappRaw = whatsappEl.value.trim();
+    const whatsappUrl = buildWhatsappLink(whatsappRaw);
 
     if (!titol) { showToast("Escriu el títol de l'activitat."); titolEl.focus(); return; }
     if (!dataVal) { showToast("Selecciona una data per a l'activitat."); dataEl.focus(); return; }
     if (dataVal < toISO(new Date())) { showToast("La data de l'activitat ha de ser d'avui o futura."); dataEl.focus(); return; }
     if (!lloc) { showToast('Indica el lloc o equipament.'); llocEl.focus(); return; }
     if (link && !/^https?:\/\/.+/i.test(link)) { showToast("L'enllaç ha de començar per https:// o http://"); linkEl.focus(); return; }
+    if (!whatsappUrl) { showToast('Indica un número de WhatsApp vàlid (p. ex. 612 345 678).'); whatsappEl.focus(); return; }
     if (!gratuitaEl.checked) { showToast("Cal marcar la casella confirmant que l'activitat és gratuïta."); gratuitaEl.focus(); return; }
 
     const btn = document.getElementById('propSubmitBtn');
@@ -774,7 +794,8 @@
         lloc: lloc,
         adreca_maps: document.getElementById('propAdreca').value.trim(),
         descripcio: document.getElementById('propDesc').value.trim(),
-        enllac_font: link
+        enllac_font: link,
+        whatsapp: whatsappUrl
       });
       if (res.ok) {
         document.getElementById('proposalForm').reset();
