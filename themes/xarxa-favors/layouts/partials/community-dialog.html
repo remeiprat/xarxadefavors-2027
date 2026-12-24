@@ -1,6 +1,6 @@
 {{ $norms := hugo.Data.normes }}
 {{ with site.Params.whatsappURL }}
-<dialog id="community-dialog" class="community-dialog" data-community-dialog aria-labelledby="community-dialog-title" aria-describedby="community-dialog-intro">
+<dialog id="community-dialog" class="community-dialog" data-community-dialog data-norms-version="{{ $norms.version | default "1.0" }}" aria-labelledby="community-dialog-title" aria-describedby="community-dialog-intro">
   <div class="community-dialog__panel">
     <header class="community-dialog__header">
       <h2 id="community-dialog-title">{{ $norms.title }}</h2>
