@@ -1,7 +1,7 @@
 ---
 title: "El voluntariat comunitari s'associa amb una reducció del 43 % de la probabilitat de depressió en persones grans"
 date: 2026-12-20
-draft: true
+draft: false
 summary: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans conclou que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
 description: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans conclou que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
 xarxaId: "XF-0003"
