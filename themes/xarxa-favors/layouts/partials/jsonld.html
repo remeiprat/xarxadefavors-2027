@@ -1,17 +1,23 @@
 {{- $description := partial "meta-description.html" . -}}
-{{- $organization := dict "@type" "Organization" "name" site.Title "url" site.BaseURL "logo" ("brand/logo-color-horizontal.svg" | absURL) "description" site.Params.description -}}
+{{- $organization := dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" ("brand/logo-color-horizontal.svg" | absURL) "description" site.Params.description "areaServed" (dict "@type" "City" "name" "Terrassa") -}}
+{{- with site.Params.email -}}
+  {{- $organization = merge $organization (dict "email" .) -}}
+{{- end -}}
 {{- with site.Params.whatsappURL -}}
   {{- $organization = merge $organization (dict "sameAs" (slice .)) -}}
 {{- end -}}
-{{- $schema := dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "url" .Permalink "description" $description -}}
 {{- if .IsHome -}}
-  {{- $schema = merge $schema $organization -}}
-  {{- $schema = merge $schema (dict "@type" "Organization") -}}
-{{- else if eq .Type "entrades" -}}
-  {{- $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $organization "publisher" $organization "mainEntityOfPage" .Permalink) -}}
-  {{- with site.Params.ogImage -}}{{- $schema = merge $schema (dict "image" (. | absURL)) -}}{{- end -}}
-{{- else if eq .Type "passades" -}}
-  {{- $schema = merge $schema (dict "@type" "Event" "name" .Title "startDate" .Params.eventDate "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "eventStatus" "https://schema.org/EventScheduled" "organizer" $organization) -}}
-  {{- $schema = merge $schema (dict "location" (dict "@type" "Place" "name" (.Params.location | default "Terrassa"))) -}}
+  {{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "name" site.Title "url" site.BaseURL "inLanguage" (site.Language.Locale | default "ca-ES") "description" site.Params.description "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) -}}
+  {{- $schema := dict "@context" "https://schema.org" "@graph" (slice $organization $website) -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- else -}}
+  {{- $schema := dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "url" .Permalink "description" $description -}}
+  {{- if eq .Type "entrades" -}}
+    {{- $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $organization "publisher" $organization "mainEntityOfPage" .Permalink) -}}
+    {{- with site.Params.ogImage -}}{{- $schema = merge $schema (dict "image" (. | absURL)) -}}{{- end -}}
+  {{- else if eq .Type "passades" -}}
+    {{- $schema = merge $schema (dict "@type" "Event" "name" .Title "startDate" .Params.eventDate "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "eventStatus" "https://schema.org/EventScheduled" "organizer" $organization) -}}
+    {{- $schema = merge $schema (dict "location" (dict "@type" "Place" "name" (.Params.location | default "Terrassa"))) -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{- end -}}
-<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

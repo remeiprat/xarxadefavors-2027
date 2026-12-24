@@ -1,5 +1,6 @@
 ---
 title: "Grups de la comunitat"
+lastmod: 2026-12-23
 description: "Coneix els grups de la Xarxa de Favors de Terrassa: jocs, sortides, xat, favors i més. Tria els que t'interessin i participa-hi al teu ritme."
 eyebrow: "Comunitat"
 intro: "A la Xarxa ens organitzem en grups temàtics de WhatsApp. Aquests són tots els grups de la comunitat: tria els que et vinguin de gust i participa-hi al teu ritme."

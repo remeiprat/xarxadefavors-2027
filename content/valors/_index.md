@@ -1,5 +1,6 @@
 ---
 title: "Qui som i què ens mou"
+lastmod: 2026-12-17
 eyebrow: "Comunitat i arrels a Terrassa"
 intro: "Som una xarxa veïnal oberta, gratuïta i horitzontal nascuda a Terrassa per cuidar-nos des de l'altruisme pur, carrer a carrer i sense intermediaris."
 values:
