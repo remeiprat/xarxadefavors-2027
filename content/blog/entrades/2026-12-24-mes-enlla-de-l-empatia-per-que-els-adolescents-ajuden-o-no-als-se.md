@@ -1,7 +1,7 @@
 ---
 title: "Més enllà de l'empatia: per què els adolescents ajuden (o no) als seus companys"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "L'estudi demostra que el sentiment de pertinença i la seguretat en les relacions són els motors que permeten que la compassió esdevingui acció real."
 description: "L'estudi demostra que el sentiment de pertinença i la seguretat en les relacions són els motors que permeten que la compassió esdevingui acció real."
 xarxaId: "XF-0008"
