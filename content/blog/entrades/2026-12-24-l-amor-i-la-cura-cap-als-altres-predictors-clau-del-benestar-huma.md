@@ -1,7 +1,7 @@
 ---
 title: "L'amor i la cura cap als altres: predictors clau del benestar humà"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "Una investigació global confirma que l'altruisme i la cura cap als altres són pilars fonamentals per al benestar i la plenitud humana."
 description: "Una investigació global confirma que l'altruisme i la cura cap als altres són pilars fonamentals per al benestar i la plenitud humana."
 xarxaId: "XF-0007"
