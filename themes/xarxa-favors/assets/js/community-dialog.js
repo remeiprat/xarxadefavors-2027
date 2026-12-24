@@ -19,11 +19,37 @@
     return;
   }
 
+  var STORAGE_KEY = "xarxa_normes_accepted_version";
+  var normsVersion = dialog.getAttribute("data-norms-version") || "1.0";
   var initialStatus = status.textContent;
   var readyStatus = "Ja pots acceptar les normes.";
   var acceptedStatus = "Normes acceptades. Ja pots entrar a la Comunitat de WhatsApp.";
   var uncheckedStatus = "Marca la casella per acceptar les normes.";
   var activeTrigger = null;
+
+  function hasAcceptedCurrentNorms() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) === normsVersion;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function saveAcceptedNorms() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, normsVersion);
+    } catch (err) {
+      // Navegació privada o localStorage restringit: degradació segura
+    }
+  }
+
+  function clearAcceptedNorms() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+      // Ignorar si localStorage no està disponible
+    }
+  }
 
   function lockJoin() {
     join.removeAttribute("href");
@@ -82,6 +108,9 @@
     if (!trigger) {
       return;
     }
+    if (hasAcceptedCurrentNorms()) {
+      return;
+    }
     event.preventDefault();
     openDialog(trigger);
   });
@@ -90,6 +119,9 @@
     var target = event.target;
     var trigger = target && target.closest ? target.closest("[data-community-link]") : null;
     if (!trigger) {
+      return;
+    }
+    if (hasAcceptedCurrentNorms()) {
       return;
     }
     event.preventDefault();
@@ -115,15 +147,28 @@
   accept.addEventListener("change", function () {
     if (accept.checked) {
       unlockJoin();
+      saveAcceptedNorms();
       status.textContent = acceptedStatus;
     } else {
       lockJoin();
+      clearAcceptedNorms();
       if (atEnd()) {
         status.textContent = uncheckedStatus;
       } else {
         accept.disabled = true;
         status.textContent = initialStatus;
       }
+    }
+  });
+
+  join.addEventListener("click", function () {
+    if (accept.checked) {
+      saveAcceptedNorms();
+      window.setTimeout(function () {
+        if (dialog.open) {
+          dialog.close();
+        }
+      }, 150);
     }
   });
 
