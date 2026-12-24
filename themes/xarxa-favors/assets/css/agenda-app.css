@@ -18,11 +18,11 @@
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 60;
   white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(44, 43, 42, 0.22), 0 2px 6px rgba(44, 43, 42, 0.12);
+  box-shadow: 0 10px 24px rgba(22, 32, 64, 0.24), 0 2px 6px rgba(22, 32, 64, 0.14);
 }
 
 .agenda-fab:hover {
-  box-shadow: 0 12px 28px rgba(44, 43, 42, 0.28), 0 4px 10px rgba(44, 43, 42, 0.14);
+  box-shadow: 0 12px 28px rgba(22, 32, 64, 0.3), 0 4px 10px rgba(22, 32, 64, 0.16);
 }
 
 /* Cercador i panell de filtres */
@@ -205,11 +205,11 @@
 }
 
 .agenda-filter-chip.is-active .agenda-dot--agent {
-  background: var(--brand-70);
+  background: var(--orange-bright);
 }
 
 .agenda-filter-chip.is-active .agenda-dot--xarxa {
-  background: var(--sun);
+  background: var(--magenta-bright);
   box-shadow: none;
 }
 
@@ -379,12 +379,11 @@
 }
 
 .agenda-dot--agent {
-  background: var(--brand);
+  background: var(--orange);
 }
 
 .agenda-dot--xarxa {
-  background: var(--sun);
-  box-shadow: 0 0 0 1px rgb(180 132 10 / 0.35);
+  background: var(--magenta);
 }
 
 .agenda-dot-more {
@@ -395,12 +394,11 @@
 }
 
 .agenda-cal-day.is-selected .agenda-dot--agent {
-  background: var(--brand-70);
+  background: var(--orange-bright);
 }
 
 .agenda-cal-day.is-selected .agenda-dot--xarxa {
-  background: var(--sun);
-  box-shadow: none;
+  background: var(--magenta-bright);
 }
 
 .agenda-cal-day.is-selected .agenda-dot-more {
@@ -476,7 +474,7 @@
 }
 
 .agenda-card.is-xarxa {
-  border-left: 4px solid var(--sun);
+  border-left: 4px solid var(--magenta);
 }
 
 .agenda-card-top {
@@ -500,8 +498,8 @@
 }
 
 .agenda-xarxa-badge {
-  background: var(--sun-15);
-  color: var(--ink);
+  background: var(--magenta-15);
+  color: var(--magenta-text);
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 700;
@@ -708,7 +706,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgb(44 43 42 / 0.55);
+  background: rgb(22 32 64 / 0.55);
   backdrop-filter: blur(2px);
   z-index: 120;
   align-items: center;
