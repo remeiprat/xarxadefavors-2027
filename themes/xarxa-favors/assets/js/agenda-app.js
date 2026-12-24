@@ -5,8 +5,6 @@
 
   let allActivities = [];
   let hasLoadedActivities = false;
-  let activeTab = 'agenda'; // 'agenda' | 'mine'
-  let isEditingIdentity = false;
   let selectedDate = null; // Format 'AAAA-MM-DD'
   const now = new Date();
   let calYear = now.getFullYear();
@@ -84,12 +82,6 @@
     if (!target) return null;
     const apuntats = act.apuntats || [];
     return apuntats.find(function (nom) { return normalizeName(nom) === target; }) || null;
-  }
-
-  function getMyActivities() {
-    const userName = getSavedName();
-    if (!userName) return [];
-    return allActivities.filter(function (a) { return Boolean(findMySignupName(a, userName)); });
   }
 
   // Utilitats de dates
@@ -429,16 +421,11 @@
 
       hasLoadedActivities = true;
       applyFiltersAndRender();
-      renderMyActivities();
     } catch (err) {
       hasLoadedActivities = true;
       updateFilterUI();
       renderCalendar();
-      const errMsg = '<div class="empty-state">No s\'han pogut carregar les activitats ara mateix. Torna-ho a provar en uns segons.</div>';
-      container.innerHTML = errMsg;
-      document.getElementById('myActivitiesContainer').innerHTML = errMsg;
-      renderMyIdentityBar();
-      updateMyCountBadge();
+      container.innerHTML = '<div class="empty-state">No s\'han pogut carregar les activitats ara mateix. Torna-ho a provar en uns segons.</div>';
     }
   }
 
@@ -491,21 +478,14 @@
     }
   }
 
-  function buildCardHtml(act, options) {
-    const opts = options || {};
-    const mode = opts.mode || 'agenda';
+  function buildCardHtml(act) {
     const isXarxa = act.origen === 'Proposta Xarxa';
     const apuntats = act.apuntats || [];
-    const userName = getSavedName();
-    const myExactName = opts.myExactName || findMySignupName(act, userName);
-    const myNorm = normalizeName(userName);
+    const myNorm = normalizeName(getSavedName());
 
     const chipsHtml = apuntats.length
       ? apuntats.map(function (nom) {
           const isMe = Boolean(myNorm && normalizeName(nom) === myNorm);
-          if (mode === 'mine') {
-            return '<span class="agenda-chip ' + (isMe ? 'is-me' : '') + '">' + escapeHtml(nom) + (isMe ? ' (tu)' : '') + '</span>';
-          }
           return '<span class="agenda-chip ' + (isMe ? 'is-me' : '') + '">' +
             escapeHtml(nom) +
             '<button type="button" data-action="leave" data-id="' + escapeHtml(act.id) + '" data-nom="' + escapeHtml(nom) + '" title="Desapuntar ' + escapeHtml(nom) + '">×</button>' +
@@ -513,9 +493,7 @@
         }).join('')
       : '<span class="agenda-empty-attendees">Encara no hi ha ningú apuntat. Anima\'t a estrenar la llista!</span>';
 
-    const headerActionHtml = mode === 'mine' && myExactName
-      ? '<button type="button" class="agenda-btn-leave" data-action="leave" data-id="' + escapeHtml(act.id) + '" data-nom="' + escapeHtml(myExactName) + '">Desapuntar-me</button>'
-      : '<button type="button" class="agenda-btn-join" data-action="join" data-id="' + escapeHtml(act.id) + '" data-titol="' + escapeHtml(act.titol) + '">M\'hi apunto</button>';
+    const headerActionHtml = '<button type="button" class="agenda-btn-join" data-action="join" data-id="' + escapeHtml(act.id) + '" data-titol="' + escapeHtml(act.titol) + '">M\'hi apunto</button>';
 
     return '<article class="card agenda-card ' + (isXarxa ? 'is-xarxa' : '') + '">' +
       '<div class="agenda-card-top">' +
@@ -561,125 +539,6 @@
     return html;
   }
 
-  function setActiveTab(tab) {
-    activeTab = tab;
-    const isAgenda = tab === 'agenda';
-    const tabAgenda = document.getElementById('tabAgenda');
-    const tabMine = document.getElementById('tabMine');
-    const agendaPanel = document.getElementById('agendaPanel');
-    const myPanel = document.getElementById('myActivitiesPanel');
-
-    tabAgenda.classList.toggle('is-active', isAgenda);
-    tabAgenda.setAttribute('aria-selected', String(isAgenda));
-    tabMine.classList.toggle('is-active', !isAgenda);
-    tabMine.setAttribute('aria-selected', String(!isAgenda));
-
-    agendaPanel.classList.toggle('is-active', isAgenda);
-    myPanel.classList.toggle('is-active', !isAgenda);
-
-    if (!isAgenda) renderMyActivities();
-  }
-
-  function updateMyCountBadge() {
-    const badge = document.getElementById('myCountBadge');
-    const userName = getSavedName();
-    if (!userName || !hasLoadedActivities) {
-      badge.classList.remove('visible');
-      return;
-    }
-    badge.textContent = String(getMyActivities().length);
-    badge.classList.add('visible');
-  }
-
-  function renderMyIdentityBar() {
-    const bar = document.getElementById('myIdentityBar');
-    const userName = getSavedName();
-
-    if (userName && !isEditingIdentity) {
-      bar.innerHTML =
-        '<div class="agenda-identity-row">' +
-          '<span class="agenda-identity-label">👤 Apuntat/da com a <strong>' + escapeHtml(userName) + '</strong></span>' +
-          '<button type="button" class="agenda-btn-outline" id="changeNameBtn">Canviar nom</button>' +
-        '</div>';
-      document.getElementById('changeNameBtn').addEventListener('click', function () {
-        isEditingIdentity = true;
-        renderMyIdentityBar();
-        const input = document.getElementById('identityInput');
-        if (input) { input.focus(); input.select(); }
-      });
-      return;
-    }
-
-    bar.innerHTML =
-      '<p class="agenda-identity-help">Escriu el nom amb què t\'apuntes a les activitats per consultar i gestionar les teves inscripcions:</p>' +
-      '<form id="identityForm" class="agenda-identity-form" novalidate>' +
-        '<input type="text" id="identityInput" value="' + escapeHtml(userName) + '" placeholder="Ex: Maria R." maxlength="40" aria-label="El teu nom" />' +
-        '<div class="agenda-identity-actions">' +
-          (userName ? '<button type="button" class="button button--ghost" id="cancelNameBtn">Cancel·lar</button>' : '') +
-          '<button type="submit" class="button button--primary">Guardar</button>' +
-        '</div>' +
-      '</form>';
-
-    document.getElementById('identityForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const input = document.getElementById('identityInput');
-      const newName = input.value.trim();
-      if (!newName) {
-        showToast('Escriu el teu nom per veure les teves activitats.');
-        input.focus();
-        return;
-      }
-      localStorage.setItem('xarxa_nom', newName);
-      isEditingIdentity = false;
-      showToast('Mostrant les activitats de ' + newName);
-      applyFiltersAndRender();
-      renderMyActivities();
-    });
-
-    const cancelBtn = document.getElementById('cancelNameBtn');
-    if (cancelBtn) {
-      cancelBtn.addEventListener('click', function () {
-        isEditingIdentity = false;
-        renderMyIdentityBar();
-      });
-    }
-  }
-
-  function renderMyActivities() {
-    renderMyIdentityBar();
-    updateMyCountBadge();
-
-    const container = document.getElementById('myActivitiesContainer');
-    const userName = getSavedName();
-
-    if (!hasLoadedActivities) {
-      container.innerHTML = '<div class="empty-state">Carregant les teves activitats...</div>';
-      return;
-    }
-    if (!userName) {
-      container.innerHTML =
-        '<div class="empty-state">' +
-          '<p style="margin-bottom: 1rem;">Introdueix el teu nom a dalt o apunta\'t a qualsevol activitat de l\'Agenda per veure-la aquí.</p>' +
-          '<button type="button" class="button button--primary" data-action="go-agenda">Veure l\'Agenda</button>' +
-        '</div>';
-      return;
-    }
-
-    const myActs = getMyActivities();
-    if (myActs.length === 0) {
-      container.innerHTML =
-        '<div class="empty-state">' +
-          '<p style="margin-bottom: 1rem;">Encara no t\'has apuntat a cap activitat propera com a <strong>' + escapeHtml(userName) + '</strong>.</p>' +
-          '<button type="button" class="button button--primary" data-action="go-agenda">Veure l\'Agenda</button>' +
-        '</div>';
-      return;
-    }
-
-    container.innerHTML = buildGroupedActivitiesHtml(myActs, function (act) {
-      return buildCardHtml(act, { mode: 'mine', myExactName: findMySignupName(act, userName) });
-    });
-  }
-
   function renderActivities() {
     const container = document.getElementById('activitiesContainer');
     const filtered = getFilteredActivities();
@@ -701,13 +560,11 @@
     if (selectedDate) {
       container.innerHTML =
         '<h2 class="agenda-section-title">Activitats del ' + formatDisplayDate(selectedDate) + '</h2>' +
-        filtered.map(function (act) { return buildCardHtml(act, { mode: 'agenda' }); }).join('');
+        filtered.map(buildCardHtml).join('');
       return;
     }
 
-    container.innerHTML = buildGroupedActivitiesHtml(filtered, function (act) {
-      return buildCardHtml(act, { mode: 'agenda' });
-    });
+    container.innerHTML = buildGroupedActivitiesHtml(filtered, buildCardHtml);
   }
 
   async function postAction(payload) {
@@ -762,7 +619,6 @@
     const action = btn.dataset.action;
     if (action === 'join') openJoinModal(btn.dataset.id, btn.dataset.titol);
     else if (action === 'leave') desapuntar(btn.dataset.id, btn.dataset.nom, btn);
-    else if (action === 'go-agenda') setActiveTab('agenda');
     else if (action === 'clear-filters') clearAllFilters();
   }
 
@@ -817,7 +673,7 @@
       const key = btn.getAttribute('data-filter-participation');
       const nextVal = !filters[key];
       if (key === 'mine' && nextVal && !getSavedName()) {
-        showToast('Primer guarda el teu nom a «Les meves activitats» o apunta\'t a una activitat.');
+        showToast("Apunta't primer a alguna activitat perquè puguem recordar el teu nom en aquest dispositiu.");
       }
       filters[key] = nextVal;
       applyFiltersAndRender();
@@ -834,10 +690,7 @@
   });
 
   // Inicialització d'esdeveniments principals
-  document.getElementById('tabAgenda').addEventListener('click', function () { setActiveTab('agenda'); });
-  document.getElementById('tabMine').addEventListener('click', function () { setActiveTab('mine'); });
   document.getElementById('activitiesContainer').addEventListener('click', handleActivitiesClick);
-  document.getElementById('myActivitiesContainer').addEventListener('click', handleActivitiesClick);
 
   document.getElementById('openProposalBtn').addEventListener('click', function () {
     document.getElementById('propData').min = toISO(new Date());
@@ -874,7 +727,6 @@
       const res = await postAction({ accio: 'apuntar', id_activitat: idAct, nom: nom });
       if (res.ok) {
         localStorage.setItem('xarxa_nom', nom);
-        isEditingIdentity = false;
         closeModal('joinModal');
         showToast('Apuntat/da: ' + nom);
         await loadActivities();
@@ -974,6 +826,5 @@
   });
 
   renderCalendar();
-  renderMyIdentityBar();
   loadActivities();
 })();
