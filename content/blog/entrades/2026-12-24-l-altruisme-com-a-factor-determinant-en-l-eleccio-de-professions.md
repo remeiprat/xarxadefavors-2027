@@ -1,7 +1,7 @@
 ---
 title: "L'altruisme com a factor determinant en l'elecció de professions sanitàries"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "La recerca identifica l'altruisme com un tret psicològic clau en les persones que decideixen dedicar-se a la cura dels altres."
 description: "La recerca identifica l'altruisme com un tret psicològic clau en les persones que decideixen dedicar-se a la cura dels altres."
 xarxaId: "XF-0009"
