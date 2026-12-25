@@ -1,0 +1,471 @@
+(function () {
+  'use strict';
+
+  var MAX_PHOTOS = 6;
+  var MAX_RAW_FILE_BYTES = 10 * 1024 * 1024; // 10 MB per arxiu original
+  var MAX_COMPRESSED_DIM = 1600;
+  var JPEG_QUALITY = 0.82;
+  var ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp'];
+
+  var openBtn = document.getElementById('openPassadaBtn');
+  var modal = document.getElementById('passadaModal');
+  var successModal = document.getElementById('passadaSuccessModal');
+  var form = document.getElementById('passadaForm');
+  if (!openBtn || !modal || !successModal || !form) return;
+
+  var submitUrl = (modal.getAttribute('data-submit-url') || '').trim();
+  var titolInput = document.getElementById('passadaTitol');
+  var dataInput = document.getElementById('passadaData');
+  var horaInput = document.getElementById('passadaHora');
+  var llocInput = document.getElementById('passadaLloc');
+  var categoriaInput = document.getElementById('passadaCategoria');
+  var cronicaInput = document.getElementById('passadaCronica');
+  var charCountEl = document.getElementById('passadaCharCount');
+  var fotosInput = document.getElementById('passadaFotos');
+  var dropzone = document.getElementById('passadaDropzone');
+  var previewsEl = document.getElementById('passadaFotosPreview');
+  var whatsappInput = document.getElementById('passadaWhatsapp');
+  var websiteInput = document.getElementById('passadaWebsite');
+  var errorBox = document.getElementById('passadaFormError');
+  var submitBtn = document.getElementById('passadaSubmitBtn');
+  var successTitleEl = document.getElementById('passadaSuccessActivity');
+  var successMetaEl = document.getElementById('passadaSuccessMeta');
+  var toastEl = document.getElementById('passadaToast');
+
+  var selectedPhotos = []; // Array de { id, file, objectUrl }
+  var nextPhotoSeq = 1;
+  var toastTimer = null;
+  var isSubmitting = false;
+
+  function toTodayISO() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 3600);
+  }
+
+  function showFormError(msg) {
+    if (!errorBox) return;
+    if (!msg) {
+      errorBox.textContent = '';
+      errorBox.hidden = true;
+      return;
+    }
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+  }
+
+  function updateCharCount() {
+    if (!charCountEl || !cronicaInput) return;
+    charCountEl.textContent = cronicaInput.value.length + ' / 6000';
+  }
+
+  function openModal(el) {
+    if (!el) return;
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(el) {
+    if (!el) return;
+    el.classList.remove('open');
+    if (!document.querySelector('.passada-modal-backdrop.open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function buildWhatsappLink(rawPhone) {
+    var cleaned = String(rawPhone || '').trim();
+    if (!cleaned) return '';
+    if (/^https?:\/\/wa\.me\/\d{9,15}$/i.test(cleaned)) return cleaned;
+    var hasPlus = cleaned.indexOf('+') === 0;
+    var digits = cleaned.replace(/\D/g, '');
+    if (!digits) return '';
+    if (!hasPlus && digits.indexOf('00') === 0) {
+      digits = digits.slice(2);
+    } else if (!hasPlus && digits.length === 9) {
+      digits = '34' + digits;
+    }
+    if (digits.length < 9 || digits.length > 15) return null;
+    return 'https://wa.me/' + digits;
+  }
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function clearSelectedPhotos() {
+    selectedPhotos.forEach(function (item) {
+      try { URL.revokeObjectURL(item.objectUrl); } catch (e) {}
+    });
+    selectedPhotos = [];
+    if (fotosInput) fotosInput.value = '';
+    renderPreviews();
+  }
+
+  function removePhotoById(id) {
+    var next = [];
+    selectedPhotos.forEach(function (item) {
+      if (item.id === id) {
+        try { URL.revokeObjectURL(item.objectUrl); } catch (e) {}
+      } else {
+        next.push(item);
+      }
+    });
+    selectedPhotos = next;
+    renderPreviews();
+  }
+
+  function renderPreviews() {
+    if (!previewsEl) return;
+    previewsEl.textContent = '';
+
+    selectedPhotos.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'passada-preview-item';
+
+      var img = document.createElement('img');
+      img.className = 'passada-preview-img';
+      img.src = item.objectUrl;
+      img.alt = 'Previsualització: ' + item.file.name;
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'passada-preview-remove';
+      removeBtn.setAttribute('aria-label', 'Treure foto ' + item.file.name);
+      removeBtn.textContent = '✕';
+      removeBtn.addEventListener('click', function () {
+        removePhotoById(item.id);
+      });
+
+      var caption = document.createElement('span');
+      caption.className = 'passada-preview-caption';
+      caption.textContent = formatFileSize(item.file.size);
+
+      card.appendChild(img);
+      card.appendChild(removeBtn);
+      card.appendChild(caption);
+      previewsEl.appendChild(card);
+    });
+  }
+
+  function addFiles(fileList) {
+    showFormError('');
+    var files = Array.prototype.slice.call(fileList || []);
+    if (files.length === 0) return;
+
+    var rejectedMessages = [];
+
+    for (var i = 0; i < files.length; i++) {
+      var file = files[i];
+      if (selectedPhotos.length >= MAX_PHOTOS) {
+        rejectedMessages.push('Màxim ' + MAX_PHOTOS + ' fotos per crònica.');
+        break;
+      }
+
+      var mime = (file.type || '').toLowerCase();
+      if (ALLOWED_MIME.indexOf(mime) === -1) {
+        rejectedMessages.push('«' + file.name + '» no és JPG, PNG ni WebP.');
+        continue;
+      }
+
+      if (file.size > MAX_RAW_FILE_BYTES) {
+        rejectedMessages.push('«' + file.name + '» supera els 10 MB.');
+        continue;
+      }
+
+      selectedPhotos.push({
+        id: nextPhotoSeq++,
+        file: file,
+        objectUrl: URL.createObjectURL(file)
+      });
+    }
+
+    if (fotosInput) fotosInput.value = '';
+    renderPreviews();
+
+    if (rejectedMessages.length > 0) {
+      showFormError(rejectedMessages.join(' '));
+    }
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(new Error('No s\'ha pogut llegir la imatge ' + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressImageFile(file) {
+    return readFileAsDataUrl(file).then(function (dataUrl) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth || img.width;
+            var h = img.naturalHeight || img.height;
+            if (!w || !h) {
+              reject(new Error('Imatge no vàlida: ' + file.name));
+              return;
+            }
+
+            var scale = Math.min(1, MAX_COMPRESSED_DIM / Math.max(w, h));
+            var targetW = Math.max(1, Math.round(w * scale));
+            var targetH = Math.max(1, Math.round(h * scale));
+
+            // Si ja és petita i dins les dimensions, podem conservar-la tal qual
+            if (scale === 1 && file.size <= 350 * 1024 && ALLOWED_MIME.indexOf(file.type) !== -1) {
+              var rawB64 = String(dataUrl).split(',')[1] || '';
+              resolve({
+                name: file.name,
+                mimeType: file.type,
+                dataBase64: rawB64
+              });
+              return;
+            }
+
+            var canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            var outDataUrl = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+            var b64 = outDataUrl.split(',')[1] || '';
+            resolve({
+              name: file.name.replace(/\.[^.]+$/, '') + '.jpg',
+              mimeType: 'image/jpeg',
+              dataBase64: b64
+            });
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = function () {
+          reject(new Error('No s\'ha pogut processar la foto ' + file.name));
+        };
+        img.src = dataUrl;
+      });
+    });
+  }
+
+  // Esdeveniments d'obertura i tancament
+  openBtn.addEventListener('click', function () {
+    showFormError('');
+    if (dataInput) dataInput.max = toTodayISO();
+    updateCharCount();
+    openModal(modal);
+    if (titolInput) titolInput.focus();
+  });
+
+  document.querySelectorAll('[data-close-passada-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-close-passada-modal');
+      if (isSubmitting && targetId === 'passadaModal') return;
+      closeModal(document.getElementById(targetId));
+      openBtn.focus();
+    });
+  });
+
+  [modal, successModal].forEach(function (backdrop) {
+    backdrop.addEventListener('click', function (e) {
+      if (e.target !== backdrop) return;
+      if (backdrop.getAttribute('data-close-only-x') === 'true') return;
+      if (isSubmitting) return;
+      closeModal(backdrop);
+      openBtn.focus();
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || isSubmitting) return;
+    if (modal.classList.contains('open')) {
+      closeModal(modal);
+      openBtn.focus();
+    }
+  });
+
+  if (cronicaInput) {
+    cronicaInput.addEventListener('input', updateCharCount);
+  }
+
+  if (fotosInput) {
+    fotosInput.addEventListener('change', function () {
+      addFiles(fotosInput.files);
+    });
+  }
+
+  if (dropzone) {
+    ['dragenter', 'dragover'].forEach(function (evtName) {
+      dropzone.addEventListener(evtName, function (e) {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function (evtName) {
+      dropzone.addEventListener(evtName, function (e) {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+      });
+    });
+    dropzone.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        addFiles(e.dataTransfer.files);
+      }
+    });
+  }
+
+  // Enviament del formulari
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (isSubmitting) return;
+    showFormError('');
+
+    if (!submitUrl) {
+      showFormError('El formulari encara no té configurada la connexió amb el servidor.');
+      return;
+    }
+
+    var titol = titolInput.value.trim();
+    var dataVal = dataInput.value.trim();
+    var horaVal = horaInput.value.trim();
+    var lloc = llocInput.value.trim();
+    var categoria = categoriaInput ? categoriaInput.value.trim() : '';
+    var cronica = cronicaInput.value.trim();
+    var whatsappRaw = whatsappInput ? whatsappInput.value.trim() : '';
+    var websiteVal = websiteInput ? websiteInput.value.trim() : '';
+
+    if (!titol) {
+      showFormError("Escriu el títol de l'activitat.");
+      titolInput.focus();
+      return;
+    }
+    if (!dataVal) {
+      showFormError("Selecciona la data en què es va fer l'activitat.");
+      dataInput.focus();
+      return;
+    }
+    if (dataVal > toTodayISO()) {
+      showFormError("La data d'una activitat realitzada no pot ser futura.");
+      dataInput.focus();
+      return;
+    }
+    if (!horaVal) {
+      showFormError("Indica l'hora de l'activitat.");
+      horaInput.focus();
+      return;
+    }
+    if (!lloc) {
+      showFormError("Indica el lloc on es va celebrar l'activitat.");
+      llocInput.focus();
+      return;
+    }
+    if (cronica.length < 10) {
+      showFormError("Escriu una crònica d'almenys 10 caràcters.");
+      cronicaInput.focus();
+      return;
+    }
+
+    var whatsappUrl = '';
+    if (whatsappRaw) {
+      whatsappUrl = buildWhatsappLink(whatsappRaw);
+      if (whatsappUrl === null) {
+        showFormError('El número de WhatsApp no té un format vàlid (p. ex. 612 345 678).');
+        whatsappInput.focus();
+        return;
+      }
+    }
+
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = selectedPhotos.length > 0 ? 'Processant fotos...' : 'Enviant...';
+
+    try {
+      var fotosPayload = [];
+      for (var i = 0; i < selectedPhotos.length; i++) {
+        submitBtn.textContent = 'Processant foto ' + (i + 1) + ' de ' + selectedPhotos.length + '...';
+        var compressed = await compressImageFile(selectedPhotos[i].file);
+        fotosPayload.push(compressed);
+      }
+
+      submitBtn.textContent = 'Enviant crònica...';
+
+      var response = await fetch(submitUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          accio: 'enviar_passada',
+          titol: titol,
+          data: dataVal,
+          hora: horaVal,
+          lloc: lloc,
+          categoria: categoria,
+          cronica: cronica,
+          whatsapp: whatsappUrl,
+          website: websiteVal,
+          fotos: fotosPayload
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Error del servidor (HTTP ' + response.status + ')');
+      }
+
+      var result = await response.json();
+      if (!result || !result.ok) {
+        throw new Error((result && result.error) || "No s'ha pogut desar la crònica.");
+      }
+
+      var submittedTitle = titol;
+      var savedPhotosCount = typeof result.fotosDesades === 'number' ? result.fotosDesades : fotosPayload.length;
+
+      form.reset();
+      if (horaInput) horaInput.value = '10:00';
+      clearSelectedPhotos();
+      updateCharCount();
+      closeModal(modal);
+
+      if (successTitleEl) {
+        successTitleEl.textContent = submittedTitle;
+        successTitleEl.hidden = false;
+      }
+      if (successMetaEl) {
+        if (savedPhotosCount > 0) {
+          successMetaEl.textContent = savedPhotosCount === 1
+            ? 'S\'ha adjuntat 1 foto correctament.'
+            : 'S\'han adjuntat ' + savedPhotosCount + ' fotos correctament.';
+          successMetaEl.hidden = false;
+        } else {
+          successMetaEl.hidden = true;
+        }
+      }
+
+      openModal(successModal);
+      showToast('Crònica enviada per a revisió!');
+    } catch (err) {
+      var msg = (err && err.message) ? err.message : 'Error de connexió. Torna-ho a provar en uns segons.';
+      showFormError(msg);
+      showToast('No s\'ha pogut enviar la crònica.');
+    } finally {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar crònica';
+    }
+  });
+})();
