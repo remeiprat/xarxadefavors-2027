@@ -1,8 +1,8 @@
 ---
 title: "Trobada als Amics de les Arts"
-date: 2006-12-14
-eventDate: 2006-12-14
-eventTime: "19;30 h"
+date: 2026-12-14
+eventDate: 2026-12-14
+eventTime: "19:30 h"
 location: "Terrassa"
 category: "Quedem?"
 summary: "Un vespre d'agradables converses i una bona infusió  😃🫖☕"
@@ -16,4 +16,4 @@ Dilluns 14 de desembre l'Edwin, la Carme, l'Elisa i la Remei ens vam trobar als 
 
 ## Fotos de la trobada
 
-![Trobada als Amics de les Arts](/passades/2006-12-14-trobada-als-amics-de-les-arts-1.jpg)
+![Trobada als Amics de les Arts](/passades/2026-12-14-trobada-als-amics-de-les-arts-1.jpg)
