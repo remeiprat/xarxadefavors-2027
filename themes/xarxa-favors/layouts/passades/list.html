@@ -1,9 +1,17 @@
 {{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
 
+{{ define "head" }}
+  {{ partial "head.html" . }}
+  {{- with resources.Get "css/passades-form.css" -}}
+    {{- $css := . | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- end -}}
+{{ end }}
+
 {{ define "main" }}
   {{ partial "page-hero.html" . }}
 
-  <section class="section section--tight">
+  <section class="section section--tight passades-section">
     <div class="container">
       {{ partial "blog-tabs.html" . }}
 
@@ -32,4 +40,167 @@
     "hideWhatsapp" true
     "extraAction" (dict "label" "Entra a l'agenda" "url" "/agenda/" "icon" "calendar")
   ) }}
+
+  <!-- Botó flotant per compartir la crònica d'una activitat realitzada -->
+  <button
+    id="openPassadaBtn"
+    type="button"
+    class="button button--primary passada-fab"
+    aria-haspopup="dialog"
+    aria-controls="passadaModal"
+  >
+    <span aria-hidden="true">＋</span>
+    <span>Compartir una activitat realitzada</span>
+  </button>
+
+  <!-- Modal: Formulari d'enviament de crònica -->
+  <div
+    id="passadaModal"
+    class="passada-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="passadaModalTitle"
+    data-submit-url="{{ site.Params.passadesSubmitURL }}"
+  >
+    <div class="passada-modal">
+      <div class="passada-modal-header">
+        <h2 id="passadaModalTitle">Compartir una activitat realitzada</h2>
+        <button type="button" class="passada-modal-close" data-close-passada-modal="passadaModal" aria-label="Tancar formulari">✕</button>
+      </div>
+      <p class="passada-modal-subtitle">
+        Explica'ns com va anar una trobada o activitat ja celebrada. Quedarà pendent de revisió i, un cop aprovada per l'administració, es publicarà aquí.
+      </p>
+
+      <form id="passadaForm" novalidate>
+        <!-- Camp anti-spam ocult -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="passadaWebsite">No omplis aquest camp</label>
+          <input type="text" id="passadaWebsite" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="passada-field">
+          <label for="passadaTitol">Títol de l'activitat *</label>
+          <input type="text" id="passadaTitol" name="titol" placeholder="Ex: Passejada matinal pel Parc de Vallparadís" maxlength="140" required />
+        </div>
+
+        <div class="passada-field-row">
+          <div class="passada-field">
+            <label for="passadaData">Data *</label>
+            <input type="date" id="passadaData" name="data" required />
+          </div>
+          <div class="passada-field">
+            <label for="passadaHora">Hora *</label>
+            <input type="time" id="passadaHora" name="hora" value="10:00" required />
+          </div>
+        </div>
+
+        <div class="passada-field-row">
+          <div class="passada-field">
+            <label for="passadaLloc">Lloc *</label>
+            <input type="text" id="passadaLloc" name="lloc" placeholder="Ex: Plaça Vella, Terrassa" maxlength="140" required />
+          </div>
+          <div class="passada-field">
+            <label for="passadaCategoria">Grup / Categoria (opcional)</label>
+            <select id="passadaCategoria" name="categoria">
+              <option value="">Selecciona un grup (opcional)</option>
+              <option value="Caminem">Caminem</option>
+              <option value="Quedem?">Quedem?</option>
+              <option value="Cames i rodes">Cames i rodes</option>
+              <option value="Sortides culturals i d'oci">Sortides culturals i d'oci</option>
+              <option value="Jocs de taula">Jocs de taula</option>
+              <option value="Algú pot?">Algú pot?</option>
+              <option value="Xat de la Xarxa">Xat de la Xarxa</option>
+              <option value="De mà en mà">De mà en mà</option>
+              <option value="Comunitat">Comunitat</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="passada-field">
+          <div class="passada-label-row">
+            <label for="passadaCronica">Crònica *</label>
+            <span id="passadaCharCount" class="passada-char-count" aria-live="polite">0 / 6000</span>
+          </div>
+          <textarea
+            id="passadaCronica"
+            name="cronica"
+            rows="5"
+            maxlength="6000"
+            placeholder="Com va anar l'activitat? Qui hi va participar, què vau fer o quins bons moments en guardeu..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="passada-field">
+          <label for="passadaFotos">Fotos (opcional · màx. 6 imatges)</label>
+          <div id="passadaDropzone" class="passada-dropzone">
+            <input
+              type="file"
+              id="passadaFotos"
+              name="fotos"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              class="passada-file-input"
+            />
+            <label for="passadaFotos" class="passada-dropzone-label">
+              <span class="passada-dropzone-icon" aria-hidden="true">📷</span>
+              <span class="passada-dropzone-title">Afegeix o arrossega fotos aquí</span>
+              <span class="passada-dropzone-sub">JPG, PNG o WebP · màx. 10 MB per foto (s'optimitzen automàticament)</span>
+            </label>
+          </div>
+          <div id="passadaFotosPreview" class="passada-previews" aria-live="polite"></div>
+        </div>
+
+        <div class="passada-field">
+          <label for="passadaWhatsapp">WhatsApp de contacte (opcional, privat)</label>
+          <input
+            type="tel"
+            id="passadaWhatsapp"
+            name="whatsapp"
+            placeholder="Ex: 612 345 678"
+            inputmode="tel"
+            autocomplete="tel"
+          />
+          <p class="passada-field-hint">
+            Només s'utilitzarà en privat per contactar-te si cal aclarir algun detall abans de publicar-la. No es publicarà al web.
+          </p>
+        </div>
+
+        <div id="passadaFormError" class="passada-form-error" role="alert" hidden></div>
+
+        <div class="passada-modal-actions">
+          <button type="button" class="button button--ghost" data-close-passada-modal="passadaModal">Cancel·lar</button>
+          <button type="submit" class="button button--primary" id="passadaSubmitBtn">Enviar crònica</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmació de crònica enviada -->
+  <div
+    id="passadaSuccessModal"
+    class="passada-modal-backdrop"
+    data-close-only-x="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="passadaSuccessTitle"
+  >
+    <div class="passada-modal passada-modal--confirm">
+      <button type="button" class="passada-modal-close-x" data-close-passada-modal="passadaSuccessModal" aria-label="Tancar">✕</button>
+      <div class="passada-confirm-icon" aria-hidden="true">✅</div>
+      <h2 id="passadaSuccessTitle">Gràcies! Crònica enviada</h2>
+      <p>
+        La teva crònica s'ha registrat correctament i ha quedat <strong>pendent de revisió</strong> per part de l'administració. Un cop aprovada, apareixerà publicada a l'apartat d'Activitats passades.
+      </p>
+      <div id="passadaSuccessActivity" class="passada-confirm-title" hidden></div>
+      <p id="passadaSuccessMeta" class="passada-confirm-meta" hidden></p>
+    </div>
+  </div>
+
+  <div id="passadaToast" class="passada-toast" role="status" aria-live="polite"></div>
+
+  {{- with resources.Get "js/passades-form.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
 {{ end }}
