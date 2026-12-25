@@ -1,0 +1,421 @@
+/* ==========================================================================
+   FORMULARI D'ACTIVITATS PASSADES — XARXA DE FAVORS DE TERRASSA
+   Coherent amb 00-tokens.css i el botó flotant / modals de l'Agenda
+   ========================================================================== */
+
+.passades-section {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* Botó flotant inferior dret */
+.passada-fab {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(22, 32, 64, 0.24), 0 2px 6px rgba(22, 32, 64, 0.14);
+}
+
+.passada-fab:hover {
+  box-shadow: 0 12px 28px rgba(22, 32, 64, 0.3), 0 4px 10px rgba(22, 32, 64, 0.16);
+}
+
+/* Modals */
+.passada-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgb(22 32 64 / 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 120;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.passada-modal-backdrop.open {
+  display: flex;
+}
+
+.passada-modal {
+  position: relative;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  box-shadow: var(--shadow);
+}
+
+.passada-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.passada-modal h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.passada-modal-close,
+.passada-modal-close-x {
+  appearance: none;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.passada-modal-close:hover,
+.passada-modal-close-x:hover {
+  background: var(--brand-15);
+  border-color: var(--brand-40);
+}
+
+.passada-modal-close-x {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+}
+
+.passada-modal-subtitle {
+  margin: 0 0 1.15rem;
+  font-size: 0.95rem;
+  color: var(--ink-70);
+  line-height: 1.5;
+}
+
+/* Camps del formulari */
+.passada-field {
+  margin-bottom: 0.95rem;
+}
+
+.passada-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.passada-field label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.passada-char-count {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  color: var(--ink-70);
+}
+
+.passada-field input:not([type="file"]),
+.passada-field textarea,
+.passada-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-family: inherit;
+  transition: border-color var(--transition);
+}
+
+.passada-field textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+  line-height: 1.55;
+}
+
+.passada-field input:not([type="file"]):focus,
+.passada-field textarea:focus,
+.passada-field select:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  border-color: var(--brand-deep);
+}
+
+.passada-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.passada-field-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink-70);
+}
+
+/* Zona de càrrega i previsualització de fotos */
+.passada-dropzone {
+  position: relative;
+  border: 2px dashed var(--brand-40);
+  border-radius: var(--radius);
+  background: var(--paper);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.passada-dropzone.is-dragover,
+.passada-dropzone:hover {
+  background: var(--brand-15);
+  border-color: var(--brand);
+}
+
+.passada-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.passada-file-input:focus-visible + .passada-dropzone-label {
+  outline: 3px solid var(--brand-deep);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.passada-dropzone .passada-dropzone-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 1.15rem 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.passada-dropzone-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.passada-dropzone-title {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.passada-dropzone-sub {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ink-70);
+}
+
+.passada-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.passada-previews:empty {
+  display: none;
+}
+
+.passada-preview-item {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper);
+  aspect-ratio: 4 / 3;
+}
+
+.passada-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.passada-preview-remove {
+  appearance: none;
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(22 32 64 / 0.82);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.passada-preview-remove:hover {
+  background: var(--error);
+}
+
+.passada-preview-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.35rem;
+  background: rgb(22 32 64 / 0.72);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Error en línia */
+.passada-form-error {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--error-15);
+  color: var(--error);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.passada-form-error[hidden] {
+  display: none;
+}
+
+.passada-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+/* Modal de confirmació */
+.passada-modal--confirm {
+  text-align: center;
+  padding: 2rem 1.5rem 1.75rem;
+}
+
+.passada-confirm-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.passada-modal--confirm h2 {
+  margin-bottom: 0.6rem;
+}
+
+.passada-modal--confirm p {
+  color: var(--ink-70);
+  margin: 0 auto 0.6rem;
+  max-width: 34ch;
+  line-height: 1.55;
+}
+
+.passada-confirm-title {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-15);
+  color: var(--brand-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.passada-confirm-title[hidden],
+.passada-confirm-meta[hidden] {
+  display: none;
+}
+
+.passada-confirm-meta {
+  margin-top: 0.55rem !important;
+  font-size: 0.85rem;
+  color: var(--ink-70);
+}
+
+/* Toast */
+.passada-toast {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.passada-toast.show {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .passada-fab {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    width: auto;
+    font-size: 0.92rem;
+    padding: 0.65rem 1.05rem;
+  }
+
+  .passada-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .passada-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .passada-modal-actions .button {
+    width: 100%;
+  }
+}
