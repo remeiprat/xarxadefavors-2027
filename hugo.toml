@@ -14,6 +14,7 @@ disableKinds = ['taxonomy', 'term']
   whatsappURL = 'https://chat.whatsapp.com/GekxmhnIVbIJYywhRTPf0N'
   email = 'xarxadefavors@gmail.com'
   ogImage = '/brand/og-image.jpg'
+  passadesSubmitURL = 'https://script.google.com/macros/s/AKfycbzYwM7k4N41cUhOAmR_gcoZ30pnV3Qe392W7Ij8_x5j7RGUzALX3jFv9kmdbQlBUxaW9A/exec'
 
 [[menus.main]]
   name = 'Inici'
