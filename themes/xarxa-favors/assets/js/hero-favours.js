@@ -6,7 +6,6 @@
 
   var card = root.querySelector("[data-idea-card]");
   var textEl = root.querySelector("[data-idea-text]");
-  var counterEl = root.querySelector("[data-idea-counter]");
   var logoEl = root.querySelector(".idea-card__logo");
   var button = root.querySelector("[data-idea-next]");
   var live = root.querySelector("[data-hero-favours-live]");
@@ -80,9 +79,6 @@
       return;
     }
     textEl.textContent = favour.title;
-    if (counterEl) {
-      counterEl.textContent = deckPos + " / " + favours.length;
-    }
     if (announceChange && live) {
       live.textContent = "Nova idea de favor: " + favour.title;
     }
