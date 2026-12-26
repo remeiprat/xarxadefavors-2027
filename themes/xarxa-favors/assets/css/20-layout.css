@@ -237,6 +237,25 @@
   margin: 0;
 }
 
+.site-footer__legal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-footer__legal a {
+  color: rgb(252 247 239 / 0.82);
+  text-decoration: underline;
+  text-decoration-color: rgb(252 247 239 / 0.35);
+  text-underline-offset: 3px;
+}
+
+.site-footer__legal a:hover {
+  color: var(--brand-40);
+  text-decoration-color: var(--brand-40);
+}
+
 @media (max-width: 899px) {
   .site-header .site-nav,
   .site-header .site-header__cta {
