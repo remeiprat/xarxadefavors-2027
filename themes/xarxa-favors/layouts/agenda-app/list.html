@@ -133,6 +133,10 @@
         <div class="agenda-field">
           <label for="joinName">El teu nom (sense contrasenya)</label>
           <input type="text" id="joinName" placeholder="Ex: Maria R." required maxlength="40" />
+          <p class="agenda-field-hint">
+            El nom que indiquis es mostrarà a la llista pública d'apuntades d'aquesta activitat. Consulta la
+            <a href="{{ "/privacitat/" | relURL }}" target="_blank" rel="noopener noreferrer">Política de privacitat</a>.
+          </p>
         </div>
         <div class="agenda-modal-actions">
           <button type="button" class="button button--ghost" data-close-modal="joinModal">Cancel·lar</button>
@@ -189,6 +193,16 @@
           <label class="agenda-checkbox-label">
             <input type="checkbox" id="propGratuita" required />
             <span>Confirmo que aquesta activitat és 100% gratuïta i sense ànim de lucre.</span>
+          </label>
+        </div>
+        <div class="agenda-field">
+          <label class="agenda-checkbox-label">
+            <input type="checkbox" id="propPrivacitat" required />
+            <span>
+              He llegit i accepto la
+              <a href="{{ "/privacitat/" | relURL }}" target="_blank" rel="noopener noreferrer">Política de privacitat</a>
+              per a la gestió d'aquesta proposta. *
+            </span>
           </label>
         </div>
         <div class="agenda-modal-actions">
