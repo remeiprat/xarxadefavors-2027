@@ -904,6 +904,94 @@
   margin-top: 0.5rem;
 }
 
+.rss-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.rss-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.8vw, 1.75rem);
+}
+
+.rss-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rss-card h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.3rem;
+}
+
+.rss-card p {
+  margin: 0;
+  color: var(--ink-70);
+}
+
+.rss-card__url {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.82rem;
+  word-break: break-all;
+  user-select: all;
+}
+
+.rss-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.rss-card__raw {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  text-decoration: none;
+}
+
+.rss-card__raw:hover {
+  text-decoration: underline;
+}
+
+.rss-howto {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  background: var(--paper);
+}
+
+.rss-howto h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.55rem;
+}
+
+.rss-howto p,
+.rss-howto ol {
+  color: var(--ink-70);
+  max-width: 68ch;
+}
+
+@media (min-width: 900px) {
+  .rss-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 639px) {
   .event-card__date {
     flex-direction: row;

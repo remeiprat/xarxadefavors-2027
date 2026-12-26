@@ -32,6 +32,34 @@
     }
   }
 
+  // Copiar enllaços RSS a la pàgina /rss/
+  var copyRssBtns = document.querySelectorAll("[data-copy-rss]");
+  if (copyRssBtns.length > 0) {
+    var copyLive = document.querySelector("[data-rss-copy-live]");
+    copyRssBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var url = btn.getAttribute("data-copy-rss") || "";
+        if (!url) return;
+        var label = btn.querySelector("span") || btn;
+        var origText = label.textContent;
+        function markCopied() {
+          label.textContent = "Enllaç copiat ✓";
+          if (copyLive) copyLive.textContent = "Enllaç RSS copiat: " + url;
+          window.setTimeout(function () {
+            label.textContent = origText;
+          }, 2200);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(url).then(markCopied).catch(function () {
+            window.prompt("Copia aquest enllaç RSS:", url);
+          });
+        } else {
+          window.prompt("Copia aquest enllaç RSS:", url);
+        }
+      });
+    });
+  }
+
   var dialog = document.querySelector("[data-community-dialog]");
   if (!dialog || typeof dialog.showModal !== "function") {
     return;

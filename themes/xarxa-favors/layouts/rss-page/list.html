@@ -1,0 +1,55 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  {{- $feeds := slice
+    (dict "title" "Tot el blog" "badge" "Recomanat" "desc" "Totes les publicacions noves: tant els articles científics de Temes d'interès com les cròniques d'Activitats passades." "url" ("blog/index.xml" | absURL))
+    (dict "title" "Temes d'interès" "badge" "Ciència i altruisme" "desc" "Només els resums en català d'estudis científics sobre altruisme, comunitat, salut social i voluntariat." "url" ("blog/entrades/index.xml" | absURL))
+    (dict "title" "Activitats passades" "badge" "Cròniques" "desc" "Només les cròniques i fotografies de les trobades i sortides ja celebrades a Terrassa." "url" ("blog/passades/index.xml" | absURL))
+  -}}
+
+  <section class="section section--tight">
+    <div class="container">
+      <a class="back-link" href="{{ "/blog/" | relURL }}">
+        {{ partial "icon.html" (dict "name" "arrow-left" "class" "icon") }}
+        <span>Tornar al blog</span>
+      </a>
+
+      <div class="rss-grid">
+        {{ range $feeds }}
+          <article class="card rss-card">
+            <div class="rss-card__top">
+              <div class="icon-badge">{{ partial "icon.html" (dict "name" "rss" "class" "icon") }}</div>
+              <span class="chip">{{ .badge }}</span>
+            </div>
+            <h2>{{ .title }}</h2>
+            <p>{{ .desc }}</p>
+            <code class="rss-card__url">{{ .url }}</code>
+            <div class="rss-card__actions">
+              <button type="button" class="button button--primary" data-copy-rss="{{ .url }}">
+                <span>Copia l'enllaç RSS</span>
+              </button>
+              <a class="rss-card__raw" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+                <span>Fitxer XML</span>
+                {{ partial "icon.html" (dict "name" "external" "class" "icon") }}
+              </a>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+
+      <p class="visually-hidden" aria-live="polite" data-rss-copy-live></p>
+
+      <div class="card rss-howto">
+        <h2>Què és l'RSS i com funciona?</h2>
+        <p>Un canal RSS és una adreça oberta que permet rebre automàticament cada publicació nova d'un web en una aplicació gratuïta (sense donar el teu correu ni dependre d'algorismes):</p>
+        <ol>
+          <li>Clica <strong>«Copia l'enllaç RSS»</strong> del canal que t'interessi.</li>
+          <li>Obre el teu lector de notícies preferit (per exemple <strong>Feedly</strong>, <strong>Inoreader</strong>, <strong>NetNewsWire</strong>, <strong>Feeder</strong> o <strong>Thunderbird</strong>).</li>
+          <li>Enganxa-hi l'enllaç a l'opció d'afegir un canal o font nova, i llestos!</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+{{ end }}
