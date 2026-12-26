@@ -53,12 +53,10 @@
     <span>Compartir una activitat realitzada</span>
   </button>
 
-  <!-- Modal: Formulari d'enviament de crònica -->
-  <div
+  <!-- Modal: Formulari d'enviament de crònica (dialog natiu: Esc, focus atrapat i retorn del focus) -->
+  <dialog
     id="passadaModal"
-    class="passada-modal-backdrop"
-    role="dialog"
-    aria-modal="true"
+    class="passada-dialog"
     aria-labelledby="passadaModalTitle"
     data-submit-url="{{ site.Params.passadesSubmitURL }}"
   >
@@ -184,15 +182,13 @@
         </div>
       </form>
     </div>
-  </div>
+  </dialog>
 
   <!-- Modal: Confirmació de crònica enviada -->
-  <div
+  <dialog
     id="passadaSuccessModal"
-    class="passada-modal-backdrop"
+    class="passada-dialog"
     data-close-only-x="true"
-    role="dialog"
-    aria-modal="true"
     aria-labelledby="passadaSuccessTitle"
   >
     <div class="passada-modal passada-modal--confirm">
@@ -205,7 +201,7 @@
       <div id="passadaSuccessActivity" class="passada-confirm-title" hidden></div>
       <p id="passadaSuccessMeta" class="passada-confirm-meta" hidden></p>
     </div>
-  </div>
+  </dialog>
 
   <div id="passadaToast" class="passada-toast" role="status" aria-live="polite"></div>
 

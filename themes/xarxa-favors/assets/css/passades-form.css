@@ -21,21 +21,22 @@
   box-shadow: 0 12px 28px rgba(22, 32, 64, 0.3), 0 4px 10px rgba(22, 32, 64, 0.16);
 }
 
-/* Modals */
-.passada-modal-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgb(22 32 64 / 0.55);
-  backdrop-filter: blur(2px);
-  z-index: 120;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
+/* Modals (element natiu <dialog> obert amb showModal()) */
+.passada-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: min(560px, calc(100% - 2rem));
+  max-width: 560px;
+  max-height: 92dvh;
+  margin: auto;
+  overflow: visible;
 }
 
-.passada-modal-backdrop.open {
-  display: flex;
+.passada-dialog::backdrop {
+  background: rgb(22 32 64 / 0.55);
+  backdrop-filter: blur(2px);
 }
 
 .passada-modal {
