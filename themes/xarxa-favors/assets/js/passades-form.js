@@ -25,6 +25,7 @@
   var dropzone = document.getElementById('passadaDropzone');
   var previewsEl = document.getElementById('passadaFotosPreview');
   var whatsappInput = document.getElementById('passadaWhatsapp');
+  var consentimentInput = document.getElementById('passadaConsentiment');
   var websiteInput = document.getElementById('passadaWebsite');
   var errorBox = document.getElementById('passadaFormError');
   var submitBtn = document.getElementById('passadaSubmitBtn');
@@ -392,6 +393,12 @@
       }
     }
 
+    if (consentimentInput && !consentimentInput.checked) {
+      showFormError("Cal confirmar que les persones que surten a les fotos i a la crònica hi estan d'acord i acceptar la Política de privacitat.");
+      consentimentInput.focus();
+      return;
+    }
+
     isSubmitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = selectedPhotos.length > 0 ? 'Processant fotos...' : 'Enviant...';
@@ -418,6 +425,7 @@
           categoria: categoria,
           cronica: cronica,
           whatsapp: whatsappUrl,
+          consentiment: true,
           website: websiteVal,
           fotos: fotosPayload
         })
