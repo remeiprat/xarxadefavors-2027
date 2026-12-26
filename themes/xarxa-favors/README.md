@@ -120,7 +120,7 @@ groups:
 - `assets/css/40-pages.css` — landing, prose, FAQ, event and blog layouts.
 - `assets/css/90-print.css` — print styles.
 - `static/fonts/` — local woff2 files.
-- `static/brand/` — logos, mark, favicon and OG image.
+- `static/brand/` — logos (SVG, plus a 1200 px PNG used as the Organization logo in JSON-LD), mark, favicon and OG images.
 
 CSS files are concatenated by `layouts/partials/head.html` and fingerprinted at build time.
 
@@ -142,9 +142,9 @@ Useful partials:
 - Native `<details>` for FAQ and mobile navigation.
 - Visible focus styles.
 - 44px minimum interactive targets.
-- Text contrast checked in `tests/check_site.py`.
+- Text contrast checked in `tests/check_site.py`: `check_contrast` reads the colour tokens from `assets/css/00-tokens.css` and fails the build if any text/background pair listed in `TEXT_PAIRS` is below 4.5:1 (WCAG AA). Add new pairs there when you introduce a new text-on-background combination.
 - No colour-only status: past activities also show the text “Ja ha passat”.
 
 ## License and brand
 
-The theme structure follows the project that contains it. The Xarxa de Favors name, logo, dandelion mark and written content belong to the collective. Font licences are in the original `design-docs/TIPOGRAFÍA` archives.
+The theme structure follows the project that contains it. The Xarxa de Favors name, logo, dandelion mark and written content belong to the collective. Font licences are in the `design-docs/TIPOGRAFÍA` archives of the private repository `remeiprat/xarxadefavors-disseny`.
