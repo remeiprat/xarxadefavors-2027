@@ -11,7 +11,7 @@
 
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="ca_ES">
-<meta property="og:type" content="{{ if eq .Type "entrades" }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (in (slice "entrades" "passades") .Type) }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
