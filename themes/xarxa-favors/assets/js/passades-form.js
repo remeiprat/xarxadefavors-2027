@@ -48,6 +48,10 @@
 
   function showToast(msg) {
     if (!toastEl) return;
+    // Els <dialog> modals van a la "top layer": si n'hi ha un d'obert, el toast
+    // hi ha de viure a dins per ser visible i no quedar inert.
+    var host = successModal.open ? successModal : (modal.open ? modal : document.body);
+    if (toastEl.parentNode !== host) host.appendChild(toastEl);
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
@@ -72,18 +76,32 @@
     charCountEl.textContent = cronicaInput.value.length + ' / 6000';
   }
 
+  // Els modals son <dialog> natius: showModal() atrapa el focus, fa inert la
+  // resta de la pagina i tanca amb Esc. Quan es tanquen, el focus torna al boto.
   function openModal(el) {
-    if (!el) return;
-    el.classList.add('open');
+    if (!el || el.open) return;
+    if (typeof el.showModal === 'function') {
+      el.showModal();
+    } else {
+      el.setAttribute('open', '');
+    }
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal(el) {
-    if (!el) return;
-    el.classList.remove('open');
-    if (!document.querySelector('.passada-modal-backdrop.open')) {
-      document.body.style.overflow = '';
+    if (!el || !el.open) return;
+    if (typeof el.close === 'function') {
+      el.close();
+    } else {
+      el.removeAttribute('open');
+      el.dispatchEvent(new Event('close'));
     }
+  }
+
+  function onDialogClosed() {
+    if (modal.open || successModal.open) return; // p. ex. formulari -> confirmacio
+    document.body.style.overflow = '';
+    openBtn.focus();
   }
 
   function buildWhatsappLink(rawPhone) {
@@ -280,26 +298,25 @@
       var targetId = btn.getAttribute('data-close-passada-modal');
       if (isSubmitting && targetId === 'passadaModal') return;
       closeModal(document.getElementById(targetId));
-      openBtn.focus();
     });
   });
 
-  [modal, successModal].forEach(function (backdrop) {
-    backdrop.addEventListener('click', function (e) {
-      if (e.target !== backdrop) return;
-      if (backdrop.getAttribute('data-close-only-x') === 'true') return;
+  [modal, successModal].forEach(function (dialog) {
+    dialog.addEventListener('close', onDialogClosed);
+
+    // Esc: no es pot tancar mentre s'envia la cronica
+    dialog.addEventListener('cancel', function (e) {
+      if (isSubmitting) e.preventDefault();
+    });
+
+    // Clic fora de la caixa (al fons): el <dialog> no te padding, aixi que
+    // nomes rep el clic directament quan es fa sobre el ::backdrop.
+    dialog.addEventListener('click', function (e) {
+      if (e.target !== dialog) return;
+      if (dialog.getAttribute('data-close-only-x') === 'true') return;
       if (isSubmitting) return;
-      closeModal(backdrop);
-      openBtn.focus();
+      closeModal(dialog);
     });
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || isSubmitting) return;
-    if (modal.classList.contains('open')) {
-      closeModal(modal);
-      openBtn.focus();
-    }
   });
 
   if (cronicaInput) {
@@ -465,6 +482,8 @@
       }
 
       openModal(successModal);
+      var successCloseBtn = successModal.querySelector('[data-close-passada-modal]');
+      if (successCloseBtn) successCloseBtn.focus();
       showToast('Crònica enviada per a revisió!');
     } catch (err) {
       var msg = (err && err.message) ? err.message : 'Error de connexió. Torna-ho a provar en uns segons.';

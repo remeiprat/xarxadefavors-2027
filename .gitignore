@@ -1,0 +1,19 @@
+﻿# Sortida de Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema operatiu i editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Fitxers de disseny pesats (ara a remeiprat/xarxadefavors-disseny)
+/design-docs/
+/content-examples/

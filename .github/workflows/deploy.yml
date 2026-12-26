@@ -1,17 +1,33 @@
 name: Deploy site
 
+# - push a main: compila, passa els tests i publica a xarxadefavors.cat
+# - pull request: compila i passa els tests, però NO publica
+# - workflow_dispatch: botó manual per tornar a publicar quan calgui
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Evita dues publicacions alhora; una PR nova cancel·la la comprovació anterior.
+concurrency:
+  group: deploy-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -19,10 +35,17 @@ jobs:
           hugo-version: '0.171.0'
           extended: true
 
+      - name: Unit tests (new_entry.py)
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
       - name: Build
         run: hugo --gc --minify
 
+      - name: Site checks (check_site.py)
+        run: python tests/check_site.py
+
       - name: Deploy to GitHub Pages repo
+        if: github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v4
         with:
           external_repository: remeiprat/remeiprat.github.io

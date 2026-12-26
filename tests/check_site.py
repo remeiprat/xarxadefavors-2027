@@ -12,6 +12,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = Path(os.environ.get("XARXA_PUBLIC", ROOT / "public"))
 CONFIG = ROOT / "hugo.toml"
+TOKENS_CSS = ROOT / "themes" / "xarxa-favors" / "assets" / "css" / "00-tokens.css"
+
+# WCAG 2.x AA: text normal >= 4.5:1.
+MIN_CONTRAST = 4.5
+
+# Parelles (color de text, color de fons) que fa servir el tema, amb noms
+# dels tokens de 00-tokens.css. Si afegeixes una combinacio nova de text
+# sobre fons, afegeix-la aqui.
+TEXT_PAIRS = [
+    *[(fg, bg) for fg in ("ink", "ink-70", "brand-text")
+      for bg in ("paper", "card", "brand-15", "meadow-15", "sun-15")],
+    ("paper", "ink"),
+    ("paper", "ink-hover"),
+    ("paper", "brand-text"),
+    ("ink", "brand"),
+    ("error", "error-15"),
+]
 
 
 class CheckFailure(AssertionError):
@@ -81,7 +98,39 @@ def check_config() -> None:
         print("WARN check_config: hugo.toml still has the placeholder baseURL")
 
 
-CHECKS = [check_build, check_config]
+def _parse_tokens(css: str) -> dict[str, str]:
+    return {name: value.lower() for name, value in re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;", css)}
+
+
+def _relative_luminance(hex_color: str) -> float:
+    channels = []
+    for i in (1, 3, 5):
+        c = int(hex_color[i:i + 2], 16) / 255
+        channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    r, g, b = channels
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast_ratio(fg: str, bg: str) -> float:
+    l1, l2 = sorted((_relative_luminance(fg), _relative_luminance(bg)), reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+def check_contrast() -> None:
+    tokens = _parse_tokens(TOKENS_CSS.read_text(encoding="utf-8"))
+    failures = []
+    for fg, bg in TEXT_PAIRS:
+        missing = [name for name in (fg, bg) if name not in tokens]
+        if missing:
+            raise CheckFailure(f"00-tokens.css has no hex value for --{', --'.join(missing)}")
+        ratio = contrast_ratio(tokens[fg], tokens[bg])
+        if ratio < MIN_CONTRAST:
+            failures.append(f"--{fg} on --{bg}: {ratio:.2f}:1")
+    if failures:
+        raise CheckFailure(f"text contrast below {MIN_CONTRAST}:1 (WCAG AA): " + "; ".join(failures))
+
+
+CHECKS = [check_build, check_config, check_contrast]
 
 
 def main() -> int:
