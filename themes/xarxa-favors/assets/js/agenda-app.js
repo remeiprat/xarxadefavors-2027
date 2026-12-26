@@ -765,6 +765,7 @@
     const linkEl = document.getElementById('propLink');
     const whatsappEl = document.getElementById('propWhatsapp');
     const gratuitaEl = document.getElementById('propGratuita');
+    const privacitatEl = document.getElementById('propPrivacitat');
 
     const titol = titolEl.value.trim();
     const dataVal = dataEl.value;
@@ -780,6 +781,7 @@
     if (link && !/^https?:\/\/.+/i.test(link)) { showToast("L'enllaç ha de començar per https:// o http://"); linkEl.focus(); return; }
     if (!whatsappUrl) { showToast('Indica un número de WhatsApp vàlid (p. ex. 612 345 678).'); whatsappEl.focus(); return; }
     if (!gratuitaEl.checked) { showToast("Cal marcar la casella confirmant que l'activitat és gratuïta."); gratuitaEl.focus(); return; }
+    if (privacitatEl && !privacitatEl.checked) { showToast("Cal acceptar la Política de privacitat per enviar la proposta."); privacitatEl.focus(); return; }
 
     const btn = document.getElementById('propSubmitBtn');
     btn.disabled = true;
