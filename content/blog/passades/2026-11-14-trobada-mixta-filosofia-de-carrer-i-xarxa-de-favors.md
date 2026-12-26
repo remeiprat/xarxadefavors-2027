@@ -9,6 +9,7 @@ summary: "Sumant complicitats amb el grup de Filosofia de Carrer."
 description: "Sumant complicitats amb el grup de Filosofia de Carrer."
 draft: false
 xarxaId: "AP-0005"
+image: "/passades/2026-11-14-trobada-mixta-filosofia-de-carrer-i-xarxa-de-favors-1.jpg"
 reviewNotes: []
 ---
 

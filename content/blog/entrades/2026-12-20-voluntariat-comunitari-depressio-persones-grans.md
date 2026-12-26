@@ -2,8 +2,11 @@
 title: "El voluntariat comunitari s'associa amb una reducció del 43 % de la probabilitat de depressió en persones grans"
 date: 2026-12-20
 draft: false
-summary: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans conclou que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
-description: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans conclou que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
+summary: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans suggereix que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
+description: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans suggereix que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
+image: "/brand/og-sociologia.jpg"
+aliases:
+  - "/blog/entrades/2026-12-20-el-voluntariat-comunitari-s-associa-amb-una-reduccio-del-43-de-la/"
 xarxaId: "XF-0003"
 categoria: "Sociologia i Voluntariat"
 font: "ScienceDaily / Journal of the American Geriatrics Society (Universitat de Colúmbia)"
@@ -27,4 +30,4 @@ Investigadors de la Mailman School of Public Health de la Universitat de Colúmb
 
 ---
 
-[Compartir aquesta notícia per WhatsApp](https://wa.me/?text=%F0%9F%92%9B%20Implicar-se%20en%20la%20comunitat%20de%20manera%20desinteressada%20protegeix%20la%20salut%20emocional.%20Una%20recerca%20de%20la%20Universitat%20de%20Col%C3%BAmbia%20amb%20gaireb%C3%A9%203.000%20persones%20grans%20mostra%20que%20fer%20voluntariat%20redueix%20en%20un%2043%20%25%20la%20probabilitat%20de%20patir%20depressi%C3%B3.%20Oferir%20temps%20i%20companyia%20sense%20esperar%20res%20a%20canvi%20ens%20dona%20sentit%2C%20teixeix%20vincles%20reals%20i%20ens%20fa%20sentir%20part%20d'alguna%20cosa%20compartida.%20%F0%9F%91%89%20https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2025%2F01%2F250108133502.htm)
+[Compartir aquesta notícia per WhatsApp](https://wa.me/?text=%F0%9F%92%9B%20Implicar-se%20en%20la%20comunitat%20de%20manera%20desinteressada%20protegeix%20la%20salut%20emocional.%20Una%20recerca%20de%20la%20Universitat%20de%20Col%C3%BAmbia%20amb%20gaireb%C3%A9%203.000%20persones%20grans%20suggereix%20que%20fer%20voluntariat%20s%27associa%20amb%20un%2043%20%25%20menys%20de%20probabilitat%20de%20depressi%C3%B3.%20%F0%9F%91%89%20https%3A%2F%2Fxarxadefavors.cat%2Fblog%2Fentrades%2F2026-12-20-voluntariat-comunitari-depressio-persones-grans%2F)

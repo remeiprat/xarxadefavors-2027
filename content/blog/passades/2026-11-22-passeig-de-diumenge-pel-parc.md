@@ -9,6 +9,7 @@ summary: "Súper passejada pel Parc de Vallparadís"
 description: "Súper passejada pel Parc de Vallparadís"
 draft: false
 xarxaId: "AP-0006"
+image: "/passades/2026-11-22-passeig-de-diumenge-pel-parc-1.jpg"
 reviewNotes: []
 ---
 

@@ -9,6 +9,7 @@ summary: ""
 description: ""
 draft: false
 xarxaId: "AP-0007"
+image: "/passades/2026-12-06-excursio-de-diumenge-1.jpg"
 reviewNotes: []
 ---
 

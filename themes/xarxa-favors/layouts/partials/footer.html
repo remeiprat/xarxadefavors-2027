@@ -12,6 +12,8 @@
       {{ range site.Menus.main }}
         <a href="{{ .URL | relURL }}">{{ .Name }}</a>
       {{ end }}
+      <a href="{{ "/qui-som/" | relURL }}">Qui som</a>
+      <a href="{{ "/contacte/" | relURL }}">Contacte</a>
     </nav>
 
     <div class="site-footer__contact">

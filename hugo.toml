@@ -15,6 +15,8 @@ disableKinds = ['taxonomy', 'term']
   email = 'xarxadefavors@gmail.com'
   ogImage = '/brand/og-image.jpg'
   passadesSubmitURL = 'https://script.google.com/macros/s/AKfycbzYwM7k4N41cUhOAmR_gcoZ30pnV3Qe392W7Ij8_x5j7RGUzALX3jFv9kmdbQlBUxaW9A/exec'
+  # Afegeix aquí perfils públics (Instagram, Bluesky, etc.) per mostrar-los a Contacte i sameAs del JSON-LD
+  socialLinks = []
 
 [[menus.main]]
   name = 'Inici'

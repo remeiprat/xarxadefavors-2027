@@ -1,0 +1,61 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="contact-grid">
+        <article class="card contact-card">
+          <div class="icon-badge">{{ partial "icon.html" (dict "name" "mail" "class" "icon") }}</div>
+          <h2>Correu electrònic</h2>
+          <p>Per a dubtes, suggeriments, col·laboracions veïnals o qüestions de privacitat (inclosa la retirada de fotos o noms).</p>
+          {{ with site.Params.email }}
+            <a class="button button--primary" href="mailto:{{ . }}">
+              {{ partial "icon.html" (dict "name" "mail" "class" "icon") }}
+              <span>{{ . }}</span>
+            </a>
+          {{ end }}
+        </article>
+
+        <article class="card contact-card">
+          <div class="icon-badge icon-badge--meadow">{{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}</div>
+          <h2>Comunitat de WhatsApp</h2>
+          <p>El punt de trobada diari per demanar i oferir favors, descobrir els grups temàtics i conèixer gent del barri.</p>
+          {{ with site.Params.whatsappURL }}
+            <a class="button button--whatsapp" href="{{ . }}" target="_blank" rel="noopener noreferrer" data-community-link>
+              {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+              <span>Entra a la Comunitat</span>
+            </a>
+          {{ end }}
+        </article>
+
+        <article class="card contact-card">
+          <div class="icon-badge icon-badge--sun">{{ partial "icon.html" (dict "name" "calendar" "class" "icon") }}</div>
+          <h2>Proposar una activitat o crònica</h2>
+          <p>Pots proposar trobades gratuïtes directament des de l'Agenda o compartir la crònica i fotos d'una activitat ja celebrada.</p>
+          <div class="cta-band__actions">
+            <a class="button button--ghost" href="{{ "/agenda/" | relURL }}">Anar a l'Agenda</a>
+            <a class="button button--ghost" href="{{ "/blog/passades/" | relURL }}">Activitats passades</a>
+          </div>
+        </article>
+
+        <article class="card contact-card">
+          <div class="icon-badge">{{ partial "icon.html" (dict "name" "shield" "class" "icon") }}</div>
+          <h2>Àmbit i transparència</h2>
+          <p>Som una iniciativa veïnal de <strong>Terrassa</strong>, 100 % gratuïta i sense ànim de lucre. Pots consultar les nostres <a href="{{ "/normes/" | relURL }}">Normes de convivència</a> i la <a href="{{ "/privacitat/" | relURL }}">Política de privacitat</a>.</p>
+          {{- with site.Params.socialLinks -}}
+            {{- if gt (len .) 0 -}}
+              <p>També ens trobaràs a les nostres xarxes públiques:</p>
+              <ul>
+                {{- range . }}
+                  <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></li>
+                {{- end }}
+              </ul>
+            {{- end -}}
+          {{- end -}}
+        </article>
+      </div>
+    </div>
+  </section>
+{{ end }}

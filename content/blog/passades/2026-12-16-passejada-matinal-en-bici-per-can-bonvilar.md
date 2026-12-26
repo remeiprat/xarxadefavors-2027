@@ -9,6 +9,7 @@ summary: "Un matí de sol pedalant amb bona companyia  😃🚴🏻‍♂️🚴
 description: "Un matí de sol pedalant amb bona companyia  😃🚴🏻‍♂️🚴🏾🚴🏻‍♂️"
 draft: false
 xarxaId: "AP-0002"
+image: "/passades/2026-12-16-passejada-matinal-en-bici-per-can-bonvilar-1.jpg"
 reviewNotes: []
 ---
 

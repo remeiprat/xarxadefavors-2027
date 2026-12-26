@@ -7,6 +7,9 @@ location: "Terrassa"
 category: "Quedem?"
 summary: "Un vespre d'agradables converses i una bona infusió  😃🫖☕"
 description: "Un vespre d'agradables converses i una bona infusió  😃🫖☕"
+image: "/passades/2026-12-14-trobada-als-amics-de-les-arts-1.jpg"
+aliases:
+  - "/blog/passades/2006-12-14-trobada-als-amics-de-les-arts/"
 draft: false
 xarxaId: "AP-0003"
 reviewNotes: []

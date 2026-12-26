@@ -1,5 +1,6 @@
 {{- $description := partial "meta-description.html" . -}}
 {{- $title := .Title | default site.Title -}}
+{{- $ogImage := .Params.image | default site.Params.ogImage -}}
 <meta name="description" content="{{ $description }}">
 <meta name="theme-color" content="#FCF7EF">
 <link rel="canonical" href="{{ .Permalink }}">
@@ -14,13 +15,13 @@
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
-{{- with site.Params.ogImage }}
+{{- with $ogImage }}
 <meta property="og:image" content="{{ . | absURL }}">
 {{- end }}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
-{{- with site.Params.ogImage }}
+{{- with $ogImage }}
 <meta name="twitter:image" content="{{ . | absURL }}">
 {{- end }}
 

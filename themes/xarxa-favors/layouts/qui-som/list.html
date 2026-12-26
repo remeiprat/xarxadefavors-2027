@@ -1,0 +1,19 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+
+  {{ partial "cta.html" (dict
+    "title" "Vols formar part de la Xarxa?"
+    "text" "Uneix-te a la comunitat de WhatsApp, consulta l'agenda d'activitats o escriu-nos si tens qualsevol dubte."
+    "extraAction" (dict "label" "Entra a l'agenda" "url" "/agenda/" "icon" "calendar")
+  ) }}
+{{ end }}

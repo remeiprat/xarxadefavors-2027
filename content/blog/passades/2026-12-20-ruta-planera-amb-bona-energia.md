@@ -9,6 +9,7 @@ summary: "Caminada d'11 km (17.000 passes) centrada en el companyerisme i la bon
 description: "Caminada d'11 km (17.000 passes) centrada en el companyerisme i la bona energia, sense cap afany competitiu."
 draft: false
 xarxaId: "AP-0010"
+image: "/passades/2026-12-20-ruta-planera-amb-bona-energia-1.jpg"
 reviewNotes: []
 ---
 
