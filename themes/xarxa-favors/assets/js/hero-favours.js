@@ -4,9 +4,11 @@
     return;
   }
 
-  var chips = Array.prototype.slice.call(root.querySelectorAll(".hero-chip"));
-  var list = root.querySelector(".hero__chips");
-  var button = root.querySelector(".hero__art-toggle");
+  var card = root.querySelector("[data-idea-card]");
+  var textEl = root.querySelector("[data-idea-text]");
+  var counterEl = root.querySelector("[data-idea-counter]");
+  var logoEl = root.querySelector(".idea-card__logo");
+  var button = root.querySelector("[data-idea-next]");
   var live = root.querySelector("[data-hero-favours-live]");
   var favours;
 
@@ -16,66 +18,104 @@
     favours = [];
   }
 
-  if (!button || !chips.length || !Array.isArray(favours) || favours.length <= chips.length) {
-    if (button) {
-      button.hidden = true;
-    }
+  if (!card || !textEl || !button || !Array.isArray(favours) || favours.length === 0) {
     return;
   }
 
-  var step = chips.length;
-  var index = 0;
-  var busy = false;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var fadeDuration = 160;
+  var busy = false;
+  var spinAngle = 0;
+  var deck = [];
+  var deckPos = 0;
+  var lastShownIndex = -1;
 
-  function render() {
-    chips.forEach(function (chip, offset) {
-      var favour = favours[(index + offset) % favours.length];
-      var use = chip.querySelector("use");
-      var label = chip.querySelector(".hero-chip__label");
-      if (use) {
-        use.setAttribute("href", "#icon-" + favour.icon);
-      }
-      if (label) {
-        label.textContent = favour.title;
-      }
-    });
+  function buildShuffledDeck(avoidFirst) {
+    var arr = [];
+    for (var i = 0; i < favours.length; i++) {
+      arr.push(i);
+    }
+    for (var j = arr.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = arr[j];
+      arr[j] = arr[k];
+      arr[k] = tmp;
+    }
+    if (arr.length > 1 && arr[0] === avoidFirst) {
+      var swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+      var t = arr[0];
+      arr[0] = arr[swapIdx];
+      arr[swapIdx] = t;
+    }
+    return arr;
   }
 
-  function announce() {
-    if (!live) {
+  function nextIdeaIndex() {
+    if (deckPos >= deck.length) {
+      deck = buildShuffledDeck(lastShownIndex);
+      deckPos = 0;
+    }
+    var idx = deck[deckPos];
+    deckPos += 1;
+    lastShownIndex = idx;
+    return idx;
+  }
+
+  function trackIdeaClick() {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: "click-capsa-idees",
+          title: "Capsa d'Idees: nova idea",
+          event: true
+        });
+      }
+    } catch (err) {
+      // Ignorar si l'analítica no està disponible
+    }
+  }
+
+  function render(idx, announceChange) {
+    var favour = favours[idx];
+    if (!favour) {
       return;
     }
-    var titles = chips.map(function (chip, offset) {
-      return favours[(index + offset) % favours.length].title;
-    });
-    live.textContent = "Ara es mostren: " + titles.join(", ") + ".";
+    textEl.textContent = favour.title;
+    if (counterEl) {
+      counterEl.textContent = deckPos + " / " + favours.length;
+    }
+    if (announceChange && live) {
+      live.textContent = "Nova idea de favor: " + favour.title;
+    }
   }
 
-  function swap() {
-    if (busy) {
+  // Inicialitzar amb una idea aleatòria sense repetir fins a completar la baralla
+  var initialIdx = nextIdeaIndex();
+  render(initialIdx, false);
+
+  button.addEventListener("click", function () {
+    if (busy || favours.length < 2) {
       return;
     }
     busy = true;
-    index = (index + step) % favours.length;
+    trackIdeaClick();
 
+    var idx = nextIdeaIndex();
     if (reducedMotion.matches) {
-      render();
-      announce();
+      render(idx, true);
       busy = false;
       return;
     }
 
-    list.classList.add("hero__chips--swapping");
-    window.setTimeout(function () {
-      render();
-      announce();
-      list.classList.remove("hero__chips--swapping");
-      busy = false;
-    }, fadeDuration);
-  }
+    card.classList.add("idea-card--swapping");
+    if (logoEl) {
+      spinAngle += 72;
+      logoEl.style.transform = "rotate(" + spinAngle + "deg)";
+    }
 
-  button.hidden = false;
-  button.addEventListener("click", swap);
+    window.setTimeout(function () {
+      render(idx, true);
+      card.classList.remove("idea-card--swapping");
+      busy = false;
+    }, 170);
+  });
 })();

@@ -21,20 +21,54 @@
         {{ with .Params.heroNote }}<p class="hero__note">{{ . }}</p>{{ end }}
       </div>
 
+      {{- $box := .Params.ideaBox -}}
       {{- $favours := slice -}}
       {{- range .Params.favourExamples -}}
         {{- $favours = $favours | append (dict "icon" .icon "title" .title) -}}
       {{- end -}}
-      <div class="hero__art" data-hero-favours data-favours="{{ printf "%s" ($favours | jsonify) }}">
-        {{ partial "dandelion.html" (dict "class" "hero__mark") }}
-        <ul class="hero__chips" aria-label="Exemples de favors">
-          {{ range first 3 $favours }}
-            <li><span class="hero-chip">{{ partial "icon.html" (dict "name" .icon "class" "icon") }}<span class="hero-chip__label">{{ .title }}</span></span></li>
-          {{ end }}
-        </ul>
-        <p class="visually-hidden" aria-live="polite" data-hero-favours-live></p>
-        <button class="hero__art-toggle" type="button" aria-label="Mostra altres exemples de favors" hidden></button>
-      </div>
+      {{- $firstIdea := index $favours 0 -}}
+      <aside
+        class="idea-box"
+        aria-labelledby="idea-box-title"
+        data-hero-favours
+        data-favours="{{ printf "%s" ($favours | jsonify) }}"
+      >
+        {{ partial "dandelion.html" (dict "class" "idea-box__watermark") }}
+
+        <div class="idea-box__inner">
+          <div class="idea-box__head">
+            <span class="idea-box__eyebrow">
+              {{ partial "icon.html" (dict "name" "sparkle" "class" "icon") }}
+              <span>{{ $box.eyebrow | default "Capsa d'Idees de Favors" }}</span>
+            </span>
+            <h2 id="idea-box-title" class="idea-box__title">{{ $box.title | default "Què et faria la vida una mica més fàcil avui?" }}</h2>
+            <p class="idea-box__subtitle">{{ $box.subtitle }}</p>
+          </div>
+
+          <div class="idea-card" data-idea-card>
+            <div class="idea-card__top">
+              <div class="idea-card__brand">
+                <span class="idea-card__emblem" aria-hidden="true">
+                  {{ partial "dandelion.html" (dict "class" "idea-card__logo") }}
+                </span>
+                <span class="idea-card__tag">Idea de favor</span>
+              </div>
+              <span class="idea-card__counter" data-idea-counter aria-hidden="true">1 / {{ len $favours }}</span>
+            </div>
+
+            <p class="idea-card__text" data-idea-text>{{ with $firstIdea }}{{ .title }}{{ end }}</p>
+
+            <p class="idea-card__footer">{{ $box.footerText }}</p>
+          </div>
+
+          <button class="button button--primary idea-box__btn" type="button" data-idea-next>
+            {{ partial "icon.html" (dict "name" "sparkle" "class" "icon") }}
+            <span>{{ $box.buttonLabel | default "Descobreix una altra idea. Fes clic aquí" }}</span>
+          </button>
+
+          <p class="visually-hidden" aria-live="polite" data-hero-favours-live></p>
+        </div>
+      </aside>
     </div>
   </section>
 
