@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  <title>{{ block "title" . }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   {{ block "head" . }}{{ partial "head.html" . }}{{ end }}
 </head>
 <body class="page">
@@ -18,6 +18,9 @@
   {{- with resources.Get "js/community-dialog.js" -}}
     {{- $script := . | minify | fingerprint -}}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+  {{- with site.Params.goatcounterCode -}}
+    <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   {{- end -}}
 </body>
 </html>

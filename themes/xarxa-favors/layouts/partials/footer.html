@@ -10,7 +10,13 @@
 
     <nav class="site-footer__links" aria-label="Enllaços del peu">
       {{ range site.Menus.main }}
-        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+        {{- if .HasChildren -}}
+          {{ range .Children }}
+            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+          {{ end }}
+        {{- else -}}
+          <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+        {{- end -}}
       {{ end }}
       <a href="{{ "/qui-som/" | relURL }}">Qui som</a>
       <a href="{{ "/contacte/" | relURL }}">Contacte</a>

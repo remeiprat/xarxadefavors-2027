@@ -1,12 +1,28 @@
 {{- $summary := .Params.summary | default (.Summary | plainify) -}}
-<article class="card post-card">
-  <p class="post-card__meta">
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "format" "short") }}</time>
-  </p>
-  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-  {{ with $summary }}<p>{{ . }}</p>{{ end }}
-  <a class="post-card__link" href="{{ .RelPermalink }}">
-    <span>Llegeix l'entrada</span>
-    {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
-  </a>
+{{- $cat := .Params.categoria -}}
+{{- $catMod := "" -}}
+{{- if eq $cat "Comunitat i Salut Social" -}}{{- $catMod = " chip--meadow" -}}
+{{- else if eq $cat "Sociologia i Voluntariat" -}}{{- $catMod = " chip--sun" -}}{{- end -}}
+<article class="card post-card{{ if .Params.image }} post-card--with-media{{ end }}">
+  {{- with .Params.image }}
+    <a class="post-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ . | relURL }}" alt="" width="1200" height="630" loading="lazy">
+    </a>
+  {{- end }}
+  <div class="post-card__body">
+    <div class="post-card__top">
+      <p class="post-card__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "format" "short") }}</time>
+      </p>
+      {{- with $cat }}
+        <span class="chip{{ $catMod }} post-card__cat">{{ . }}</span>
+      {{- end }}
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with $summary }}<p>{{ . }}</p>{{ end }}
+    <a class="post-card__link" href="{{ .RelPermalink }}">
+      <span>Llegeix l'entrada</span>
+      {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+    </a>
+  </div>
 </article>

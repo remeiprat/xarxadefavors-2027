@@ -15,6 +15,8 @@ disableKinds = ['taxonomy', 'term']
   email = 'xarxadefavors@gmail.com'
   ogImage = '/brand/og-image.jpg'
   passadesSubmitURL = 'https://script.google.com/macros/s/AKfycbzYwM7k4N41cUhOAmR_gcoZ30pnV3Qe392W7Ij8_x5j7RGUzALX3jFv9kmdbQlBUxaW9A/exec'
+  # Estadístiques respectuoses sense galetes (https://xarxadefavors.goatcounter.com)
+  goatcounterCode = 'xarxadefavors'
   # Afegeix aquí perfils públics (Instagram, Bluesky, etc.) per mostrar-los a Contacte i sameAs del JSON-LD
   socialLinks = []
 
@@ -24,31 +26,39 @@ disableKinds = ['taxonomy', 'term']
   weight = 10
 
 [[menus.main]]
+  identifier = 'com-funciona'
+  name = 'Com funciona'
+  weight = 20
+
+[[menus.main]]
+  parent = 'com-funciona'
   name = 'Valors'
   url = '/valors/'
-  weight = 20
+  weight = 21
+
+[[menus.main]]
+  parent = 'com-funciona'
+  name = 'Normes'
+  url = '/normes/'
+  weight = 22
+
+[[menus.main]]
+  parent = 'com-funciona'
+  name = 'Preguntes freqüents (FAQ)'
+  url = '/faq/'
+  weight = 23
 
 [[menus.main]]
   name = 'Grups'
   url = '/grups/'
-  weight = 25
-
-[[menus.main]]
-  name = 'FAQ'
-  url = '/faq/'
   weight = 30
-
-[[menus.main]]
-  name = 'Normes'
-  url = '/normes/'
-  weight = 40
 
 [[menus.main]]
   name = 'Blog'
   url = '/blog/'
-  weight = 50
+  weight = 40
 
 [[menus.main]]
   name = 'Agenda'
   url = '/agenda/'
-  weight = 60
+  weight = 50

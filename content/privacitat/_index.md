@@ -46,11 +46,13 @@ No venem ni cedim les teves dades a tercers amb finalitats comercials. Per al fu
 - **Cròniques, noms de pila i fotografies aprovades:** es conserven publicades de manera indefinida com a memòria de les activitats de la comunitat, **fins que qualsevol persona interessada en sol·liciti la retirada o supressió**.
 - **Inscripcions a activitats de l'Agenda:** mentre l'activitat estigui vigent o fins que et desapuntis o en sol·licitis l'eliminació.
 
-## 5. Sense galetes de seguiment (*cookies*) i ús de `localStorage`
+## 5. Sense galetes de seguiment (*cookies*), estadístiques anònimes i `localStorage`
 
-Aquest lloc web **no utilitza galetes (*cookies*) publicitàries, d'analítica ni de seguiment de tercers**.
+Aquest lloc web **no utilitza galetes (*cookies*) publicitàries ni perfils de seguiment de tercers**.
 
-Únicament fem servir l'emmagatzematge local del teu propi navegador (`localStorage`) per a dues funcions estrictament tècniques i de comoditat:
+Per conèixer de manera agregada quines pàgines resulten més útils i quants cops es clica l'accés a WhatsApp, fem servir **[GoatCounter](https://www.goatcounter.com/)**, una eina de codi obert respectuosa amb la privacitat que **no instal·la galetes, no emmagatzema dades personals ni identifica persones visitants** i genera únicament comptadors anònims agregats.
+
+A més, fem servir l'emmagatzematge local del teu propi navegador (`localStorage`) per a dues funcions estrictament tècniques i de comoditat:
 
 1. Recordar que ja has llegit i acceptat les normes de convivència abans d'entrar a WhatsApp (`xarxa_normes_accepted_version`).
 2. Recordar el nom amb què t'apuntes a les activitats de l'agenda (`xarxa_nom`) perquè puguis filtrar «Jo apuntada».

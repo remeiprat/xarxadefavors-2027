@@ -7,8 +7,29 @@
 
     <nav class="site-nav" aria-label="Navegació principal">
       {{ range site.Menus.main }}
-        {{- $active := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
-        <a class="site-nav__link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- if .HasChildren -}}
+          {{- $parentActive := false -}}
+          {{- range .Children -}}
+            {{- if or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
+              {{- $parentActive = true -}}
+            {{- end -}}
+          {{- end -}}
+          <details class="site-nav__dropdown" data-nav-dropdown>
+            <summary class="site-nav__link site-nav__summary{{ if $parentActive }} is-active{{ end }}">
+              <span>{{ .Name }}</span>
+              {{ partial "icon.html" (dict "name" "chevron-down" "class" "icon site-nav__chevron") }}
+            </summary>
+            <div class="site-nav__submenu" role="group" aria-label="{{ .Name }}">
+              {{ range .Children }}
+                {{- $childActive := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
+                <a class="site-nav__sublink{{ if $childActive }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $childActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+              {{ end }}
+            </div>
+          </details>
+        {{- else -}}
+          {{- $active := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
+          <a class="site-nav__link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end -}}
       {{ end }}
     </nav>
 
@@ -32,8 +53,29 @@
       </summary>
       <nav class="mobile-menu__panel" aria-label="Navegació mòbil">
         {{ range site.Menus.main }}
-          {{- $active := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
-          <a class="mobile-menu__link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{- if .HasChildren -}}
+            {{- $parentActive := false -}}
+            {{- range .Children -}}
+              {{- if or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
+                {{- $parentActive = true -}}
+              {{- end -}}
+            {{- end -}}
+            <details class="mobile-menu__group"{{ if $parentActive }} open{{ end }}>
+              <summary class="mobile-menu__link mobile-menu__summary{{ if $parentActive }} is-active{{ end }}">
+                <span>{{ .Name }}</span>
+                {{ partial "icon.html" (dict "name" "chevron-down" "class" "icon site-nav__chevron") }}
+              </summary>
+              <div class="mobile-menu__sublinks">
+                {{ range .Children }}
+                  {{- $childActive := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
+                  <a class="mobile-menu__link mobile-menu__sublink{{ if $childActive }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $childActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                {{ end }}
+              </div>
+            </details>
+          {{- else -}}
+            {{- $active := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
+            <a class="mobile-menu__link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{- end -}}
         {{ end }}
         {{ with site.Params.whatsappURL }}
           <a class="button button--whatsapp mobile-menu__cta" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">

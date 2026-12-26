@@ -1,7 +1,18 @@
 {{- $current := .RelPermalink -}}
 {{- $isEntrades := hasPrefix $current "/blog/entrades" -}}
 {{- $isPassades := hasPrefix $current "/blog/passades" -}}
-<nav class="blog-tabs" aria-label="Seccions del blog">
-  <a class="blog-tabs__link" href="{{ "/blog/entrades/" | relURL }}"{{ if $isEntrades }} aria-current="page"{{ end }}>Temes d'interès</a>
-  <a class="blog-tabs__link" href="{{ "/blog/passades/" | relURL }}"{{ if $isPassades }} aria-current="page"{{ end }}>Activitats passades</a>
-</nav>
+{{- $rssURL := "/blog/index.xml" | relURL -}}
+{{- with .OutputFormats.Get "rss" -}}
+  {{- $rssURL = .RelPermalink -}}
+{{- end -}}
+<div class="blog-bar">
+  <nav class="blog-tabs" aria-label="Seccions del blog">
+    <a class="blog-tabs__link" href="{{ "/blog/entrades/" | relURL }}"{{ if $isEntrades }} aria-current="page"{{ end }}>Temes d'interès</a>
+    <a class="blog-tabs__link" href="{{ "/blog/passades/" | relURL }}"{{ if $isPassades }} aria-current="page"{{ end }}>Activitats passades</a>
+  </nav>
+
+  <a class="blog-rss" href="{{ $rssURL }}" type="application/rss+xml" title="Subscriu-te al canal RSS d'aquesta secció" aria-label="Canal RSS">
+    {{ partial "icon.html" (dict "name" "rss" "class" "icon") }}
+    <span>RSS</span>
+  </a>
+</div>

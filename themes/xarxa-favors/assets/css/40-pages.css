@@ -464,15 +464,53 @@
   font-weight: 700;
 }
 
+.blog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
 .blog-tabs {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   padding: 0.35rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-full);
   background: var(--card);
+}
+
+.blog-rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  color: var(--ink-70);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.blog-rss:hover {
+  background: var(--brand-15);
+  border-color: var(--brand-40);
+  color: var(--ink);
+}
+
+.blog-rss .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--orange);
 }
 
 .blog-tabs__link {
@@ -600,7 +638,51 @@
   height: 100%;
 }
 
+.post-card--with-media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.post-card__media {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  aspect-ratio: 1200 / 630;
+}
+
+.post-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.post-card:hover .post-card__media img {
+  transform: scale(1.025);
+}
+
+.post-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.post-card--with-media .post-card__body {
+  padding: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+.post-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
 .post-card__meta {
+  margin: 0;
   color: var(--ink-70);
   font-family: var(--font-heading);
   font-size: 0.82rem;
@@ -609,8 +691,13 @@
   text-transform: uppercase;
 }
 
+.post-card__cat {
+  font-size: 0.75rem;
+  padding: 0.22rem 0.65rem;
+}
+
 .post-card h3 {
-  margin-top: 0.45rem;
+  margin-top: 0.4rem;
 }
 
 .post-card__link {
@@ -677,6 +764,26 @@
   max-width: 48rem;
   margin: 0 auto 2rem;
   text-align: center;
+}
+
+.article__category {
+  margin: 0 0 0.9rem;
+}
+
+.article__cover {
+  max-width: 48rem;
+  margin: 0 auto 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.article__cover img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .article__lead {

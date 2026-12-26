@@ -1,4 +1,37 @@
 (function () {
+  // Tancar desplegables del menú d'escriptori en clicar fora o prémer Escape
+  var navDropdowns = document.querySelectorAll("[data-nav-dropdown]");
+  if (navDropdowns.length > 0) {
+    document.addEventListener("click", function (event) {
+      navDropdowns.forEach(function (dd) {
+        if (dd.open && !dd.contains(event.target)) {
+          dd.open = false;
+        }
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        navDropdowns.forEach(function (dd) {
+          if (dd.open) dd.open = false;
+        });
+      }
+    });
+  }
+
+  function trackGoatCounterEvent(path, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: path,
+          title: title,
+          event: true
+        });
+      }
+    } catch (err) {
+      // Ignorar si l'usuari bloqueja analítica o encara no ha carregat
+    }
+  }
+
   var dialog = document.querySelector("[data-community-dialog]");
   if (!dialog || typeof dialog.showModal !== "function") {
     return;
@@ -108,6 +141,10 @@
     if (!trigger) {
       return;
     }
+    trackGoatCounterEvent(
+      "click-whatsapp",
+      "Clic Entra a WhatsApp (" + window.location.pathname + ")"
+    );
     if (hasAcceptedCurrentNorms()) {
       return;
     }
@@ -164,6 +201,10 @@
   join.addEventListener("click", function () {
     if (accept.checked) {
       saveAcceptedNorms();
+      trackGoatCounterEvent(
+        "join-whatsapp-normes",
+        "Acceptat normes i entra a WhatsApp"
+      );
       window.setTimeout(function () {
         if (dialog.open) {
           dialog.close();

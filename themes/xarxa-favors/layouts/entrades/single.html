@@ -1,6 +1,10 @@
 {{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
 
 {{ define "main" }}
+  {{- $cat := .Params.categoria -}}
+  {{- $catMod := "" -}}
+  {{- if eq $cat "Comunitat i Salut Social" -}}{{- $catMod = " chip--meadow" -}}
+  {{- else if eq $cat "Sociologia i Voluntariat" -}}{{- $catMod = " chip--sun" -}}{{- end -}}
   <article class="article">
     <div class="container">
       <a class="back-link" href="{{ "/blog/entrades/" | relURL }}">
@@ -8,6 +12,9 @@
         <span>Tornar a Temes d'interès</span>
       </a>
       <header class="article__header">
+        {{- with $cat }}
+          <p class="article__category"><span class="chip{{ $catMod }}">{{ . }}</span></p>
+        {{- end }}
         <h1>{{ .Title }}</h1>
         <ul class="article__meta">
           <li>
@@ -17,6 +24,11 @@
         </ul>
         {{ with .Params.summary }}<p class="article__lead">{{ . }}</p>{{ end }}
       </header>
+      {{- with .Params.image }}
+        <figure class="article__cover">
+          <img src="{{ . | relURL }}" alt="{{ $.Title }}" width="1200" height="630" loading="eager">
+        </figure>
+      {{- end }}
       <div class="prose article__body">
         {{ .Content }}
       </div>
