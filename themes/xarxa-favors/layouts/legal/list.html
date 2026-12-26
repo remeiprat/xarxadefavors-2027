@@ -1,0 +1,17 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="prose">
+        {{ .Content }}
+        {{ with .Lastmod }}
+          <hr>
+          <p class="legal-updated"><em>Última actualització: {{ .Format "02/01/2006" }}.</em></p>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}
