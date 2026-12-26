@@ -75,15 +75,34 @@ def check_config() -> None:
     menus = config.get("menus")
     if not isinstance(menus, dict) or not isinstance(menus.get("main"), list):
         raise CheckFailure("hugo.toml has no [[menus.main]] entries")
+
+    parent_ids = {
+        item["parent"].strip()
+        for item in menus["main"]
+        if isinstance(item, dict) and isinstance(item.get("parent"), str) and item["parent"].strip()
+    }
+    identifiers = {
+        item["identifier"].strip()
+        for item in menus["main"]
+        if isinstance(item, dict) and isinstance(item.get("identifier"), str) and item["identifier"].strip()
+    }
+    missing_parents = parent_ids - identifiers
+    if missing_parents:
+        raise CheckFailure(f"menus.main references unknown parent identifier(s): {', '.join(sorted(missing_parents))}")
+
     seen_urls: set[str] = set()
     for index, item in enumerate(menus["main"]):
         if not isinstance(item, dict):
             raise CheckFailure(f"menus.main[{index}] is not a table")
         name = item.get("name")
         url = item.get("url")
+        ident = item.get("identifier")
+        is_dropdown_parent = isinstance(ident, str) and ident.strip() in parent_ids
         if not isinstance(name, str) or not name.strip():
             raise CheckFailure(f"menus.main[{index}] has no name")
         if not isinstance(url, str) or not url.strip():
+            if is_dropdown_parent:
+                continue
             raise CheckFailure(f"menus.main[{index}] has no url")
         if url in seen_urls:
             raise CheckFailure(f"menus.main[{index}] repeats url {url!r}")
