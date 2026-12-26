@@ -1,0 +1,40 @@
+{{- $pages := slice -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Type" "in" (slice "entrades" "passades") -}}
+{{- else -}}
+  {{- $pages = where .RegularPagesRecursive "Type" "in" (slice "entrades" "passades") -}}
+{{- end -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}
+  {{- $pages = $pages | first $limit -}}
+{{- else -}}
+  {{- $pages = $pages | first 30 -}}
+{{- end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{ printf "<?xml-stylesheet type=\"text/xsl\" href=\"%s\"?>" ("rss-style.xsl" | relURL) | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if .IsHome }}{{ site.Title | html }}{{ else }}{{ .Title | html }} · {{ site.Title | html }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ with .Params.description }}{{ . | html }}{{ else }}{{ with .Params.intro }}{{ . | html }}{{ else }}{{ site.Params.description | html }}{{ end }}{{ end }}</description>
+    <language>ca-ES</language>
+    {{- with .Date }}
+    <lastBuildDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- else }}
+    <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title | html }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Params.summary | default (.Summary | plainify) | html }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
