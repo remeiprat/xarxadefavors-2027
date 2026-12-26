@@ -176,6 +176,36 @@
   color: var(--ink-70);
 }
 
+.passada-field .passada-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--brand-text);
+  background: var(--brand-15);
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.passada-checkbox-label input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--brand-text);
+}
+
+.passada-checkbox-label a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-deep);
+}
+
 /* Zona de càrrega i previsualització de fotos */
 .passada-dropzone {
   position: relative;
