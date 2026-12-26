@@ -32,6 +32,11 @@
 
   <div class="container site-footer__bottom">
     <p>© {{ now.Year }} Xarxa de Favors de Terrassa</p>
+    <nav class="site-footer__legal" aria-label="Enllaços legals">
+      <a href="{{ "/privacitat/" | relURL }}">Política de privacitat</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ "/avis-legal/" | relURL }}">Avís legal</a>
+    </nav>
     <p>Fet amb cura, de veí a veí.</p>
   </div>
 </footer>
