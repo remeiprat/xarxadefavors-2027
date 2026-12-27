@@ -153,20 +153,35 @@
     return '';
   }
 
-  function buildWhatsappLink(rawPhone) {
-    let cleaned = String(rawPhone || '').trim();
-    if (!cleaned) return '';
-    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(cleaned)) return cleaned;
-    const hasPlus = cleaned.startsWith('+');
-    let digits = cleaned.replace(/\D/g, '');
-    if (!digits) return '';
-    if (!hasPlus && digits.startsWith('00')) {
-      digits = digits.slice(2);
-    } else if (!hasPlus && digits.length === 9) {
-      digits = '34' + digits;
+  function parseWhatsappInfo(rawPhone, titol) {
+    const cleaned = String(rawPhone || '').trim();
+    if (!cleaned) return null;
+    let digits = '';
+    const mUrl = cleaned.match(/^https?:\/\/(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?(\d{9,15})/i);
+    if (mUrl) {
+      digits = mUrl[1];
+    } else {
+      const hasPlus = cleaned.startsWith('+');
+      digits = cleaned.replace(/\D/g, '');
+      if (!digits) return null;
+      if (!hasPlus && digits.startsWith('00')) {
+        digits = digits.slice(2);
+      } else if (!hasPlus && digits.length === 9) {
+        digits = '34' + digits;
+      }
     }
-    if (digits.length < 9 || digits.length > 15) return '';
-    return 'https://wa.me/' + digits;
+    if (digits.length < 9 || digits.length > 15) return null;
+    const display = (digits.length === 11 && digits.startsWith('34'))
+      ? digits.slice(2, 5) + ' ' + digits.slice(5, 8) + ' ' + digits.slice(8, 11)
+      : '+' + digits;
+    const msg = titol
+      ? "Hola! T'escric des de la Xarxa de Favors en relació amb la proposta d'activitat «" + titol + "»."
+      : "Hola! T'escric des de la Xarxa de Favors.";
+    return {
+      digits: digits,
+      display: display,
+      url: 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg)
+    };
   }
 
   function formatDisplayDate(iso) {
@@ -846,14 +861,14 @@
     const lloc = llocEl.value.trim();
     const link = linkEl.value.trim();
     const whatsappRaw = whatsappEl.value.trim();
-    const whatsappUrl = buildWhatsappLink(whatsappRaw);
+    const whatsappInfo = parseWhatsappInfo(whatsappRaw, titol);
 
     if (!titol) { showToast("Escriu el títol de l'activitat."); titolEl.focus(); return; }
     if (!dataVal) { showToast("Selecciona una data per a l'activitat."); dataEl.focus(); return; }
     if (dataVal < toISO(new Date())) { showToast("La data de l'activitat ha de ser d'avui o futura."); dataEl.focus(); return; }
     if (!lloc) { showToast('Indica el lloc o equipament.'); llocEl.focus(); return; }
     if (link && !/^https?:\/\/.+/i.test(link)) { showToast("L'enllaç ha de començar per https:// o http://"); linkEl.focus(); return; }
-    if (!whatsappUrl) { showToast('Indica un número de WhatsApp vàlid (p. ex. 612 345 678).'); whatsappEl.focus(); return; }
+    if (!whatsappInfo) { showToast('Indica un número de WhatsApp vàlid (p. ex. 612 345 678).'); whatsappEl.focus(); return; }
     if (!gratuitaEl.checked) { showToast("Cal marcar la casella confirmant que l'activitat és gratuïta."); gratuitaEl.focus(); return; }
     if (privacitatEl && !privacitatEl.checked) { showToast("Cal acceptar la Política de privacitat per enviar la proposta."); privacitatEl.focus(); return; }
 
@@ -871,7 +886,8 @@
         adreca_maps: document.getElementById('propAdreca').value.trim(),
         descripcio: document.getElementById('propDesc').value.trim(),
         enllac_font: link,
-        whatsapp: whatsappUrl
+        whatsapp: whatsappInfo.url,
+        whatsapp_telefon: whatsappInfo.display
       });
       if (res.ok) {
         document.getElementById('proposalForm').reset();

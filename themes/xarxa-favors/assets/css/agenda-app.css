@@ -168,8 +168,8 @@
 }
 
 .agenda-origin-pill--xarxa.is-active {
-  background: var(--meadow-15);
-  border-color: var(--meadow);
+  background: var(--brand-15);
+  border-color: var(--brand);
   color: var(--ink);
 }
 
@@ -447,7 +447,7 @@
 }
 
 .agenda-dot--xarxa {
-  background: var(--meadow);
+  background: var(--brand);
 }
 
 .agenda-dot-more {
@@ -462,7 +462,7 @@
 }
 
 .agenda-cal-day.is-selected .agenda-dot--xarxa {
-  background: var(--meadow);
+  background: var(--brand);
 }
 
 .agenda-cal-day.is-selected .agenda-dot-more {
@@ -532,11 +532,11 @@
 }
 
 .agenda-section-title--xarxa {
-  background: var(--meadow-15);
+  background: var(--brand-15);
   color: var(--ink);
   padding: 0.7rem 1rem;
   border-radius: var(--radius-sm);
-  border-left: 4px solid var(--meadow);
+  border-left: 4px solid var(--brand);
 }
 
 .agenda-section-title--city {
@@ -552,8 +552,8 @@
 }
 
 .agenda-card.is-xarxa {
-  border-left: 5px solid var(--meadow);
-  background: linear-gradient(180deg, rgb(230 238 225 / 0.28), var(--card) 38%);
+  border-left: 5px solid var(--brand);
+  background: linear-gradient(180deg, rgb(216 242 249 / 0.45), var(--card) 38%);
 }
 
 .agenda-card-top {
@@ -577,9 +577,9 @@
 }
 
 .agenda-xarxa-badge {
-  background: var(--meadow-15);
+  background: var(--brand-15);
   color: var(--ink);
-  border: 1px solid var(--meadow-40);
+  border: 1px solid var(--brand-40);
   font-family: var(--font-heading);
   font-size: 0.82rem;
   font-weight: 700;

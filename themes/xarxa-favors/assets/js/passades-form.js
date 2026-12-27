@@ -104,20 +104,35 @@
     openBtn.focus();
   }
 
-  function buildWhatsappLink(rawPhone) {
+  function parseWhatsappInfo(rawPhone, titol) {
     var cleaned = String(rawPhone || '').trim();
-    if (!cleaned) return '';
-    if (/^https?:\/\/wa\.me\/\d{9,15}$/i.test(cleaned)) return cleaned;
-    var hasPlus = cleaned.indexOf('+') === 0;
-    var digits = cleaned.replace(/\D/g, '');
-    if (!digits) return '';
-    if (!hasPlus && digits.indexOf('00') === 0) {
-      digits = digits.slice(2);
-    } else if (!hasPlus && digits.length === 9) {
-      digits = '34' + digits;
+    if (!cleaned) return null;
+    var digits = '';
+    var mUrl = cleaned.match(/^https?:\/\/wa\.me\/(\d{9,15})/i);
+    if (mUrl) {
+      digits = mUrl[1];
+    } else {
+      var hasPlus = cleaned.indexOf('+') === 0;
+      digits = cleaned.replace(/\D/g, '');
+      if (!digits) return null;
+      if (!hasPlus && digits.indexOf('00') === 0) {
+        digits = digits.slice(2);
+      } else if (!hasPlus && digits.length === 9) {
+        digits = '34' + digits;
+      }
     }
     if (digits.length < 9 || digits.length > 15) return null;
-    return 'https://wa.me/' + digits;
+    var display = (digits.length === 11 && digits.indexOf('34') === 0)
+      ? digits.slice(2, 5) + ' ' + digits.slice(5, 8) + ' ' + digits.slice(8, 11)
+      : '+' + digits;
+    var msg = titol
+      ? "Hola! T'escric des de la Xarxa de Favors en relació amb l'activitat «" + titol + "»."
+      : "Hola! T'escric des de la Xarxa de Favors.";
+    return {
+      digits: digits,
+      display: display,
+      url: 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg)
+    };
   }
 
   function formatFileSize(bytes) {
@@ -400,14 +415,11 @@
       return;
     }
 
-    var whatsappUrl = '';
-    if (whatsappRaw) {
-      whatsappUrl = buildWhatsappLink(whatsappRaw);
-      if (whatsappUrl === null) {
-        showFormError('El número de WhatsApp no té un format vàlid (p. ex. 612 345 678).');
-        whatsappInput.focus();
-        return;
-      }
+    var whatsappInfo = parseWhatsappInfo(whatsappRaw, titol);
+    if (!whatsappInfo) {
+      showFormError('Indica un número de WhatsApp vàlid (p. ex. 612 345 678).');
+      if (whatsappInput) whatsappInput.focus();
+      return;
     }
 
     if (consentimentInput && !consentimentInput.checked) {
@@ -441,7 +453,8 @@
           lloc: lloc,
           categoria: categoria,
           cronica: cronica,
-          whatsapp: whatsappUrl,
+          whatsapp: whatsappInfo.url,
+          whatsapp_telefon: whatsappInfo.display,
           consentiment: true,
           website: websiteVal,
           fotos: fotosPayload

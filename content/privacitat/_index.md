@@ -4,7 +4,7 @@ eyebrow: "Protecció de dades (RGPD)"
 intro: "Tractem les dades de la comunitat amb transparència, respecte i només per fer funcionar la Xarxa de Favors de Terrassa."
 description: "Consulta com recollim, conservem i protegim les dades personals a xarxadefavors.cat i com exercir els teus drets d'accés, rectificació o supressió."
 type: legal
-lastmod: 2026-12-26
+lastmod: 2026-12-27
 ---
 
 ## 1. Responsable del tractament
@@ -18,7 +18,7 @@ lastmod: 2026-12-26
 Només recollim les dades estrictament necessàries quan decideixes participar voluntàriament en algun dels espais del web:
 
 - **Formulari d'«Activitats passades»:**
-  - *Dades:* títol, data, hora, lloc, grup, text de la crònica (on poden aparèixer noms de pila de persones participants), fotografies opcionals i, si ens el facilites voluntàriament, el teu número de WhatsApp.
+  - *Dades:* títol, data, hora, lloc, grup, text de la crònica (on poden aparèixer noms de pila de persones participants), fotografies opcionals i el teu número de WhatsApp de contacte (obligatori).
   - *Finalitat:* revisar la crònica i, un cop aprovada per l'administració, publicar-la a l'apartat d'Activitats passades del web. El número de WhatsApp és **estrictament privat** i només s'utilitza per contactar-te si cal aclarir o validar algun detall abans de publicar; mai es publica al web.
   - *Base legal:* consentiment exprés de la persona que envia el formulari i de les persones que apareixen a les fotos i a la crònica (art. 6.1.a del RGPD).
 - **Formulari de «Proposar activitat» a l'Agenda:**
