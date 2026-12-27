@@ -134,7 +134,7 @@
   color: var(--ink-70);
 }
 
-.passada-field input:not([type="file"]),
+.passada-field input:not([type="file"]):not([type="checkbox"]),
 .passada-field textarea,
 .passada-field select {
   width: 100%;
@@ -156,7 +156,7 @@
   line-height: 1.55;
 }
 
-.passada-field input:not([type="file"]):focus,
+.passada-field input:not([type="file"]):not([type="checkbox"]):focus,
 .passada-field textarea:focus,
 .passada-field select:focus {
   outline: 2px solid var(--brand);
@@ -193,12 +193,17 @@
   cursor: pointer;
 }
 
-.passada-checkbox-label input {
+.passada-checkbox-label input[type="checkbox"] {
   width: 1.15rem;
   height: 1.15rem;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   margin-top: 2px;
   accent-color: var(--brand-text);
+}
+
+.passada-checkbox-label span {
+  min-width: 0;
+  flex: 1;
 }
 
 .passada-checkbox-label a {
