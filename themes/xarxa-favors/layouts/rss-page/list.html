@@ -4,9 +4,9 @@
   {{ partial "page-hero.html" . }}
 
   {{- $feeds := slice
-    (dict "title" "Tot el blog" "badge" "Recomanat" "desc" "Totes les publicacions noves: tant els articles científics de Temes d'interès com les cròniques d'Activitats passades." "url" ("blog/index.xml" | absURL))
-    (dict "title" "Temes d'interès" "badge" "Ciència i altruisme" "desc" "Només els resums en català d'estudis científics sobre altruisme, comunitat, salut social i voluntariat." "url" ("blog/entrades/index.xml" | absURL))
+    (dict "title" "Tot el blog" "badge" "Recomanat" "desc" "Totes les publicacions noves: tant les cròniques d'Activitats passades com els articles de Ciència i altruisme." "url" ("blog/index.xml" | absURL))
     (dict "title" "Activitats passades" "badge" "Cròniques" "desc" "Només les cròniques i fotografies de les trobades i sortides ja celebrades a Terrassa." "url" ("blog/passades/index.xml" | absURL))
+    (dict "title" "Ciència i altruisme" "badge" "Divulgació" "desc" "Només els resums en català d'estudis científics sobre altruisme, comunitat, salut social i voluntariat." "url" ("blog/entrades/index.xml" | absURL))
   -}}
 
   <section class="section section--tight">

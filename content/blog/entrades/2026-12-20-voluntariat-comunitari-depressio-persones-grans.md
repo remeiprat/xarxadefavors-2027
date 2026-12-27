@@ -1,6 +1,6 @@
 ---
 title: "El voluntariat comunitari s'associa amb una reducció del 43 % de la probabilitat de depressió en persones grans"
-date: 2026-12-20
+date: 2026-11-19
 draft: false
 summary: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans suggereix que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
 description: "Un estudi de la Universitat de Colúmbia amb 2.990 persones grans suggereix que el voluntariat comunitari s'associa amb un 43 % menys de probabilitat de depressió i reforça el benestar emocional."
@@ -18,6 +18,10 @@ reviewNotes: []
 ---
 
 Investigadors de la Mailman School of Public Health de la Universitat de Colúmbia van analitzar dades de 2.990 adults grans d'entre 65 i 79 anys que viuen en comunitat (estudi multicèntric LongROAD), publicades al Journal of the American Geriatrics Society. Després d'ajustar per variables sociodemogràfiques i estat de salut previ, la participació en activitats de voluntariat es va associar amb una reducció del 43 % en la probabilitat de presentar depressió. L'estudi també va observar que la majoria de persones grans amb símptomes depressius no prenien tractament farmacològic, cosa que reforça la importància d'estratègies comunitàries accessibles. Els autors conclouen que implicar-se de manera voluntària i altruista en la comunitat aporta propòsit vital, vincle social i una protecció significativa per a la salut mental.
+
+## Què té a veure amb la Xarxa?
+
+Sentir-se útil i tenir gent a prop amb qui compartir una estona marca la diferència a qualsevol edat, i especialment quan passem més hores sols. A la Xarxa de Favors tothom pot participar al seu ritme, sense compromisos feixucs, trobant companyia als grups i descobrint noves maneres de sumar al barri.
 
 ## Fitxa científica i fonts
 

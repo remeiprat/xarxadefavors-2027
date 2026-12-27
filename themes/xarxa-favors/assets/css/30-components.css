@@ -284,7 +284,68 @@ html:has(.community-dialog[open]) {
 
 .community-dialog__intro {
   margin-top: 0;
-  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  font-size: 1.08rem;
+  color: var(--ink-70);
+}
+
+.community-dialog__summary-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.community-dialog__summary-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 1.06rem;
+  line-height: 1.45;
+}
+
+.community-dialog__bullet {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.05rem;
+  border-radius: var(--radius-full);
+  background: var(--meadow-15);
+  color: var(--ink);
+}
+
+.community-dialog__bullet .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.community-dialog__full-wrap {
+  margin: 1.1rem 0 0;
+}
+
+.community-dialog__full-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.community-dialog__full-link .icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 .community-dialog__section + .community-dialog__section {

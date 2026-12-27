@@ -1,6 +1,6 @@
 ---
 title: "Ajudar veïns i amics unes hores a la setmana s'associa amb un envelliment cognitiu més lent"
-date: 2026-12-20
+date: 2026-11-26
 draft: false
 summary: "Un estudi longitudinal de 20 anys amb més de 30.000 adults suggereix que ajudar veïns, amics o fer voluntariat entre 2 i 4 hores setmanals s'associa amb un deteriorament cognitiu entre un 15 % i un 20 % més lent."
 description: "Un estudi longitudinal de 20 anys amb més de 30.000 adults suggereix que ajudar veïns, amics o fer voluntariat entre 2 i 4 hores setmanals s'associa amb un deteriorament cognitiu entre un 15 % i un 20 % més lent."
@@ -16,6 +16,10 @@ reviewNotes: []
 ---
 
 Una recerca longitudinal de 20 anys liderada per la Universitat de Texas a Austin i la Universitat de Massachusetts Boston, publicada a Social Science & Medicine, va analitzar dades de més de 30.000 adults del Health and Retirement Study. Els resultats indiquen que dedicar temps regularment a ajudar altres persones s'associa amb una reducció d'entre el 15 % i el 20 % en el ritme del deteriorament cognitiu vinculat a l'edat, amb el màxim benefici situat entre 2 i 4 hores setmanals. Una troballa especialment rellevant és que l'ajuda informal quotidiana —com donar un cop de mà a veïns, amics o coneguts amb encàrrecs o petites tasques— s'associa amb beneficis cognitius comparables als del voluntariat organitzat. L'estudi suggereix que mantenir hàbits constants de suport veïnal desinteressat actua com un factor protector rellevant per a la salut cerebral al llarg de la vida.
+
+## Què té a veure amb la Xarxa?
+
+Aquesta recerca confirma el cor del nostre projecte: no calen grans estructures ni horaris rígids per notar-ne els beneficis. Els petits favors informals del barri —ajudar amb un moble, resoldre un dubte amb el mòbil o sortir a caminar plegats— mantenen la ment activa i reforcen la salut de tota la comunitat.
 
 ## Fitxa científica i fonts
 

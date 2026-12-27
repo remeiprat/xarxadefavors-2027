@@ -2,7 +2,30 @@
   "version": "1.0",
   "title": "Normes de convivència i codi ètic",
   "eyebrow": "Condicions d'ús de la comunitat",
-  "intro": "La Xarxa de Favors és un espai veïnal altruista. En formar part de la comunitat de WhatsApp i participar-hi, acceptes aquestes normes per cuidar el bon ambient entre totes.",
+  "intro": "La Xarxa de Favors és un espai veïnal altruista. En participar a la comunitat de WhatsApp, acceptes aquestes normes per cuidar el bon ambient entre totes.",
+  "summaryIntro": "Abans d'entrar a la Comunitat de WhatsApp, recorda aquestes 5 idees clau:",
+  "summaryItems": [
+    {
+      "label": "100 % gratuït i sense diners",
+      "text": "tots els favors són voluntaris; mai no es paga ni es cobra res."
+    },
+    {
+      "label": "Sense deutes ni obligacions",
+      "text": "qui rep ajuda no l'ha de tornar; cadascú participa al seu ritme."
+    },
+    {
+      "label": "Respecte i bon ambient",
+      "text": "ens tractem amb cura; si hi ha cap desacord, en parlem en privat."
+    },
+    {
+      "label": "Privacitat cuidada",
+      "text": "no difonguis adreces, telèfons ni fotos d'altres persones sense permís."
+    },
+    {
+      "label": "Sense publicitat ni política",
+      "text": "no es permeten vendes, serveis professionals, spam ni propaganda partidista."
+    }
+  ],
   "sections": [
     {
       "title": "1. Ajuda 100 % gratuïta, voluntària i sense ànim de lucre",
@@ -10,7 +33,7 @@
     },
     {
       "title": "2. Sense deute ni obligació de retorn",
-      "text": "No som un banc de temps ni una xarxa d'intercanvi. Qui rep un favor no queda en deute amb ningú. Demanar ajuda és un dret digne, i rebre-la amb un somriure ja és una contribució a la xarxa."
+      "text": "Qui rep un favor no queda en deute amb ningú. Demanar ajuda és un dret digne, i rebre-la amb un somriure ja és una contribució a la xarxa."
     },
     {
       "title": "3. Cooperació veïnal, no serveis professionals",

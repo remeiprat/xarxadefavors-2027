@@ -1,9 +1,9 @@
 ---
-title: "Ruta planera amb bona energia."
+title: "Ruta planera amb bona energia"
 date: 2026-12-20
 eventDate: 2026-12-20
 eventTime: "10:00 h"
-location: "Mussèn Homs"
+location: "Mossèn Homs"
 category: "Caminem"
 summary: "Caminada d'11 km (17.000 passes) centrada en el companyerisme i la bona energia, sense cap afany competitiu."
 description: "Caminada d'11 km (17.000 passes) centrada en el companyerisme i la bona energia, sense cap afany competitiu."
@@ -17,4 +17,4 @@ Tot i el pronòstic d'un dia de fort vent, hem fet una bona caminada: 11 km, 17.
 
 ## Fotos de la trobada
 
-![Ruta planera amb bona energia.](/passades/2026-12-20-ruta-planera-amb-bona-energia-1.jpg)
+![Ruta planera amb bona energia](/passades/2026-12-20-ruta-planera-amb-bona-energia-1.jpg)

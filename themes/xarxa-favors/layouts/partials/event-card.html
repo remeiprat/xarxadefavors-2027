@@ -1,9 +1,20 @@
 {{- $date := .Params.eventDate | default .Date -}}
-<article class="card event-card">
-  <div class="event-card__date" aria-hidden="true">
-    <span class="event-card__day">{{ partial "date.html" (dict "date" $date "format" "day") }}</span>
-    <span class="event-card__month">{{ partial "date.html" (dict "date" $date "format" "month") }}</span>
-  </div>
+{{- $hasImage := .Params.image -}}
+<article class="card event-card{{ if $hasImage }} event-card--with-media{{ end }}">
+  {{- with .Params.image }}
+    <a class="event-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ . | relURL }}" alt="" loading="lazy">
+      <span class="event-card__date-pill">
+        <span class="event-card__day">{{ partial "date.html" (dict "date" $date "format" "day") }}</span>
+        <span class="event-card__month">{{ partial "date.html" (dict "date" $date "format" "month") }}</span>
+      </span>
+    </a>
+  {{- else }}
+    <div class="event-card__date" aria-hidden="true">
+      <span class="event-card__day">{{ partial "date.html" (dict "date" $date "format" "day") }}</span>
+      <span class="event-card__month">{{ partial "date.html" (dict "date" $date "format" "month") }}</span>
+    </div>
+  {{- end }}
   <div class="event-card__body">
     <div class="event-card__labels">
       {{ with .Params.category }}<span class="chip">{{ . }}</span>{{ end }}

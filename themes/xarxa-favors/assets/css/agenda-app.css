@@ -138,6 +138,70 @@
   display: none;
 }
 
+.agenda-origin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.agenda-origin-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.agenda-origin-pill:hover {
+  background: var(--brand-15);
+  border-color: var(--brand-40);
+}
+
+.agenda-origin-pill--xarxa.is-active {
+  background: var(--meadow-15);
+  border-color: var(--meadow);
+  color: var(--ink);
+}
+
+.agenda-origin-pill--city.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.agenda-origin-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-full);
+  background: rgb(22 32 64 / 0.1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.agenda-origin-pill--city.is-active .agenda-origin-count {
+  background: rgb(252 247 239 / 0.22);
+  color: var(--paper);
+}
+
+.agenda-origin-pill--city.is-active .agenda-dot--agent {
+  background: var(--orange-bright);
+}
+
 .agenda-filters-panel {
   display: grid;
   gap: 0.75rem;
@@ -383,7 +447,7 @@
 }
 
 .agenda-dot--xarxa {
-  background: var(--brand);
+  background: var(--meadow);
 }
 
 .agenda-dot-more {
@@ -398,7 +462,7 @@
 }
 
 .agenda-cal-day.is-selected .agenda-dot--xarxa {
-  background: var(--brand);
+  background: var(--meadow);
 }
 
 .agenda-cal-day.is-selected .agenda-dot-more {
@@ -467,6 +531,20 @@
   border-left: 4px solid var(--brand);
 }
 
+.agenda-section-title--xarxa {
+  background: var(--meadow-15);
+  color: var(--ink);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--meadow);
+}
+
+.agenda-section-title--city {
+  margin-top: 2.2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
 /* Targetes d'activitat */
 .agenda-card {
   padding: clamp(1.15rem, 2.4vw, 1.5rem);
@@ -474,7 +552,8 @@
 }
 
 .agenda-card.is-xarxa {
-  border-left: 4px solid var(--brand);
+  border-left: 5px solid var(--meadow);
+  background: linear-gradient(180deg, rgb(230 238 225 / 0.28), var(--card) 38%);
 }
 
 .agenda-card-top {
@@ -498,13 +577,48 @@
 }
 
 .agenda-xarxa-badge {
-  background: var(--brand-15);
-  color: var(--brand-text);
+  background: var(--meadow-15);
+  color: var(--ink);
+  border: 1px solid var(--meadow-40);
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.8rem;
   border-radius: var(--radius-full);
+}
+
+.agenda-city-badge {
+  background: var(--sun-15);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-full);
+}
+
+.agenda-city-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--paper);
+}
+
+.agenda-city-teaser p {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-70);
+}
+
+.agenda-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
 }
 
 .agenda-card h3 {

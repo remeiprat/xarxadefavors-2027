@@ -26,15 +26,14 @@ disableKinds = ['taxonomy', 'term']
   weight = 10
 
 [[menus.main]]
+  name = 'Qui som'
+  url = '/qui-som/'
+  weight = 15
+
+[[menus.main]]
   identifier = 'com-funciona'
   name = 'Com funciona'
   weight = 20
-
-[[menus.main]]
-  parent = 'com-funciona'
-  name = 'Valors'
-  url = '/valors/'
-  weight = 21
 
 [[menus.main]]
   parent = 'com-funciona'

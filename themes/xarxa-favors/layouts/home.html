@@ -11,11 +11,11 @@
           {{ with site.Params.whatsappURL }}
             <a class="button button--whatsapp button--large" href="{{ . }}" data-community-link target="_blank" rel="noopener noreferrer">
               {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
-              <span>{{ $.Params.heroPrimaryLabel | default "Entra a la Comunitat de WhatsApp" }}</span>
+              <span>{{ $.Params.heroPrimaryLabel | default "Entra a WhatsApp" }}</span>
             </a>
           {{ end }}
           {{ with .Params.heroSecondaryURL }}
-            <a class="button button--ghost button--large" href="{{ . | relURL }}">{{ $.Params.heroSecondaryLabel | default "Descobreix els valors" }}</a>
+            <a class="button button--ghost button--large" href="{{ . | relURL }}">{{ $.Params.heroSecondaryLabel | default "Coneix qui som" }}</a>
           {{ end }}
         </div>
         {{ with .Params.heroNote }}<p class="hero__note">{{ . }}</p>{{ end }}
@@ -62,7 +62,7 @@
 
           <button class="button button--primary idea-box__btn" type="button" data-idea-next>
             {{ partial "icon.html" (dict "name" "sparkle" "class" "icon") }}
-            <span>{{ $box.buttonLabel | default "Descobreix una altra idea. Fes clic aquí" }}</span>
+            <span>{{ $box.buttonLabel | default "Descobreix una altra idea" }}</span>
           </button>
 
           <p class="visually-hidden" aria-live="polite" data-hero-favours-live></p>
@@ -70,6 +70,90 @@
       </aside>
     </div>
   </section>
+
+  <!-- BLOC 1: PROPERES TROBADES (dinàmic des de l'agenda) -->
+  <section class="section section--brand" aria-labelledby="upcoming-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "En marxa a Terrassa"
+        "title" "Properes trobades"
+        "text" "Pots venir a una activitat abans i tot d'entrar al WhatsApp. Apunta-t'hi en un clic, sense registre."
+        "center" true
+        "id" "upcoming-title"
+      ) }}
+
+      <div id="homeUpcomingGrid" class="upcoming-grid" aria-live="polite">
+        <div class="empty-state upcoming-grid__full">Carregant les properes trobades...</div>
+      </div>
+
+      <div class="section-more">
+        <a class="button button--ghost" href="{{ "/agenda/" | relURL }}">
+          <span>Veure tota l'agenda</span>
+          {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC 2: QUÈ HEM FET ÚLTIMAMENT (activitats passades amb foto) -->
+  {{- $recentPassades := where site.RegularPages "Type" "passades" -}}
+  {{- $recentPassades = sort $recentPassades "Params.eventDate" "desc" -}}
+  {{- $recentPassades = first 3 $recentPassades -}}
+  {{ if $recentPassades }}
+  <section class="section section--tight" aria-labelledby="recent-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "Comunitat viva"
+        "title" "Què hem fet últimament"
+        "text" "Caminades, trobades, sortides en bici i bones estones compartides entre veïnes i veïns de Terrassa."
+        "center" true
+        "id" "recent-title"
+      ) }}
+
+      <div class="post-grid">
+        {{ range $recentPassades }}
+          {{- $date := .Params.eventDate | default .Date -}}
+          <article class="card post-card{{ if .Params.image }} post-card--with-media{{ end }}">
+            {{- with .Params.image }}
+              <a class="post-card__media recent-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ . | relURL }}" alt="" loading="lazy">
+              </a>
+            {{- end }}
+            <div class="post-card__body">
+              <div class="post-card__top">
+                <p class="post-card__meta">
+                  <time datetime="{{ partial "date.html" (dict "date" $date "format" "iso") }}">{{ partial "date.html" (dict "date" $date "format" "short") }}</time>
+                </p>
+                {{- with .Params.category }}
+                  <span class="chip chip--meadow post-card__cat">{{ . }}</span>
+                {{- end }}
+              </div>
+              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+              {{ with .Params.location }}
+                <p class="recent-card__place">
+                  {{ partial "icon.html" (dict "name" "pin" "class" "icon") }}
+                  <span>{{ . }}</span>
+                </p>
+              {{ end }}
+              <a class="post-card__link" href="{{ .RelPermalink }}">
+                <span>Veure la crònica</span>
+                {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+              </a>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+
+      <div class="section-more">
+        <a class="button button--ghost" href="{{ "/blog/passades/" | relURL }}">
+          <span>Veure totes les activitats passades</span>
+          {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+        </a>
+      </div>
+    </div>
+  </section>
+  {{ end }}
 
   <section class="section section--tight" aria-labelledby="pillars-title">
     <div class="container">
@@ -102,7 +186,41 @@
 
   {{ partial "cta.html" (dict "title" .Params.ctaTitle "text" .Params.ctaText) }}
 
+  <!-- Modal lleuger: Apuntar-se a una trobada des de la portada -->
+  <dialog id="homeJoinDialog" class="home-join-dialog" aria-labelledby="homeJoinTitle">
+    <div class="home-join-dialog__panel">
+      <div class="home-join-dialog__head">
+        <h2 id="homeJoinTitle">M'hi apunto!</h2>
+        <button type="button" class="community-dialog__close" data-home-join-close aria-label="Tancar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <p id="homeJoinActivityTitle" class="home-join-dialog__subtitle"></p>
+      <form id="homeJoinForm" novalidate>
+        <input type="hidden" id="homeJoinActivityId" />
+        <div class="home-join-field">
+          <label for="homeJoinName">El teu nom (sense contrasenya)</label>
+          <input type="text" id="homeJoinName" placeholder="Ex: Maria R." required maxlength="40" />
+          <p class="home-join-hint">
+            El nom que indiquis es mostrarà a la llista pública d'apuntades d'aquesta activitat. Consulta la
+            <a href="{{ "/privacitat/" | relURL }}" target="_blank" rel="noopener noreferrer">Política de privacitat</a>.
+          </p>
+        </div>
+        <div class="home-join-actions">
+          <button type="button" class="button button--ghost" data-home-join-close>Cancel·lar</button>
+          <button type="submit" class="button button--primary" id="homeJoinSubmit">Apuntar-me</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="homeToast" class="home-toast" role="status" aria-live="polite"></div>
+
   {{- with resources.Get "js/hero-favours.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+  {{- with resources.Get "js/home-upcoming.js" -}}
     {{- $script := . | minify | fingerprint -}}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
   {{- end -}}

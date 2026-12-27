@@ -3,6 +3,19 @@
 {{ define "main" }}
   {{ partial "page-hero.html" . }}
 
+  {{ with .Params.values }}
+    <section class="section section--tight" aria-labelledby="valors-title">
+      <div class="container">
+        {{ partial "section-heading.html" (dict "eyebrow" "Els cinc valors" "title" "Allò que no és negociable" "text" "No són paraules boniques per penjar a la paret: són la manera com ens tractem i com ens organitzem." "center" true "id" "valors-title") }}
+        <div class="value-grid">
+          {{ range . }}
+            {{ partial "value-card.html" . }}
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
   <section class="section section--tight">
     <div class="container">
       <div class="prose">
@@ -10,6 +23,18 @@
       </div>
     </div>
   </section>
+
+  {{ with .Params.manifestTitle }}
+    <section class="section section--tight">
+      <div class="container">
+        <div class="manifest">
+          <span class="eyebrow">Manifest</span>
+          <h2>{{ . }}</h2>
+          {{ with $.Params.manifestText }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
 
   {{ partial "cta.html" (dict
     "title" "Vols formar part de la Xarxa?"

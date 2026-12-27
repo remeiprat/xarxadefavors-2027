@@ -11,10 +11,11 @@
   let calMonth = now.getMonth();
   let toastTimer = null;
 
-  // Estat dels filtres i cercador
+  // Estat dels filtres i cercador (per defecte: propostes de la Xarxa destacades)
   const filters = {
     search: '',
-    origin: '', // '' | 'Proposta Xarxa' | 'Agent'
+    showXarxa: true,
+    showCity: false,
     hasAttendees: false,
     mine: false,
     themes: new Set() // 'xerrades' | 'caminades' | 'musica' | 'exposicions' | 'tallers'
@@ -265,7 +266,6 @@
   // Filtratge combinat (origen + participació + temàtiques + cerca + data)
   function countActiveFilterChips() {
     let count = 0;
-    if (filters.origin) count++;
     if (filters.hasAttendees) count++;
     if (filters.mine) count++;
     count += filters.themes.size;
@@ -273,7 +273,7 @@
   }
 
   function hasAnyFilterOrSearch() {
-    return countActiveFilterChips() > 0 || Boolean(filters.search.trim()) || Boolean(selectedDate);
+    return countActiveFilterChips() > 0 || Boolean(filters.search.trim()) || Boolean(selectedDate) || !filters.showXarxa || filters.showCity;
   }
 
   function getFilteredActivities(options) {
@@ -286,10 +286,10 @@
         return false;
       }
 
-      if (filters.origin) {
+      if (!opts.ignoreOrigin) {
         const isXarxa = act.origen === 'Proposta Xarxa';
-        if (filters.origin === 'Proposta Xarxa' && !isXarxa) return false;
-        if (filters.origin === 'Agent' && isXarxa) return false;
+        if (isXarxa && !filters.showXarxa) return false;
+        if (!isXarxa && !filters.showCity) return false;
       }
 
       if (filters.hasAttendees && (!act.apuntats || act.apuntats.length === 0)) {
@@ -327,6 +327,8 @@
     const clearAllBtn = document.getElementById('clearAllFiltersBtn');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const countEl = document.getElementById('agendaResultsCount');
+    const xarxaCountEl = document.getElementById('xarxaCountPill');
+    const cityCountEl = document.getElementById('cityCountPill');
 
     if (badge) {
       badge.textContent = String(chipCount);
@@ -343,7 +345,8 @@
     }
 
     document.querySelectorAll('[data-filter-origin]').forEach(function (btn) {
-      const active = filters.origin === btn.getAttribute('data-filter-origin');
+      const originVal = btn.getAttribute('data-filter-origin');
+      const active = originVal === 'Proposta Xarxa' ? filters.showXarxa : filters.showCity;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
@@ -360,20 +363,31 @@
       btn.setAttribute('aria-pressed', String(active));
     });
 
-    if (countEl && hasLoadedActivities) {
-      const shown = getFilteredActivities().length;
-      const total = allActivities.length;
-      if (hasAnyFilterOrSearch()) {
-        countEl.textContent = shown + ' de ' + total + (total === 1 ? ' activitat' : ' activitats');
-      } else {
-        countEl.textContent = total === 1 ? '1 activitat propera' : total + ' activitats properes';
+    if (hasLoadedActivities) {
+      const xarxaTotal = allActivities.filter(function (a) { return a.origen === 'Proposta Xarxa'; }).length;
+      const cityTotal = allActivities.length - xarxaTotal;
+      if (xarxaCountEl) xarxaCountEl.textContent = String(xarxaTotal);
+      if (cityCountEl) cityCountEl.textContent = String(cityTotal);
+
+      if (countEl) {
+        const shown = getFilteredActivities().length;
+        if (filters.showXarxa && !filters.showCity && !filters.search.trim() && !selectedDate && chipCount === 0) {
+          countEl.textContent = shown === 1
+            ? '1 trobada de la Xarxa'
+            : shown + ' trobades de la Xarxa';
+        } else {
+          countEl.textContent = shown === 1
+            ? '1 activitat mostrada'
+            : shown + ' activitats mostrades';
+        }
       }
     }
   }
 
   function clearAllFilters() {
     filters.search = '';
-    filters.origin = '';
+    filters.showXarxa = true;
+    filters.showCity = false;
     filters.hasAttendees = false;
     filters.mine = false;
     filters.themes.clear();
@@ -514,7 +528,9 @@
     return '<article class="card agenda-card ' + (isXarxa ? 'is-xarxa' : '') + '">' +
       '<div class="agenda-card-top">' +
         '<span class="agenda-date-badge">📅 ' + formatDisplayDate(act.data) + (act.hora ? ' · ' + escapeHtml(act.hora) + ' h' : '') + '</span>' +
-        (isXarxa ? '<span class="agenda-xarxa-badge">⭐ Proposta de la Xarxa</span>' : '') +
+        (isXarxa
+          ? '<span class="agenda-xarxa-badge">🤝 Quedem amb la Xarxa</span>'
+          : '<span class="agenda-city-badge">Activitat gratuïta a la ciutat</span>') +
       '</div>' +
       '<h3>' + escapeHtml(act.titol) + '</h3>' +
       '<div class="agenda-meta-place">📍 ' + escapeHtml(act.lloc) + '</div>' +
@@ -558,29 +574,68 @@
   function renderActivities() {
     const container = document.getElementById('activitiesContainer');
     const filtered = getFilteredActivities();
+    const hiddenCityCount = !filters.showCity
+      ? getFilteredActivities({ ignoreOrigin: true }).filter(function (a) { return a.origen !== 'Proposta Xarxa'; }).length
+      : 0;
 
     if (filtered.length === 0) {
+      let extraCityBtn = '';
+      if (hiddenCityCount > 0) {
+        extraCityBtn = ' <button type="button" class="button button--ghost" data-action="enable-city">Mostrar altres activitats gratuïtes a la ciutat (' + hiddenCityCount + ')</button>';
+      }
       if (hasAnyFilterOrSearch()) {
         container.innerHTML =
           '<div class="empty-state">' +
             '<p style="margin-bottom: 1rem;">No s\'ha trobat cap activitat amb aquests filtres' +
               (selectedDate ? ' el ' + formatDisplayDate(selectedDate) : '') + '.</p>' +
-            '<button type="button" class="button button--primary" data-action="clear-filters">Netejar filtres</button>' +
+            '<div class="agenda-empty-actions">' +
+              '<button type="button" class="button button--primary" data-action="clear-filters">Netejar filtres</button>' +
+              extraCityBtn +
+            '</div>' +
           '</div>';
       } else {
-        container.innerHTML = '<div class="empty-state">Encara no hi ha activitats properes. Proposa la primera amb el botó «＋ Proposar activitat»!</div>';
+        container.innerHTML =
+          '<div class="empty-state">' +
+            '<p style="margin-bottom: 1rem;">Ara mateix no hi ha cap trobada de la Xarxa programada. Anima\'t a proposar-ne una o explora les activitats gratuïtes de Terrassa!</p>' +
+            '<div class="agenda-empty-actions">' +
+              extraCityBtn +
+            '</div>' +
+          '</div>';
       }
       return;
     }
 
+    const xarxaList = filtered.filter(function (a) { return a.origen === 'Proposta Xarxa'; });
+    const cityList = filtered.filter(function (a) { return a.origen !== 'Proposta Xarxa'; });
+
+    let html = '';
     if (selectedDate) {
-      container.innerHTML =
-        '<h2 class="agenda-section-title">Activitats del ' + formatDisplayDate(selectedDate) + '</h2>' +
-        filtered.map(buildCardHtml).join('');
-      return;
+      html += '<h2 class="agenda-section-title">Activitats del ' + formatDisplayDate(selectedDate) + '</h2>';
+      html += xarxaList.concat(cityList).map(buildCardHtml).join('');
+    } else if (xarxaList.length > 0 && cityList.length > 0) {
+      html += '<h2 class="agenda-section-title agenda-section-title--xarxa">🤝 Quedem amb la Xarxa (' + xarxaList.length + ')</h2>';
+      html += xarxaList.map(buildCardHtml).join('');
+      html += '<h2 class="agenda-section-title agenda-section-title--city">Altres activitats gratuïtes a la ciutat (' + cityList.length + ')</h2>';
+      html += buildGroupedActivitiesHtml(cityList, buildCardHtml);
+    } else if (xarxaList.length > 0) {
+      html += '<h2 class="agenda-section-title agenda-section-title--xarxa">🤝 Quedem amb la Xarxa</h2>';
+      html += xarxaList.map(buildCardHtml).join('');
+    } else {
+      html += buildGroupedActivitiesHtml(cityList, buildCardHtml);
     }
 
-    container.innerHTML = buildGroupedActivitiesHtml(filtered, buildCardHtml);
+    if (hiddenCityCount > 0) {
+      html +=
+        '<div class="card agenda-city-teaser">' +
+          '<div>' +
+            '<strong>També hi ha ' + hiddenCityCount + (hiddenCityCount === 1 ? ' altra activitat gratuïta' : ' altres activitats gratuïtes') + ' a Terrassa</strong>' +
+            '<p>Exposicions, concerts, xerrades i propostes culturals de la ciutat on també us podeu apuntar per anar-hi plegats.</p>' +
+          '</div>' +
+          '<button type="button" class="button button--ghost" data-action="enable-city">Veure activitats de la ciutat</button>' +
+        '</div>';
+    }
+
+    container.innerHTML = html;
   }
 
   async function postAction(payload) {
@@ -636,6 +691,10 @@
     if (action === 'join') openJoinModal(btn.dataset.id, btn.dataset.titol);
     else if (action === 'leave') desapuntar(btn.dataset.id, btn.dataset.nom, btn);
     else if (action === 'clear-filters') clearAllFilters();
+    else if (action === 'enable-city') {
+      filters.showCity = true;
+      applyFiltersAndRender();
+    }
   }
 
   // Estat inicial del panell de filtres (obert a ordinador, plegat a mòbil <= 640px)
@@ -679,7 +738,22 @@
   document.querySelectorAll('[data-filter-origin]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const val = btn.getAttribute('data-filter-origin');
-      filters.origin = (filters.origin === val) ? '' : val;
+      if (val === 'Proposta Xarxa') {
+        if (filters.showXarxa && !filters.showCity) {
+          // Si és l'única activa, activar també la ciutat en lloc de deixar la pantalla buida
+          filters.showXarxa = false;
+          filters.showCity = true;
+        } else {
+          filters.showXarxa = !filters.showXarxa;
+        }
+      } else {
+        if (filters.showCity && !filters.showXarxa) {
+          filters.showCity = false;
+          filters.showXarxa = true;
+        } else {
+          filters.showCity = !filters.showCity;
+        }
+      }
       applyFiltersAndRender();
     });
   });

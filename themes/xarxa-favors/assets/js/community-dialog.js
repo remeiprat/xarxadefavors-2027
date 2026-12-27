@@ -66,7 +66,6 @@
   }
 
   var scrollArea = dialog.querySelector("[data-community-scroll]");
-  var content = dialog.querySelector("[data-community-content]");
   var accept = dialog.querySelector("[data-community-accept]");
   var join = dialog.querySelector("[data-community-join]");
   var close = dialog.querySelector("[data-community-close]");
@@ -82,10 +81,8 @@
 
   var STORAGE_KEY = "xarxa_normes_accepted_version";
   var normsVersion = dialog.getAttribute("data-norms-version") || "1.0";
-  var initialStatus = status.textContent;
-  var readyStatus = "Ja pots acceptar les normes.";
+  var initialStatus = "Marca la casella per acceptar les normes i entrar a WhatsApp.";
   var acceptedStatus = "Normes acceptades. Ja pots entrar a la Comunitat de WhatsApp.";
-  var uncheckedStatus = "Marca la casella per acceptar les normes.";
   var activeTrigger = null;
 
   function hasAcceptedCurrentNorms() {
@@ -127,38 +124,16 @@
   function reset() {
     scrollArea.scrollTop = 0;
     accept.checked = false;
-    accept.disabled = true;
+    accept.disabled = false;
     lockJoin();
     status.textContent = initialStatus;
-  }
-
-  function atEnd() {
-    return scrollArea.scrollHeight - scrollArea.scrollTop - scrollArea.clientHeight <= 2;
-  }
-
-  function checkScrollable(relock) {
-    if (!dialog.open || accept.checked) {
-      return;
-    }
-    if (atEnd()) {
-      if (accept.disabled) {
-        accept.disabled = false;
-        status.textContent = readyStatus;
-      }
-    } else if (relock) {
-      accept.disabled = true;
-      status.textContent = initialStatus;
-    }
   }
 
   function openDialog(trigger) {
     activeTrigger = trigger;
     dialog.showModal();
     reset();
-    scrollArea.focus({ preventScroll: true });
-    window.requestAnimationFrame(function () {
-      checkScrollable(true);
-    });
+    accept.focus({ preventScroll: true });
   }
 
   reset();
@@ -192,23 +167,6 @@
     event.preventDefault();
   });
 
-  scrollArea.addEventListener("scroll", function () {
-    checkScrollable(false);
-  }, { passive: true });
-  window.addEventListener("resize", function () {
-    checkScrollable(true);
-  });
-
-  if (typeof window.ResizeObserver === "function") {
-    var observer = new window.ResizeObserver(function () {
-      checkScrollable(true);
-    });
-    observer.observe(scrollArea);
-    if (content) {
-      observer.observe(content);
-    }
-  }
-
   accept.addEventListener("change", function () {
     if (accept.checked) {
       unlockJoin();
@@ -217,12 +175,7 @@
     } else {
       lockJoin();
       clearAcceptedNorms();
-      if (atEnd()) {
-        status.textContent = uncheckedStatus;
-      } else {
-        accept.disabled = true;
-        status.textContent = initialStatus;
-      }
+      status.textContent = initialStatus;
     }
   });
 

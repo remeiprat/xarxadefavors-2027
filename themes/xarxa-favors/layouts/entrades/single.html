@@ -9,7 +9,7 @@
     <div class="container">
       <a class="back-link" href="{{ "/blog/entrades/" | relURL }}">
         {{ partial "icon.html" (dict "name" "arrow-left" "class" "icon") }}
-        <span>Tornar a Temes d'interès</span>
+        <span>Tornar a Ciència i altruisme</span>
       </a>
       <header class="article__header">
         {{- with $cat }}
@@ -35,5 +35,9 @@
     </div>
   </article>
 
-  {{ partial "cta.html" (dict "title" "Vols compartir una història o una idea?" "text" "Escriu-nos si tens una crònica, una idea o una experiència que vulguis explicar a Temes d'interès.") }}
+  {{ partial "cta.html" (dict
+    "title" "Vols passar de la lectura a l'acció?"
+    "text" "Consulta l'agenda de la Xarxa o entra a la comunitat de WhatsApp i descobreix la força dels petits favors a Terrassa."
+    "extraAction" (dict "label" "Entra a l'agenda" "url" "/agenda/" "icon" "calendar")
+  ) }}
 {{ end }}

@@ -2,11 +2,14 @@ name: Deploy site
 
 # - push a main: compila, passa els tests i publica a xarxadefavors.cat
 # - pull request: compila i passa els tests, però NO publica
+# - schedule: publica automàticament els articles científics programats per data (ritme setmanal)
 # - workflow_dispatch: botó manual per tornar a publicar quan calgui
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '0 7 * * *'
   workflow_dispatch:
 
 permissions:

@@ -73,7 +73,7 @@ reviewNotes: []
 
 `eventTime`, `location` and `reviewNotes` are optional. `/blog/passades/` renders past activities sorted descending and shows the text “Ja ha passat”.
 
-### Temes d'interès (blog posts)
+### Ciència i altruisme (blog posts)
 
 Posts live in `content/blog/entrades/` and inherit `type: entrades` from the section cascade. They need:
 
@@ -82,13 +82,13 @@ date: 2026-06-12
 summary: "Short card summary."
 ```
 
-`description` is optional. The meta description falls back to `summary`, then the page summary, then the site description. Posts are paginated with the site’s `pagerSize`. The section is served at `/blog/entrades/` and labelled **Temes d'interès** in the interface.
+`description` is optional. The meta description falls back to `summary`, then the page summary, then the site description. Posts are paginated with the site’s `pagerSize`. The section is served at `/blog/entrades/` and labelled **Ciència i altruisme** in the interface.
 
 ### Static sections
 
 Create section index pages for:
 
-- `content/valors/_index.md`
+- `content/qui-som/_index.md` (includes values & alias `/valors/`)
 - `content/faq/_index.md`
 - `content/normes/_index.md`
 - `content/grups/_index.md`

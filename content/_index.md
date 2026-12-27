@@ -5,14 +5,14 @@ eyebrow: "Comunitat veïnal a Terrassa"
 heroTitle: "La teva comunitat, més a prop que mai"
 heroText: "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer barri. Sense diners, sense intercanvis i sense quedar en deute amb ningú."
 heroPrimaryLabel: "Entra a WhatsApp"
-heroSecondaryLabel: "Descobreix els valors"
-heroSecondaryURL: "/valors/"
+heroSecondaryLabel: "Coneix qui som"
+heroSecondaryURL: "/qui-som/"
 heroNote: "És gratuït, no cal formulari i hi ha un lloc per a tu."
 ideaBox:
   eyebrow: "Capsa d'Idees de Favors"
   title: "Què et faria la vida una mica més fàcil avui?"
   subtitle: "Demanar suport és un gest de confiança que regala als altres l'alegria de sentir-se útils. Fes clic al botó i descobreix petites necessitats i gestos quotidians que compartim a la Xarxa —sempre gratis i sense quedar en deute."
-  buttonLabel: "Descobreix una altra idea. Fes clic aquí"
+  buttonLabel: "Descobreix una altra idea"
   footerText: "T'hi veus demanant-ho o oferint-ho? A la Xarxa, cada petit gest suma —sense diners i sense deutes."
 pillars:
   - icon: heart

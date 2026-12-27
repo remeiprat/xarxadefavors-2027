@@ -4,7 +4,7 @@ date: 2026-12-24
 draft: false
 summary: "Una recerca publicada a Psychological Reports suggereix que acceptar la interdependència i el suport mutu s'associa amb menys esgotament psicològic i un benestar emocional més alt."
 description: "Una recerca publicada a Psychological Reports suggereix que acceptar la interdependència i el suport mutu s'associa amb menys esgotament psicològic i un benestar emocional més alt."
-image: "/brand/og-psicologia.jpg"
+image: "/brand/ciencia-interdependencia.jpg"
 xarxaId: "XF-0006"
 categoria: "Psicologia i Altruisme"
 font: "PubMed / Psychological Reports"
@@ -16,6 +16,10 @@ reviewNotes: []
 ---
 
 Aquest estudi introdueix el concepte d'acceptació de la interdependència com la disposició psicològica a entendre el suport mutu com una fortalesa i no pas com una amenaça per a l'autonomia personal. A través de diverses validacions psicomètriques, els resultats indiquen que les persones més obertes a rebre ajuda, cooperar i gaudir d'ajudar els altres presenten nivells més baixos d'esgotament (*burnout*) i un benestar afectiu superior. La recerca qüestiona el mite cultural de l'autosuficiència radical i assenyala la connexió mútua com un pilar fonamental per a la salut mental.
+
+## Què té a veure amb la Xarxa?
+
+Sovint ens costa demanar ajuda perquè creiem que hauríem de poder amb tot sols. A la Xarxa de Favors de Terrassa trenquem aquesta idea: demanar algú que t'acompanyi a una visita, que et deixi un trepant o que et doni un cop de mà amb un tràmit del mòbil no és una feblesa, sinó una manera saludable de cuidar-nos entre veïns i alleugerir la càrrega del dia a dia.
 
 ## Fitxa científica i fonts
 

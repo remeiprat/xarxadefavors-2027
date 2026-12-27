@@ -3,36 +3,18 @@
 {{ define "main" }}
   {{ partial "page-hero.html" . }}
 
-  {{- $posts := where site.RegularPages "Type" "entrades" -}}
-  {{- $posts = $posts.ByDate.Reverse -}}
-  {{- $postPreview := first 3 $posts -}}
   {{- $passades := where site.RegularPages "Type" "passades" -}}
   {{- $passades = sort $passades "Params.eventDate" "desc" -}}
   {{- $passadesPreview := first 3 $passades -}}
+  {{- $posts := where site.RegularPages "Type" "entrades" -}}
+  {{- $posts = $posts.ByDate.Reverse -}}
+  {{- $postPreview := first 3 $posts -}}
 
   <section class="section section--tight">
     <div class="container">
       {{ partial "blog-tabs.html" . }}
 
-      <div class="blog-preview" aria-labelledby="hub-posts-title">
-        <div class="blog-preview__head">
-          <h2 id="hub-posts-title">Temes d'interès</h2>
-          <a class="blog-preview__all" href="{{ "/blog/entrades/" | relURL }}">Veure tots els temes d'interès {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
-        </div>
-        {{ if $postPreview }}
-          <div class="post-grid">
-            {{ range $postPreview }}
-              {{ partial "post-card.html" . }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <div class="empty-state">
-            <p>Encara no hi ha temes publicats. Torna aviat per llegir les properes idees i cròniques.</p>
-          </div>
-        {{ end }}
-      </div>
-
-      <div class="blog-preview" aria-labelledby="hub-passades-title">
+      <div class="blog-preview blog-preview--first" aria-labelledby="hub-passades-title">
         <div class="blog-preview__head">
           <h2 id="hub-passades-title">Activitats passades</h2>
           <a class="blog-preview__all" href="{{ "/blog/passades/" | relURL }}">Veure totes les activitats passades {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
@@ -46,6 +28,24 @@
         {{ else }}
           <div class="empty-state">
             <p>Encara no hi ha activitats passades.</p>
+          </div>
+        {{ end }}
+      </div>
+
+      <div class="blog-preview" aria-labelledby="hub-posts-title">
+        <div class="blog-preview__head">
+          <h2 id="hub-posts-title">Ciència i altruisme</h2>
+          <a class="blog-preview__all" href="{{ "/blog/entrades/" | relURL }}">Veure tots els articles {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}</a>
+        </div>
+        {{ if $postPreview }}
+          <div class="post-grid">
+            {{ range $postPreview }}
+              {{ partial "post-card.html" . }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="empty-state">
+            <p>Encara no hi ha articles publicats a Ciència i altruisme.</p>
           </div>
         {{ end }}
       </div>

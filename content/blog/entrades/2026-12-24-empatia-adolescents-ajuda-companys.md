@@ -1,10 +1,10 @@
 ---
 title: "Més enllà de l'empatia: per què els adolescents ajuden (o no) els seus companys"
-date: 2026-12-24
+date: 2026-12-10
 draft: false
 summary: "La recerca suggereix que el sentiment de pertinença i la seguretat en les relacions són factors clau perquè la compassió es transformi en ajuda real."
 description: "La recerca suggereix que el sentiment de pertinença i la seguretat en les relacions són factors clau perquè la compassió es transformi en ajuda real."
-image: "/brand/og-comunitat.jpg"
+image: "/brand/ciencia-empatia-pertinenca.jpg"
 xarxaId: "XF-0008"
 categoria: "Comunitat i Salut Social"
 font: "Greater Good Science Center (UC Berkeley)"
@@ -16,6 +16,10 @@ reviewNotes: []
 ---
 
 Aquesta investigació analitza els factors que transformen l'empatia en acció entre els adolescents. Tot i que la majoria reconeix el patiment aliè, la decisió d'ajudar depèn en gran mesura de la dinàmica entre iguals, el risc social percebut i la regulació emocional. Els autors suggereixen que fomentar un fort sentiment de pertinença i relacions de confiança és més efectiu per promoure l'ajuda real que ensenyar només conceptes teòrics d'amabilitat.
+
+## Què té a veure amb la Xarxa?
+
+Ajudar resulta molt més fàcil quan coneixes les persones i et sents part d'un entorn segur. Per això a la Xarxa no només tenim el grup de favors: les caminades, els vermuts i els jocs de taula serveixen per posar-nos cara i construir aquesta confiança que després fa sortir l'ajuda de manera natural.
 
 ## Fitxa científica i fonts
 

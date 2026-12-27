@@ -1,27 +1,51 @@
 ---
 title: "Qui som"
-eyebrow: "La comunitat"
-intro: "Som veïnes i veïns de Terrassa que ens donem un cop de mà sense esperar res a canvi, teixint amistat i barri."
-description: "Coneix qui som a la Xarxa de Favors de Terrassa, com va néixer aquesta iniciativa veïnal gratuïta i altruista i com hi pots participar."
+eyebrow: "Comunitat i arrels a Terrassa"
+intro: "Som veïnes i veïns de Terrassa que ens donem un cop de mà lliurement per teixir amistat i fer barri, carrer a carrer."
+description: "Coneix l'origen, els cinc valors i la manera de funcionar de la Xarxa de Favors de Terrassa, una iniciativa veïnal gratuïta i altruista."
 type: qui-som
-lastmod: 2026-12-26
+aliases:
+  - /valors/
+lastmod: 2026-12-27
+values:
+  - icon: heart
+    title: "Altruisme pur i sense condicions"
+    text: "Ajudem perquè ens ve de gust i perquè creiem que la proximitat ens fa més forts, sense esperar res a canvi."
+  - icon: shield
+    title: "Dignitat en demanar"
+    text: "Demanar ajuda no és una debilitat. És una manera honesta de reconèixer que tots ens necessitem en algun moment de la vida."
+  - icon: sparkle
+    title: "Gaudi i creativitat"
+    text: "La xarxa també és un espai per riure, compartir aficions, aprendre coses noves i inventar maneres de fer barri."
+  - icon: users
+    title: "Inclusió i comunitat"
+    text: "Hi cap tothom qui vulgui sumar amb respecte: totes les edats, totes les realitats i tots els ritmes de participació."
+  - icon: leaf
+    title: "Sostenibilitat i consum conscient"
+    text: "Compartir eines, temps i coneixement també és una manera de cuidar el que tenim i de no comprar més del que cal."
+manifestTitle: "El Manifest de la Xarxa de Favors"
+manifestText: "Creiem en una ciutat on demanar i oferir ajuda sigui un gest quotidià, sense vergonya i sense deutes. Creiem en la llibertat de donar el que podem i en la dignitat de rebre el que necessitem. Creiem que els petits favors teixeixen confiança, i que la confiança és la base de qualsevol comunitat viva."
 ---
 
-## Una iniciativa veïnal nascuda a Terrassa
+## L'origen d'una espurna col·lectiva
 
-La **Xarxa de Favors de Terrassa** és una iniciativa ciutadana, oberta i sense ànim de lucre formada per persones de la ciutat amb una idea senzilla però transformadora: **recuperar l'ajuda mútua quotidiana entre veïnes i veïns**.
+La Xarxa va néixer de la necessitat humana de tornar a mirar-nos als ulls i conèixer els nostres veïns i veïnes. No volíem una gran estructura, sinó una manera senzilla de fer-nos costat.
 
-En un dia a dia sovint accelerat i individualista, volíem crear un espai càlid i de confiança on demanar un petit favor no faci vergonya i oferir un cop de mà surti de manera natural, sense comptabilitzar hores ni generar deutes morals.
+### Un taller per riure i créixer plegades
 
-## Com funcionem
+Tot va començar en un taller de risoteràpia i creixement personal al Casal Cívic de Sant Pere. Un grup de dones amb ganes de compartir, riure plegades i ajudar-se en el dia a dia va descobrir que la força del barri ja hi era: només calia posar-la en contacte.
 
-- **Altruisme pur i sense diners:** no som un banc del temps, ni una plataforma comercial ni un servei professional. Tots els favors i trobades són voluntaris i 100 % gratuïts.
-- **Grups temàtics a WhatsApp:** ens organitzem en [grups de WhatsApp](/grups/) perquè cadascú participi en allò que li vingui de gust — des del xat principal *Algú pot?* fins a caminar plegades, sortir amb bici, jugar a jocs de taula, anar a exposicions o fer un cafè.
-- **Trobades presencials i agenda oberta:** més enllà dels favors puntuals, ens agrada posar-nos cara i compartir temps real. A [l'Agenda](/agenda/) recollim propostes gratuïtes per anar-hi en companyia, i al [Blog](/blog/) compartim cròniques d'activitats viscudes i articles científics sobre altruisme i salut comunitària.
-- **Cura i moderació veïnal:** un petit equip de moderació voluntària vetlla perquè es respectin les [Normes de convivència](/normes/) i la Xarxa continuï sent un espai segur, amable i respectuós per a tothom.
+### El record de «Cadena de favors»
 
-## Qui hi pot participar?
+Entre rialles i converses, aquelles sessions ens van recordar la pel·lícula *Cadena de favors*. Aquell record entranyable va encendre el desig de construir una comunitat real basada en gestos petits, lliures i encadenats.
 
-Qualsevol persona adulta de Terrassa i rodalia que comparteixi aquests [valors](/valors/) i tingui ganes de sumar bon ambient, ja sigui oferint un cop de mà, demanant ajuda quan li calgui o simplement apuntant-se a una passejada.
+### De l'espurna a una Xarxa viva
 
-Si vols saber-ne més o tens qualsevol pregunta, passa per la pàgina de [Contacte](/contacte/) — ens encantarà llegir-te!
+Aquella il·lusió compartida va prendre forma en la **Xarxa de Favors de Terrassa**. Avui ens organitzem en [grups temàtics de WhatsApp](/grups/), ens trobem a través de [l'Agenda](/agenda/) i compartim el que vivim al [Blog](/blog/).
+
+## Qui coordina la comunitat i qui hi pot participar?
+
+- **Equip nucli i voluntariat:** un petit grup de veïnes i veïns voluntaris manté la comunitat activa, coordina els grups i vetlla pel compliment de les [Normes de convivència](/normes/) amb respecte i proximitat.
+- **Oberta a tothom:** hi pot participar qualsevol persona adulta de Terrassa i rodalia que comparteixi aquests valors, ja sigui demanant un cop de mà, oferint-lo o venint a una trobada.
+
+Si vols col·laborar o tens qualsevol dubte, escriu-nos des de la pàgina de [Contacte](/contacte/) — ens encantarà llegir-te!

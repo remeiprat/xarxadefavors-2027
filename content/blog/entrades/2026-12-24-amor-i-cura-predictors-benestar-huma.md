@@ -1,10 +1,10 @@
 ---
 title: "L'amor i la cura cap als altres: predictors clau del benestar humà"
-date: 2026-12-24
+date: 2026-12-17
 draft: false
 summary: "Una recerca global amb més de 200.000 participants suggereix que l'altruisme i la cura cap als altres s'associen estretament amb el benestar i la plenitud personal."
 description: "Una recerca global amb més de 200.000 participants suggereix que l'altruisme i la cura cap als altres s'associen estretament amb el benestar i la plenitud personal."
-image: "/brand/og-psicologia.jpg"
+image: "/brand/ciencia-benestar-cura.jpg"
 xarxaId: "XF-0007"
 categoria: "Psicologia i Altruisme"
 font: "Greater Good Science Center (UC Berkeley)"
@@ -16,6 +16,10 @@ reviewNotes: []
 ---
 
 L'estudi, basat en dades del Global Flourishing Study amb més de 200.000 participants arreu del món, assenyala que mostrar amor i cura cap als altres és un dels factors que s'associen amb més força al benestar futur. A diferència d'altres elements centrats exclusivament en l'individu, aquesta orientació cap a l'altre actua com un motor de creixement personal i cohesió social. Els resultats suggereixen que mirar més enllà d'un mateix és fonamental per construir una vida plena.
+
+## Què té a veure amb la Xarxa?
+
+Cada cop que algú ofereix regar les plantes d'una veïna, comparteix una estona de conversa o prepara una passejada pel parc, no només fa un bé a qui ho rep: també guanya sentit, connexió i benestar propi. A la Xarxa ho veiem cada setmana en les petites trobades i gestos quotidians que fan barri.
 
 ## Fitxa científica i fonts
 

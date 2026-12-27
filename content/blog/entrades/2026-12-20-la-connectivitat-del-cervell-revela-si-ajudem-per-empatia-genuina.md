@@ -1,6 +1,6 @@
 ---
 title: "La connectivitat del cervell revela si ajudem per empatia genuïna o per reciprocitat"
-date: 2026-12-20
+date: 2026-11-12
 draft: false
 summary: "Un estudi de la Universitat de Zúric publicat a Science mostra que el cervell activa circuits diferents quan ajudem per empatia genuïna que quan ho fem per reciprocitat, i que l'empatia impulsa més conductes altruistes."
 description: "Un estudi de la Universitat de Zúric publicat a Science mostra que el cervell activa circuits diferents quan ajudem per empatia genuïna que quan ho fem per reciprocitat, i que l'empatia impulsa més conductes altruistes."
@@ -16,6 +16,10 @@ reviewNotes: []
 ---
 
 Un equip de neurocientífics de la Universitat de Zúric, encapçalat per Grit Hein i publicat a la revista Science, va analitzar mitjançant neuroimatge funcional i modelatge causal dinàmic les xarxes cerebrals implicades en conductes d'ajuda idèntiques però amb motivacions diferents. L'estudi va mostrar que la connectivitat entre l'escorça cingulada anterior i la ínsula anterior permet distingir amb alta precisió si una persona ajuda moguda per empatia genuïna o per reciprocitat (tornar un favor). A més, els investigadors van observar que estimular l'empatia feia augmentar de manera significativa les decisions altruistes fins i tot en persones habitualment egoistes, un efecte que no s'aconseguia induint la simple reciprocitat. Aquests resultats donen base neurobiològica al valor transformador de l'ajuda desinteressada respecte de l'intercanvi basat en el deute.
+
+## Què té a veure amb la Xarxa?
+
+Aquest estudi explica molt bé per què a la Xarxa de Favors no comptem hores ni portem cap registre de qui ajuda qui. Quan dones un cop de mà perquè et ve de gust —i no per obligació ni per cobrar un favor— la relació és molt més càlida, lliure i encomanadissa.
 
 ## Fitxa científica i fonts
 

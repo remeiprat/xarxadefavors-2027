@@ -7,7 +7,7 @@ intro: "A la Xarxa ens organitzem en grups temàtics de WhatsApp. Aquests són t
 groups:
   - name: "Algú pot?"
     icon: "heart"
-    description: "Aquest és el xat principal per demanar i oferir favors directes, de veïna a veïna i en primera persona. L'espai del dia a dia per donar o rebre un cop de mà, sense deutes ni compromisos."
+    description: "El xat principal per demanar i oferir favors directes, de veïna a veïna i en primera persona. L'espai del dia a dia per donar o rebre un cop de mà."
   - name: "Quedem?"
     icon: "coffee"
     description: "El nostre racó per desconnectar del mòbil i connectar en persona! Fes servir aquest grup exclusivament per proposar trobades reals i espontànies: anar a fer un cafè o un vermut, compartir un dinar o un sopar, o qualsevol excusa per fer caliu."
@@ -28,5 +28,5 @@ groups:
     description: "El lloc de les fitxes i les cartes per jugar a tota mena de jocs: clàssics, escacs, dòmino, jocs moderns o cooperatius. També hi prestem i demanem jocs de manera totalment altruista, recomanem títols i resolem dubtes de regles."
   - name: "De mà en mà"
     icon: "handshake"
-    description: "Un espai d'altruisme quotidià per regalar objectes que ja no fem servir i demanar allò que ens cal. Donem una segona vida a les coses i ens ajudem entre veïnes, sense diners ni intercanvis."
+    description: "Un espai per regalar objectes que ja no fem servir i demanar allò que ens cal, donant una segona vida a les coses entre veïnes."
 ---

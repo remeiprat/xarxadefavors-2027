@@ -11,32 +11,30 @@
 
     <div class="community-dialog__scroll" data-community-scroll tabindex="0" role="region" aria-labelledby="community-dialog-title">
       <div data-community-content>
-      <p id="community-dialog-intro" class="community-dialog__intro">{{ $norms.intro }}</p>
-      {{ range $norms.sections }}
-        <section class="community-dialog__section">
-          <h3>{{ .title }}</h3>
-          <p>{{ .text }}</p>
-        </section>
-      {{ end }}
-      {{ with $norms.notAllowed }}
-        <section class="community-dialog__section community-dialog__section--warning">
-          <h4>{{ .title }}</h4>
-          <p>{{ .intro }}</p>
-          <ul>
-            {{ range .items }}
-              <li>{{ . }}</li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-      <p class="community-dialog__contact">{{ $norms.contact }}</p>
+        <p id="community-dialog-intro" class="community-dialog__intro">{{ $norms.summaryIntro | default $norms.intro }}</p>
+
+        <ul class="community-dialog__summary-list">
+          {{ range $norms.summaryItems }}
+            <li>
+              <span class="community-dialog__bullet" aria-hidden="true">{{ partial "icon.html" (dict "name" "check" "class" "icon") }}</span>
+              <span><strong>{{ .label }}:</strong> {{ .text }}</span>
+            </li>
+          {{ end }}
+        </ul>
+
+        <p class="community-dialog__full-wrap">
+          <a class="community-dialog__full-link" href="{{ "/normes/" | relURL }}" target="_blank" rel="noopener noreferrer">
+            <span>Llegir les normes completes</span>
+            {{ partial "icon.html" (dict "name" "external" "class" "icon") }}
+          </a>
+        </p>
       </div>
     </div>
 
     <div class="community-dialog__footer">
-      <p class="community-dialog__status" data-community-status aria-live="polite">Llegeix les normes fins al final per poder-les acceptar.</p>
+      <p class="community-dialog__status" data-community-status aria-live="polite">Marca la casella per acceptar les normes i entrar a WhatsApp.</p>
       <label class="community-dialog__accept">
-        <input type="checkbox" data-community-accept disabled>
+        <input type="checkbox" data-community-accept>
         <span>He llegit i accepto les normes</span>
       </label>
       <a class="button button--whatsapp button--large community-dialog__join" href="{{ . }}" target="_blank" rel="noopener noreferrer" data-community-join aria-disabled="true">
