@@ -60,6 +60,11 @@
   color: var(--ink);
 }
 
+.event-card[hidden],
+[data-passades-filter-empty][hidden] {
+  display: none !important;
+}
+
 /* Botó flotant inferior dret */
 .passada-fab {
   position: fixed;
