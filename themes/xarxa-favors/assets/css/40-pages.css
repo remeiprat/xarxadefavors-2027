@@ -86,7 +86,14 @@
 }
 
 .upcoming-card--xarxa {
-  border-top: 4px solid var(--meadow);
+  border-top: 4px solid var(--brand);
+  background: linear-gradient(180deg, rgb(216 242 249 / 0.45), var(--card) 38%);
+}
+
+.chip--xarxa {
+  background: var(--brand-15);
+  color: var(--ink);
+  border: 1px solid var(--brand-40);
 }
 
 .upcoming-card__top {

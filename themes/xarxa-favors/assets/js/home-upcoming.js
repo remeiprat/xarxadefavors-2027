@@ -119,7 +119,7 @@
         ? 'Anima\'t a apuntar-t\'hi'
         : (count === 1 ? '1 persona apuntada' : count + ' persones apuntades');
       var badgeHtml = isXarxa
-        ? '<span class="chip chip--meadow">Quedem amb la Xarxa</span>'
+        ? '<span class="chip chip--xarxa">Quedem amb la Xarxa</span>'
         : '<span class="chip chip--sun">Agenda Terrassa</span>';
 
       return (

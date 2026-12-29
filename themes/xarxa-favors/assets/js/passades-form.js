@@ -509,3 +509,77 @@
     }
   });
 })();
+
+/* Filtres per grups de WhatsApp a /blog/passades/ */
+(function () {
+  'use strict';
+
+  var filterBar = document.querySelector('[data-passades-filters]');
+  var listEl = document.querySelector('[data-passades-list]');
+  if (!filterBar || !listEl) return;
+
+  var buttons = Array.prototype.slice.call(filterBar.querySelectorAll('[data-passada-filter]'));
+  var cards = Array.prototype.slice.call(listEl.querySelectorAll('.event-card'));
+  var statusEl = document.querySelector('[data-passades-filter-status]');
+  var emptyEl = document.querySelector('[data-passades-filter-empty]');
+  if (buttons.length === 0 || cards.length === 0) return;
+
+  function applyFilter(selected, updateUrl) {
+    var activeVal = selected || 'all';
+    var hasButton = buttons.some(function (b) { return b.getAttribute('data-passada-filter') === activeVal; });
+    if (!hasButton) activeVal = 'all';
+
+    var visibleCount = 0;
+    cards.forEach(function (card) {
+      var cat = (card.getAttribute('data-category') || '').trim();
+      var show = activeVal === 'all' || cat === activeVal;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    buttons.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-passada-filter') === activeVal;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    if (emptyEl) {
+      emptyEl.hidden = visibleCount > 0;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = activeVal === 'all'
+        ? 'Mostrant totes les ' + visibleCount + ' activitats passades.'
+        : 'Mostrant ' + visibleCount + ' activitats del grup ' + activeVal + '.';
+    }
+
+    if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+      try {
+        var url = new URL(window.location.href);
+        if (activeVal === 'all') {
+          url.searchParams.delete('grup');
+        } else {
+          url.searchParams.set('grup', activeVal);
+        }
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (err) {
+        // Ignorar si URL API no està disponible
+      }
+    }
+  }
+
+  filterBar.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-passada-filter]') : null;
+    if (!btn) return;
+    applyFilter(btn.getAttribute('data-passada-filter'), true);
+  });
+
+  try {
+    var initialGroup = new URLSearchParams(window.location.search).get('grup');
+    if (initialGroup) {
+      applyFilter(initialGroup, false);
+    }
+  } catch (err) {
+    // Ignorar
+  }
+})();

@@ -1,6 +1,6 @@
 {{- $date := .Params.eventDate | default .Date -}}
 {{- $hasImage := .Params.image -}}
-<article class="card event-card{{ if $hasImage }} event-card--with-media{{ end }}">
+<article class="card event-card{{ if $hasImage }} event-card--with-media{{ end }}" data-category="{{ .Params.category | default "" }}">
   {{- with .Params.image }}
     <a class="event-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
       <img src="{{ . | relURL }}" alt="" loading="lazy">
@@ -18,7 +18,6 @@
   <div class="event-card__body">
     <div class="event-card__labels">
       {{ with .Params.category }}<span class="chip">{{ . }}</span>{{ end }}
-      {{ if eq .Type "passades" }}<span class="past-badge">Ja ha passat</span>{{ end }}
     </div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     {{ with .Params.summary }}<p class="event-card__summary">{{ . }}</p>{{ end }}

@@ -7,6 +7,59 @@
   padding-bottom: clamp(2rem, 4vw, 3rem);
 }
 
+/* Filtres per grups de WhatsApp */
+.passades-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.passades-filter-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.passades-filter-pill:hover {
+  background: var(--brand-15);
+  border-color: var(--brand-40);
+}
+
+.passades-filter-pill.is-active {
+  background: var(--brand-15);
+  border-color: var(--brand);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.passades-filter-pill:focus-visible {
+  outline: 3px solid var(--brand-deep);
+  outline-offset: 2px;
+}
+
+.passades-filter-count {
+  font-weight: 500;
+  color: var(--ink-70);
+}
+
+.passades-filter-pill.is-active .passades-filter-count {
+  color: var(--ink);
+}
+
 /* Botó flotant inferior dret */
 .passada-fab {
   position: fixed;

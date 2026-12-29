@@ -16,14 +16,63 @@
       {{ partial "blog-tabs.html" . }}
 
       {{- $past := sort .Pages "Params.eventDate" "desc" -}}
+      {{- $groupCounts := dict -}}
+      {{- range $past -}}
+        {{- $cat := .Params.category | default "" -}}
+        {{- if $cat -}}
+          {{- $prev := index $groupCounts $cat | default 0 -}}
+          {{- $groupCounts = merge $groupCounts (dict $cat (add $prev 1)) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $orderedGroups := slice "Algú pot?" "Quedem?" "Caminem" "Xat de la Xarxa" "Sortides culturals i d'oci" "Cames i rodes" "Jocs de taula" "De mà en mà" "Comunitat" -}}
+      {{- $activeGroups := slice -}}
+      {{- range $g := $orderedGroups -}}
+        {{- $c := index $groupCounts $g | default 0 -}}
+        {{- if gt $c 0 -}}
+          {{- $activeGroups = $activeGroups | append (dict "name" $g "count" $c) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- range $k, $v := $groupCounts -}}
+        {{- if not (in $orderedGroups $k) -}}
+          {{- $activeGroups = $activeGroups | append (dict "name" $k "count" $v) -}}
+        {{- end -}}
+      {{- end -}}
 
       <div class="event-group" aria-labelledby="past-title">
         <h2 id="past-title">Activitats passades</h2>
         {{ if $past }}
-          <div class="event-list">
+          {{ if gt (len $activeGroups) 0 }}
+            <div class="passades-filters" role="group" aria-label="Filtrar per grup de WhatsApp" data-passades-filters>
+              <button
+                type="button"
+                class="passades-filter-pill is-active"
+                data-passada-filter="all"
+                aria-pressed="true"
+              >
+                <span>Totes</span>
+                <span class="passades-filter-count">({{ len $past }})</span>
+              </button>
+              {{ range $activeGroups }}
+                <button
+                  type="button"
+                  class="passades-filter-pill"
+                  data-passada-filter="{{ .name }}"
+                  aria-pressed="false"
+                >
+                  <span>{{ .name }}</span>
+                  <span class="passades-filter-count">({{ .count }})</span>
+                </button>
+              {{ end }}
+            </div>
+            <p class="visually-hidden" aria-live="polite" data-passades-filter-status></p>
+          {{ end }}
+          <div class="event-list" data-passades-list>
             {{ range $past }}
               {{ partial "event-card.html" . }}
             {{ end }}
+          </div>
+          <div class="empty-state" data-passades-filter-empty hidden>
+            <p>Encara no hi ha activitats passades en aquest grup.</p>
           </div>
         {{ else }}
           <div class="empty-state">
