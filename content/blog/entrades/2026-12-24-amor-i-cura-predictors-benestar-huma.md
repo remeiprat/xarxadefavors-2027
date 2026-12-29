@@ -1,7 +1,7 @@
 ---
 title: "L'amor i la cura cap als altres: predictors clau del benestar humà"
 date: 2026-12-17
-draft: false
+draft: true
 summary: "Una recerca global amb més de 200.000 participants suggereix que l'altruisme i la cura cap als altres s'associen estretament amb el benestar i la plenitud personal."
 description: "Una recerca global amb més de 200.000 participants suggereix que l'altruisme i la cura cap als altres s'associen estretament amb el benestar i la plenitud personal."
 image: "/brand/ciencia-benestar-cura.jpg"

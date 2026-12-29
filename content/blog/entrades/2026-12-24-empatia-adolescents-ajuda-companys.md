@@ -1,7 +1,7 @@
 ---
 title: "Més enllà de l'empatia: per què els adolescents ajuden (o no) els seus companys"
 date: 2026-12-10
-draft: false
+draft: true
 summary: "La recerca suggereix que el sentiment de pertinença i la seguretat en les relacions són factors clau perquè la compassió es transformi en ajuda real."
 description: "La recerca suggereix que el sentiment de pertinença i la seguretat en les relacions són factors clau perquè la compassió es transformi en ajuda real."
 image: "/brand/ciencia-empatia-pertinenca.jpg"

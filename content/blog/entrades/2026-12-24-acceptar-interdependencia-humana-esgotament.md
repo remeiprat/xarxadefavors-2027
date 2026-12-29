@@ -1,7 +1,7 @@
 ---
 title: "Acceptar la interdependència humana s'associa amb menys esgotament i més cohesió social"
 date: 2026-12-24
-draft: false
+draft: true
 summary: "Una recerca publicada a Psychological Reports suggereix que acceptar la interdependència i el suport mutu s'associa amb menys esgotament psicològic i un benestar emocional més alt."
 description: "Una recerca publicada a Psychological Reports suggereix que acceptar la interdependència i el suport mutu s'associa amb menys esgotament psicològic i un benestar emocional més alt."
 image: "/brand/ciencia-interdependencia.jpg"

@@ -1,7 +1,7 @@
 ---
 title: "L'altruisme com a factor associat a l'elecció de professions sanitàries"
 date: 2026-12-03
-draft: false
+draft: true
 summary: "Un estudi amb 998 candidats a professions sanitàries a Itàlia i Àustria assenyala l'altruisme com un tret psicològic clau associat a la vocació de cura."
 description: "Un estudi amb 998 candidats a professions sanitàries a Itàlia i Àustria assenyala l'altruisme com un tret psicològic clau associat a la vocació de cura."
 image: "/brand/ciencia-cura-sanitaria.jpg"
