@@ -13,9 +13,9 @@ image: "/passades/2026-12-29-arreglant-la-bicicleta-que-no-frenava-1.jpg"
 reviewNotes: []
 ---
 
-En Ferran ha estat súper generós. No només ha arreglat el fre de la bicicleta que no frenava, sinó que li ha fet una repassada completa. Quina alegria trobar "Ferrans" així a la Xarxa! 
+En Ferran ha estat súper generós. No només ha arreglat el fre de la bicicleta que no frenava, sinó que li ha fet una repassada completa. Quina alegria trobar «Ferrans» així a la Xarxa!
 
-Moltes gràcies Ferran i Eulàlia per participar i fer xarxa!
+Moltes gràcies, Ferran i Eulàlia, per participar i fer xarxa!
 
 ## Fotos de la trobada
 

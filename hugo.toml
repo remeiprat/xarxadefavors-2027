@@ -48,6 +48,12 @@ disableKinds = ['taxonomy', 'term']
   weight = 23
 
 [[menus.main]]
+  parent = 'com-funciona'
+  name = 'Contacte'
+  url = '/contacte/'
+  weight = 24
+
+[[menus.main]]
   name = 'Grups'
   url = '/grups/'
   weight = 30

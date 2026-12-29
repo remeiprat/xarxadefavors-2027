@@ -13,7 +13,7 @@ image: "/passades/2026-12-20-ruta-planera-amb-bona-energia-1.jpg"
 reviewNotes: []
 ---
 
-Tot i el pronòstic d'un dia de fort vent, hem fet una bona caminada: 11 km, 17.000 passes. Cal dir que no hem caminat per competir, sinó ens trobem per caminar plegats perquè ens agrada el companyerisme i la bona energia que tenim mentre caminem.
+Tot i el pronòstic d'un dia de fort vent, hem fet una bona caminada: 11 km, 17.000 passes. Cal dir que no hem caminat per competir, sinó que ens trobem per caminar plegats perquè ens agrada el companyerisme i la bona energia que tenim mentre caminem.
 
 ## Fotos de la trobada
 

@@ -9,9 +9,9 @@ aliases:
   - "/blog/entrades/2026-12-20-el-voluntariat-comunitari-s-associa-amb-una-reduccio-del-43-de-la/"
 xarxaId: "XF-0003"
 categoria: "Sociologia i Voluntariat"
-font: "ScienceDaily / Journal of the American Geriatrics Society (Universitat de Colúmbia)"
+font: "Columbia Public Health / Journal of the American Geriatrics Society (Universitat de Colúmbia)"
 idiomaOriginal: "EN"
-newsUrl: "https://www.sciencedaily.com/releases/2025/01/250108133502.htm"
+newsUrl: "https://www.publichealth.columbia.edu/news/volunteering-may-reduce-odds-older-adult-depression"
 studyUrl: "https://doi.org/10.1111/jgs.19349"
 etiquetes: ["voluntariat","salut mental","benestar emocional","cohesió social","gent gran"]
 reviewNotes: []
@@ -26,9 +26,9 @@ Sentir-se útil i tenir gent a prop amb qui compartir una estona marca la difer�
 ## Fitxa científica i fonts
 
 - **Categoria:** Sociologia i Voluntariat
-- **Font / Mitjà:** ScienceDaily / Journal of the American Geriatrics Society (Universitat de Colúmbia)
+- **Font / Mitjà:** Columbia Public Health / Journal of the American Geriatrics Society (Universitat de Colúmbia)
 - **Data de l'estudi o notícia original:** 2025-01-08 *(idioma original: EN)*
-- **Article divulgatiu:** [Llegir l'article original](https://www.sciencedaily.com/releases/2025/01/250108133502.htm)
+- **Article divulgatiu:** [Llegir l'article original](https://www.publichealth.columbia.edu/news/volunteering-may-reduce-odds-older-adult-depression)
 - **Estudi científic original (DOI):** [Accedir a l'estudi verificat](https://doi.org/10.1111/jgs.19349)
 - **Temes relacionats:** voluntariat, salut mental, benestar emocional, cohesió social, gent gran
 

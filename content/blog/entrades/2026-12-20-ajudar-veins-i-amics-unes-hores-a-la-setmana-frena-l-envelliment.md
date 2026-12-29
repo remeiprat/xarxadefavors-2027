@@ -7,9 +7,9 @@ description: "Un estudi longitudinal de 20 anys amb més de 30.000 adults sugger
 image: "/brand/og-comunitat.jpg"
 xarxaId: "XF-0002"
 categoria: "Comunitat i Salut Social"
-font: "ScienceDaily / Social Science & Medicine (Universitat de Texas a Austin i UMass Boston)"
+font: "UT Austin News / Social Science & Medicine (Universitat de Texas a Austin i UMass Boston)"
 idiomaOriginal: "EN"
-newsUrl: "https://www.sciencedaily.com/releases/2025/12/251219114758.htm"
+newsUrl: "https://news.utexas.edu/2025/08/14/helping-others-shown-to-slow-cognitive-decline/"
 studyUrl: "https://doi.org/10.1016/j.socscimed.2025.118465"
 etiquetes: ["salut cognitiva","ajuda veïnal","envelliment actiu","comunitat","suport informal"]
 reviewNotes: []
@@ -24,9 +24,9 @@ Aquesta recerca confirma el cor del nostre projecte: no calen grans estructures 
 ## Fitxa científica i fonts
 
 - **Categoria:** Comunitat i Salut Social
-- **Font / Mitjà:** ScienceDaily / Social Science & Medicine (Universitat de Texas a Austin i UMass Boston)
-- **Data de l'estudi o notícia original:** 2025-12-19 *(idioma original: EN)*
-- **Article divulgatiu:** [Llegir l'article original](https://www.sciencedaily.com/releases/2025/12/251219114758.htm)
+- **Font / Mitjà:** UT Austin News / Social Science & Medicine (Universitat de Texas a Austin i UMass Boston)
+- **Data de l'estudi o notícia original:** 2025-08-14 *(idioma original: EN)*
+- **Article divulgatiu:** [Llegir l'article original](https://news.utexas.edu/2025/08/14/helping-others-shown-to-slow-cognitive-decline/)
 - **Estudi científic original (DOI):** [Accedir a l'estudi verificat](https://doi.org/10.1016/j.socscimed.2025.118465)
 - **Temes relacionats:** salut cognitiva, ajuda veïnal, envelliment actiu, comunitat, suport informal
 

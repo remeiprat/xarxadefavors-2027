@@ -3,7 +3,7 @@ title: "Concert a la BCT"
 date: 2026-11-28
 eventDate: 2026-11-28
 eventTime: "12:00 h"
-location: "BCT - Terrassa"
+location: "Biblioteca Central de Terrassa (BCT)"
 category: "Sortides culturals i d'oci"
 summary: "Un especial concert del jove i prodigiós Martí Costalago i el seu pare."
 description: "Un especial concert del jove i prodigiós Martí Costalago i el seu pare."

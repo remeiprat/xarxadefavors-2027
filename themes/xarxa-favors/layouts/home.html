@@ -113,9 +113,10 @@
       <div class="post-grid">
         {{ range $recentPassades }}
           {{- $date := .Params.eventDate | default .Date -}}
+          {{- $url := .RelPermalink -}}
           <article class="card post-card{{ if .Params.image }} post-card--with-media{{ end }}">
             {{- with .Params.image }}
-              <a class="post-card__media recent-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+              <a class="post-card__media recent-card__media" href="{{ $url }}" tabindex="-1" aria-hidden="true">
                 <img src="{{ . | relURL }}" alt="" loading="lazy">
               </a>
             {{- end }}
@@ -125,7 +126,7 @@
                   <time datetime="{{ partial "date.html" (dict "date" $date "format" "iso") }}">{{ partial "date.html" (dict "date" $date "format" "short") }}</time>
                 </p>
                 {{- with .Params.category }}
-                  <span class="chip chip--meadow post-card__cat">{{ . }}</span>
+                  <span class="chip post-card__cat">{{ . }}</span>
                 {{- end }}
               </div>
               <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>

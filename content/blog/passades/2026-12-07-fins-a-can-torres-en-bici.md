@@ -5,15 +5,15 @@ eventDate: 2026-12-07
 eventTime: "10:00 h"
 location: "Matadepera"
 category: "Cames i rodes"
-summary: "Hem pedalat fins Can Torres en un matí assolellat."
-description: "Hem pedalat fins Can Torres en un matí assolellat."
+summary: "Hem pedalat fins a Can Torres en un matí assolellat."
+description: "Hem pedalat fins a Can Torres en un matí assolellat."
 draft: false
 xarxaId: "AP-0016"
 image: "/passades/2026-12-07-fins-a-can-torres-en-bici-1.jpg"
 reviewNotes: []
 ---
 
-Hem pedalat fins Can Torres. Des de Terrassa hem fet 18 km I 400 m de desnivell. Ha fet un bon sol i la pedalada ha estat molt agradable
+Hem pedalat fins a Can Torres. Des de Terrassa hem fet 18 km i 400 m de desnivell. Ha fet un bon sol i la pedalada ha estat molt agradable.
 
 ## Fotos de la trobada
 

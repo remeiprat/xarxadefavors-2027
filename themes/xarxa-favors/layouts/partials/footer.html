@@ -5,7 +5,7 @@
       <a class="site-brand site-brand--footer" href="{{ "/" | relURL }}" aria-label="Xarxa de Favors de Terrassa — Inici">
         {{ partial "logo.html" (dict "variant" "white" "class" "site-brand__logo" "alt" "") }}
       </a>
-      <p class="site-footer__tagline">Una xarxa de veïns que s’ajuden, de favor a favor.</p>
+      <p class="site-footer__tagline">Una xarxa de veïns i veïnes que s’ajuden, de favor a favor.</p>
     </div>
 
     <nav class="site-footer__links" aria-label="Enllaços del peu">
@@ -18,7 +18,6 @@
           <a href="{{ .URL | relURL }}">{{ .Name }}</a>
         {{- end -}}
       {{ end }}
-      <a href="{{ "/contacte/" | relURL }}">Contacte</a>
     </nav>
 
     <div class="site-footer__contact">
@@ -44,6 +43,6 @@
       <span aria-hidden="true">·</span>
       <a href="{{ "/avis-legal/" | relURL }}">Avís legal</a>
     </nav>
-    <p>Fet amb cura, de veí a veí.</p>
+    <p>Fet amb cura, entre veïnes i veïns.</p>
   </div>
 </footer>

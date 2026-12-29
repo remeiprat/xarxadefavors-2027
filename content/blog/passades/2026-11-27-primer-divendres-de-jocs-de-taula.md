@@ -3,7 +3,7 @@ title: "Primer divendres de jocs de taula"
 date: 2026-11-27
 eventDate: 2026-11-27
 eventTime: "17:00 h"
-location: "Casal Cívic de Sant Pere - Terrassa"
+location: "Casal Cívic de Sant Pere, Terrassa"
 category: "Jocs de taula"
 summary: "Inaugurem els nostres divendres de jocs de taula."
 description: "Inaugurem els nostres divendres de jocs de taula."

@@ -7,7 +7,7 @@ location: "Terrassa"
 category: "Quedem?"
 summary: "Ens hem divertit xerrant i rient! 💬🤣"
 description: "Ens hem divertit xerrant i rient! 💬🤣"
-image: "/passades/2026-11-29-tobada-de-vermut-a-la-placa-vella-1.jpg"
+image: "/passades/2026-11-29-trobada-de-vermut-a-la-placa-vella-1.jpg"
 aliases:
   - "/blog/passades/2026-11-29-tobada-de-vermut-a-la-placa-vella/"
 draft: false
@@ -19,4 +19,4 @@ Un diumenge gaudint d'una estona molt agradable i divertida al 365 de la Plaça 
 
 ## Fotos de la trobada
 
-![Trobada de vermut a la Plaça Vella](/passades/2026-11-29-tobada-de-vermut-a-la-placa-vella-1.jpg)
+![Trobada de vermut a la Plaça Vella](/passades/2026-11-29-trobada-de-vermut-a-la-placa-vella-1.jpg)

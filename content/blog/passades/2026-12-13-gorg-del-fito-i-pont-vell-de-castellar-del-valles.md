@@ -1,5 +1,5 @@
 ---
-title: "Gorg del Fitó i pont vell de Castellar del Vallès"
+title: "Gorg del Fitó i Pont Vell de Castellar del Vallès"
 date: 2026-12-13
 eventDate: 2026-12-13
 eventTime: "10:00 h"
@@ -13,7 +13,7 @@ image: "/passades/2026-12-13-gorg-del-fito-i-pont-vell-de-castellar-del-valles-1
 reviewNotes: []
 ---
 
-A Castellar del Vallès hem fet una tranquil·la ruta pel riu Ripoll  per veure el Gorg del Fitó i el pont Vell.
+A Castellar del Vallès hem fet una tranquil·la ruta pel riu Ripoll per veure el Gorg del Fitó i el Pont Vell.
 
 ## Fotos de la trobada
 
