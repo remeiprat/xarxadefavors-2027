@@ -111,12 +111,21 @@
   >
     <div class="passada-modal">
       <div class="passada-modal-header">
-        <h2 id="passadaModalTitle">Compartir una activitat realitzada</h2>
+        <h2 id="passadaModalTitle">Compartir una activitat o un favor</h2>
         <button type="button" class="passada-modal-close" data-close-passada-modal="passadaModal" aria-label="Tancar formulari">✕</button>
       </div>
-      <p class="passada-modal-subtitle">
-        Explica'ns com va anar una trobada o activitat ja celebrada. Quedarà pendent de revisió i, un cop aprovada per l'administració, es publicarà aquí.
+      <p class="passada-modal-subtitle" id="passadaModalSubtitle">
+        Explica'ns com va anar una trobada o un favor viscut a la Xarxa. Quedarà pendent de revisió i, un cop aprovat per l'administració, es publicarà aquí.
       </p>
+
+      <div class="passada-mode-switch" role="group" aria-label="Tipus de crònica">
+        <button type="button" class="passada-mode-btn is-active" data-passada-mode="activitat" aria-pressed="true">
+          📅 Activitat o trobada
+        </button>
+        <button type="button" class="passada-mode-btn" data-passada-mode="favor" aria-pressed="false">
+          🤝 Favor realitzat (ràpid)
+        </button>
+      </div>
 
       <form id="passadaForm" novalidate>
         <!-- Camp anti-spam ocult -->
@@ -126,7 +135,7 @@
         </div>
 
         <div class="passada-field">
-          <label for="passadaTitol">Títol de l'activitat *</label>
+          <label for="passadaTitol" id="passadaTitolLabel">Títol de l'activitat *</label>
           <input type="text" id="passadaTitol" name="titol" placeholder="Ex: Passejada matinal pel Parc de Vallparadís" maxlength="140" required />
         </div>
 
@@ -135,8 +144,8 @@
             <label for="passadaData">Data *</label>
             <input type="date" id="passadaData" name="data" required />
           </div>
-          <div class="passada-field">
-            <label for="passadaHora">Hora *</label>
+          <div class="passada-field" id="passadaHoraField">
+            <label for="passadaHora" id="passadaHoraLabel">Hora *</label>
             <input type="time" id="passadaHora" name="hora" value="10:00" required />
           </div>
         </div>
@@ -165,7 +174,7 @@
 
         <div class="passada-field">
           <div class="passada-label-row">
-            <label for="passadaCronica">Crònica *</label>
+            <label for="passadaCronica" id="passadaCronicaLabel">Crònica *</label>
             <span id="passadaCharCount" class="passada-char-count" aria-live="polite">0 / 6000</span>
           </div>
           <textarea

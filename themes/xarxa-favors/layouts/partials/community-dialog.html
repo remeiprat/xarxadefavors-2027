@@ -22,6 +22,10 @@
           {{ end }}
         </ul>
 
+        <p class="community-dialog__tip" data-community-tip>
+          <strong>Consell:</strong> un cop dins la Comunitat, toca el seu nom a dalt de tot per obrir la llista de grups i entrar a <strong>«Algú pot?»</strong>.
+        </p>
+
         <p class="community-dialog__full-wrap">
           <a class="community-dialog__full-link" href="{{ "/normes/" | relURL }}" target="_blank" rel="noopener noreferrer">
             <span>Llegir les normes completes</span>
@@ -39,7 +43,7 @@
       </label>
       <a class="button button--whatsapp button--large community-dialog__join" href="{{ . }}" target="_blank" rel="noopener noreferrer" data-community-join aria-disabled="true">
         {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
-        <span>Entra a la Comunitat de WhatsApp</span>
+        <span data-community-join-label>Entra a la Comunitat de WhatsApp</span>
       </a>
     </div>
   </div>

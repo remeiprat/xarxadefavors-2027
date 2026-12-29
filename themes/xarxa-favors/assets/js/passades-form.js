@@ -497,6 +497,18 @@
       openModal(successModal);
       var successCloseBtn = successModal.querySelector('[data-close-passada-modal]');
       if (successCloseBtn) successCloseBtn.focus();
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          var activeModeBtn = modal.querySelector('.passada-mode-btn.is-active');
+          var isFavorMode = (activeModeBtn && activeModeBtn.getAttribute('data-passada-mode') === 'favor') ||
+            categoria === 'Algú pot?' || categoria === 'De mà en mà';
+          window.goatcounter.count({
+            path: isFavorMode ? 'submit-favor-story' : 'submit-passada-story',
+            title: isFavorMode ? 'Crònica de favor enviada' : 'Crònica d\'activitat enviada',
+            event: true
+          });
+        }
+      } catch (gcErr) {}
       showToast('Crònica enviada per a revisió!');
     } catch (err) {
       var msg = (err && err.message) ? err.message : 'Error de connexió. Torna-ho a provar en uns segons.';
@@ -578,6 +590,85 @@
     var initialGroup = new URLSearchParams(window.location.search).get('grup');
     if (initialGroup) {
       applyFilter(initialGroup, false);
+    }
+  } catch (err) {
+    // Ignorar
+  }
+})();
+
+/* Mode ràpid «Favor realitzat» al modal de /blog/passades/ */
+(function () {
+  'use strict';
+
+  var modal = document.getElementById('passadaModal');
+  var openBtn = document.getElementById('openPassadaBtn');
+  if (!modal) return;
+
+  var modeBtns = Array.prototype.slice.call(modal.querySelectorAll('[data-passada-mode]'));
+  if (modeBtns.length === 0) return;
+
+  var titleEl = document.getElementById('passadaModalTitle');
+  var subtitleEl = document.getElementById('passadaModalSubtitle');
+  var titolLabel = document.getElementById('passadaTitolLabel');
+  var titolInput = document.getElementById('passadaTitol');
+  var horaField = document.getElementById('passadaHoraField');
+  var horaInput = document.getElementById('passadaHora');
+  var llocInput = document.getElementById('passadaLloc');
+  var categoriaInput = document.getElementById('passadaCategoria');
+  var cronicaLabel = document.getElementById('passadaCronicaLabel');
+  var cronicaInput = document.getElementById('passadaCronica');
+  var submitBtn = document.getElementById('passadaSubmitBtn');
+
+  function setMode(mode) {
+    var isFavor = mode === 'favor';
+    modeBtns.forEach(function (b) {
+      var active = b.getAttribute('data-passada-mode') === (isFavor ? 'favor' : 'activitat');
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (titleEl) {
+      titleEl.textContent = isFavor ? 'Compartir un favor viscut' : 'Compartir una activitat realitzada';
+    }
+    if (subtitleEl) {
+      subtitleEl.textContent = isFavor
+        ? 'Explicar un petit favor real anima altres veïnes a demanar ajuda sense vergonya. Les fotos són opcionals i es revisarà abans de publicar.'
+        : 'Explica\'ns com va anar una trobada o activitat ja celebrada. Quedarà pendent de revisió i, un cop aprovada per l\'administració, es publicarà aquí.';
+    }
+    if (titolLabel) titolLabel.textContent = isFavor ? 'Títol del favor *' : 'Títol de l\'activitat *';
+    if (titolInput) {
+      titolInput.placeholder = isFavor
+        ? 'Ex: Un cop de mà per arreglar la bicicleta o configurar el mòbil'
+        : 'Ex: Passejada matinal pel Parc de Vallparadís';
+    }
+    if (horaField) horaField.hidden = isFavor;
+    if (isFavor && horaInput && !horaInput.value) horaInput.value = '10:00';
+    if (isFavor && llocInput && !llocInput.value.trim()) llocInput.value = 'Terrassa';
+    if (isFavor && categoriaInput && !categoriaInput.value) categoriaInput.value = 'Algú pot?';
+    if (cronicaLabel) {
+      cronicaLabel.textContent = isFavor ? 'Quin favor heu compartit i com us heu sentit? *' : 'Crònica *';
+    }
+    if (cronicaInput) {
+      cronicaInput.placeholder = isFavor
+        ? 'En dues o tres línies: què necessitaves o vas oferir, com va anar i què t\'emportes de l\'experiència...'
+        : 'Com va anar l\'activitat? Qui hi va participar, què vau fer o quins bons moments en guardeu...';
+    }
+    if (submitBtn) submitBtn.textContent = isFavor ? 'Enviar favor' : 'Enviar crònica';
+  }
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setMode(btn.getAttribute('data-passada-mode'));
+    });
+  });
+
+  try {
+    var modeParam = new URLSearchParams(window.location.search).get('mode');
+    if (modeParam === 'favor') {
+      setMode('favor');
+      if (openBtn) {
+        window.setTimeout(function () { openBtn.click(); }, 180);
+      }
     }
   } catch (err) {
     // Ignorar

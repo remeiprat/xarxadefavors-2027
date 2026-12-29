@@ -1,13 +1,20 @@
 ---
 title: "Grups de la comunitat"
-lastmod: 2026-12-23
-description: "Coneix els grups de la Xarxa de Favors de Terrassa: jocs, sortides, xat, favors i més. Tria els que t'interessin i participa-hi al teu ritme."
+lastmod: 2026-12-29
+description: "Coneix els grups de la Xarxa de Favors de Terrassa: «Algú pot?» per a favors directes, «De mà en mà» per regalar objectes i sis grups temàtics per fer barri."
 eyebrow: "Comunitat"
-intro: "A la Xarxa ens organitzem en grups temàtics de WhatsApp. Aquests són tots els grups de la comunitat: tria els que et vinguin de gust i participa-hi al teu ritme."
-groups:
+intro: "A la Xarxa ens organitzem en grups temàtics de WhatsApp. Comença pels grups de favors o apunta't als grups de trobades per posar-nos cara i fer barri al teu ritme."
+favorGroups:
   - name: "Algú pot?"
     icon: "heart"
-    description: "El xat principal per demanar i oferir favors directes, de veïna a veïna i en primera persona. L'espai del dia a dia per donar o rebre un cop de mà."
+    directAlguPot: true
+    description: "El xat principal per demanar i oferir favors directes, de veïna a veïna i en primera persona. L'espai del dia a dia per donar o rebre un cop de mà sense diners ni deutes."
+    example: "«Hola veïnes! Algú em podria deixar un trepant demà a la tarda o donar-me un cop de mà per penjar un quadre? Moltes gràcies!»"
+  - name: "De mà en mà"
+    icon: "handshake"
+    description: "Un espai per regalar objectes que ja no fem servir i demanar allò que ens cal, donant una segona vida a les coses entre veïnes."
+    example: "«Regalo una caixa de contes infantils en molt bon estat i unes cadires plegables. Qui les vulgui, que m'escrigui!»"
+groups:
   - name: "Quedem?"
     icon: "coffee"
     description: "El nostre racó per desconnectar del mòbil i connectar en persona! Fes servir aquest grup exclusivament per proposar trobades reals i espontànies: anar a fer un cafè o un vermut, compartir un dinar o un sopar, o qualsevol excusa per fer caliu."
@@ -26,7 +33,4 @@ groups:
   - name: "Jocs de taula"
     icon: "dice"
     description: "El lloc de les fitxes i les cartes per jugar a tota mena de jocs: clàssics, escacs, dòmino, jocs moderns o cooperatius. També hi prestem i demanem jocs de manera totalment altruista, recomanem títols i resolem dubtes de regles."
-  - name: "De mà en mà"
-    icon: "handshake"
-    description: "Un espai per regalar objectes que ja no fem servir i demanar allò que ens cal, donant una segona vida a les coses entre veïnes."
 ---

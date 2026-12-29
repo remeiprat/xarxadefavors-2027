@@ -1,0 +1,199 @@
+{{ define "title" }}{{ .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+
+  <!-- Bloc 1: I si em fa vergonya demanar? -->
+  <section class="section section--tight" aria-labelledby="shame-title">
+    <div class="container">
+      <div class="card pf-empathy">
+        <div class="pf-empathy__copy">
+          <span class="eyebrow">{{ partial "icon.html" (dict "name" "heart" "class" "icon") }} Normalitzem demanar ajuda</span>
+          <h2 id="shame-title">«I si em fa vergonya demanar un favor?»</h2>
+          <p>
+            És el sentiment més habitual del món — i el motiu principal pel qual molta gent mira el grup en silenci durant setmanes. Però passa una cosa curiosa que la ciència confirma: <strong>ajudar fa sentir bé qui ajuda</strong>.
+          </p>
+          <p>
+            Quan demanes un petit cop de mà a la Xarxa no estàs «molestant» ningú: li estàs regalant a una veïna o veí l'alegria de sentir-se útil, sense diners, sense obligació i sense quedar en deute.
+          </p>
+          <div class="pf-empathy__links">
+            {{ with site.Params.alguPotURL | default site.Params.whatsappURL }}
+              <a
+                class="button button--whatsapp"
+                href="{{ . }}"
+                data-community-link
+                data-community-target="algu-pot"
+                data-community-label="Entra al grup «Algú pot?»"
+                data-community-source="primer-favor-top"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+                <span>Entra directament a «Algú pot?»</span>
+              </a>
+            {{ end }}
+            <a class="button button--ghost" href="{{ "/blog/entrades/" | relURL }}">
+              <span>Llegeix què en diu la ciència</span>
+              {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloc 2: 6 plantilles llestes per copiar en 1 clic -->
+  {{- $templates := slice
+    (dict
+      "group" "Demanar"
+      "kind" "demanar"
+      "badge" "✋ Demanar"
+      "badgeClass" "chip"
+      "title" "Demanar una eina o objecte puntual"
+      "text" "Hola veïnes i veïns! Algú em podria deixar un trepant (o una escala de mà) durant una tarda aquesta setmana? Prometo tornar-lo impecable! Sense pressa, m'adapto a quan us vagi bé. Moltes gràcies!"
+    )
+    (dict
+      "group" "Demanar"
+      "kind" "demanar"
+      "badge" "✋ Demanar"
+      "badgeClass" "chip"
+      "title" "Ajuda amb el mòbil o un tràmit digital"
+      "text" "Hola! Algú tindria una estoneta algun dia d'aquesta setmana per donar-me un cop de mà amb una aplicació del mòbil (La Meva Salut / cita prèvia)? M'adapto a l'horari que us vagi millor. Gràcies!"
+    )
+    (dict
+      "group" "Demanar"
+      "kind" "demanar"
+      "badge" "✋ Demanar"
+      "badgeClass" "chip"
+      "title" "Un petit encàrrec o acompanyament"
+      "text" "Hola a totes! Demà al matí no puc sortir gaire de casa / tinc una visita i m'aniria genial un petit cop de mà per fer un encàrrec ràpid o anar-hi acompanyada. Si algú li va bé, m'alegreu el dia!"
+    )
+    (dict
+      "group" "Oferir"
+      "kind" "oferir"
+      "badge" "🤝 Oferir"
+      "badgeClass" "favor-badge"
+      "title" "Oferir una estona o allò que se't dona bé"
+      "text" "Hola veïnes i veïns! Aquesta setmana tinc alguna estona lliure i m'ofereixo per donar un cop de mà amb bricolatge bàsic, costura senzilla, regar plantes o dubtes del mòbil. Si a algú li fa servei, escriviu-me sense cap compromís!"
+    )
+    (dict
+      "group" "Oferir"
+      "kind" "oferir"
+      "badge" "🎁 De mà en mà"
+      "badgeClass" "favor-badge"
+      "title" "Regalar objectes que ja no fas servir"
+      "text" "Hola! Tinc a casa uns quants llibres / un joc de taula / roba infantil en molt bon estat que ja no fem servir i ens faria molta il·lusió que tinguin una segona vida. Si algú ho vol, que m'escrigui i quedem!"
+    )
+    (dict
+      "group" "Agrair"
+      "kind" "agrair"
+      "badge" "💛 Agrair (efecte contagi)"
+      "badgeClass" "chip chip--sun"
+      "title" "Agrair un favor al grup (anima la resta!)"
+      "text" "Moltes gràcies a [nom] pel cop de mà d'avui amb [favor]! Quina alegria formar part d'una xarxa tan maca i propera a Terrassa. Gràcies per fer barri!"
+    )
+  -}}
+
+  <section class="section section--brand" aria-labelledby="templates-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "Sense quedar-te en blanc"
+        "title" "6 plantilles llestes per copiar"
+        "text" "Tria la que s'assembli més al que necessites, adapta les paraules que vulguis i copia-la en un clic per enganxar-la directament a «Algú pot?»."
+        "center" true
+        "id" "templates-title"
+      ) }}
+
+      <div class="pf-templates-grid">
+        {{ range $templates }}
+          <article class="card pf-template-card" data-template-card>
+            <div class="pf-template-card__top">
+              <span class="{{ .badgeClass }}">{{ .badge }}</span>
+            </div>
+            <h3>{{ .title }}</h3>
+            <p class="pf-template-card__msg" data-template-text>{{ .text }}</p>
+            <div class="pf-template-card__actions">
+              <button
+                type="button"
+                class="button button--primary"
+                data-copy-template
+                data-template-kind="{{ .kind }}"
+              >
+                <span>📋 Copia el missatge</span>
+              </button>
+              {{ with site.Params.alguPotURL | default site.Params.whatsappURL }}
+                <a
+                  class="pf-template-card__wa"
+                  href="{{ . }}"
+                  data-community-link
+                  data-community-target="algu-pot"
+                  data-community-label="Entra al grup «Algú pot?»"
+                  data-community-source="primer-favor-plantilla"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+                  <span>Obre «Algú pot?»</span>
+                </a>
+              {{ end }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+
+      <p class="visually-hidden" aria-live="polite" data-template-copy-live></p>
+    </div>
+  </section>
+
+  <!-- Bloc 3: 3 passos visuals per entrar a «Algú pot?» -->
+  <section class="section section--tight" aria-labelledby="how-algu-pot-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "En menys d'un minut"
+        "title" "Com fer el teu primer favor en 3 passos"
+        "text" "Fàcil, gratuït i sense formularis llargs. Si ja vas entrar a la Comunitat i només veies «Avisos», el pas 1 t'hi porta directament."
+        "center" true
+        "id" "how-algu-pot-title"
+      ) }}
+
+      <div class="step-grid">
+        <article class="card step-card">
+          <span class="step-card__number" aria-hidden="true">1</span>
+          <h3>Entra directament a «Algú pot?»</h3>
+          <p>Prem el botó verd d'aquesta pàgina (acceptaràs les normes una sola vegada) i t'obrirà directament el grup de favors sense perdre't pel canal d'Avisos.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-card__number" aria-hidden="true">2</span>
+          <h3>Escriu o enganxa 2 línies</h3>
+          <p>Fes servir una plantilla de dalt o explica-ho amb les teves paraules. Si ja us coneixeu d'alguna caminada o cafè, encara sortirà més rodat!</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-card__number" aria-hidden="true">3</span>
+          <h3>Pacteu en privat i celebreu-ho</h3>
+          <p>Concreteu l'hora i el lloc per missatge privat. I si us ve de gust, compartiu després una foto o dues línies d'agraïment per animar altres veïnes!</p>
+        </article>
+      </div>
+
+      <div class="section-more section-more--row">
+        {{ with site.Params.alguPotURL | default site.Params.whatsappURL }}
+          <a
+            class="button button--whatsapp button--large"
+            href="{{ . }}"
+            data-community-link
+            data-community-target="algu-pot"
+            data-community-label="Entra al grup «Algú pot?»"
+            data-community-source="primer-favor-bottom"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+            <span>Entra ara a «Algú pot?»</span>
+          </a>
+        {{ end }}
+        <a class="button button--ghost button--large" href="{{ "/blog/passades/?mode=favor" | relURL }}">
+          <span>🤝 Ja has viscut un favor? Explica'ns-el</span>
+        </a>
+      </div>
+    </div>
+  </section>
+{{ end }}

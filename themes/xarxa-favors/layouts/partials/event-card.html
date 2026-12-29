@@ -1,6 +1,7 @@
 {{- $date := .Params.eventDate | default .Date -}}
 {{- $hasImage := .Params.image -}}
-<article class="card event-card{{ if $hasImage }} event-card--with-media{{ end }}" data-category="{{ .Params.category | default "" }}">
+{{- $isFavor := in (slice "Algú pot?" "De mà en mà") (.Params.category | default "") -}}
+<article class="card event-card{{ if $hasImage }} event-card--with-media{{ end }}{{ if $isFavor }} event-card--favor{{ end }}" data-category="{{ .Params.category | default "" }}">
   {{- with .Params.image }}
     <a class="event-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
       <img src="{{ . | relURL }}" alt="" loading="lazy">
@@ -17,6 +18,7 @@
   {{- end }}
   <div class="event-card__body">
     <div class="event-card__labels">
+      {{ if $isFavor }}<span class="favor-badge">🤝 Favor real</span>{{ end }}
       {{ with .Params.category }}<span class="chip">{{ . }}</span>{{ end }}
     </div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>

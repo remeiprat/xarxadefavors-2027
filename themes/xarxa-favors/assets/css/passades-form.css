@@ -165,6 +165,42 @@
   line-height: 1.5;
 }
 
+/* Selector ràpid Activitat vs Favor */
+.passada-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  margin: 0 0 1.1rem;
+  border-radius: var(--radius-full);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.passada-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-70);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.passada-mode-btn.is-active {
+  background: var(--brand-15);
+  border-color: var(--brand);
+  color: var(--ink);
+}
+
+.passada-field[hidden] {
+  display: none !important;
+}
+
 /* Camps del formulari */
 .passada-field {
   margin-bottom: 0.95rem;

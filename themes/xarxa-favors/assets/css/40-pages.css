@@ -1267,6 +1267,228 @@
   max-width: 68ch;
 }
 
+/* Capsa d'Idees: botons d'acció directa i modal de missatge */
+.idea-box__cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.idea-box__action {
+  min-height: 2.65rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.86rem;
+  background: rgb(254 251 249 / 0.9);
+  border-color: rgb(22 32 64 / 0.16);
+}
+
+.idea-box__action:hover {
+  background: #ffffff;
+}
+
+.idea-compose-textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.idea-compose-textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.idea-compose-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+.idea-compose-actions .button {
+  flex: 1 1 auto;
+}
+
+/* Etiqueta i destacat de favors reals */
+.favor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: var(--radius-full);
+  background: var(--sun-15);
+  border: 1px solid var(--sun);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.post-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.post-card--favor,
+.event-card--favor {
+  border-top: 4px solid var(--brand);
+}
+
+.section-more--row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* /grups/: targetes destacades del nucli de favors */
+.group-card--featured {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 4px solid var(--brand);
+  background: linear-gradient(180deg, rgb(216 242 249 / 0.35), var(--card) 35%);
+}
+
+.group-card--featured h3 {
+  margin-top: 0.2rem;
+}
+
+.group-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.group-card__example {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.48;
+}
+
+.group-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Pàgina /primer-favor/ */
+.pf-empathy {
+  padding: clamp(1.5rem, 3.5vw, 2.4rem);
+  background: linear-gradient(150deg, var(--card), var(--brand-15) 140%);
+  border: 1px solid var(--brand-40);
+}
+
+.pf-empathy__copy {
+  max-width: 66ch;
+}
+
+.pf-empathy h2 {
+  margin: 0.6rem 0 0.75rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+.pf-empathy p {
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.pf-empathy__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.pf-templates-grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.pf-template-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1.2rem, 2.4vw, 1.6rem);
+}
+
+.pf-template-card h3 {
+  margin: 0.1rem 0 0;
+  font-size: 1.14rem;
+}
+
+.pf-template-card__msg {
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pf-template-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.pf-template-card__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  text-decoration: none;
+}
+
+.pf-template-card__wa:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .idea-box__cta-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 700px) {
+  .pf-templates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1020px) {
+  .pf-templates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 900px) {
   .rss-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -327,6 +327,21 @@ html:has(.community-dialog[open]) {
   height: 1rem;
 }
 
+.community-dialog__tip {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--brand-15);
+  border: 1px solid var(--brand-40);
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.community-dialog__tip[hidden] {
+  display: none;
+}
+
 .community-dialog__full-wrap {
   margin: 1.1rem 0 0;
 }

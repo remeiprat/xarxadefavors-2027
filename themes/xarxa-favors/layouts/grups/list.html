@@ -3,9 +3,77 @@
 {{ define "main" }}
   {{ partial "page-hero.html" . }}
 
-  <section class="section section--tight" aria-labelledby="grups-title">
+  {{ with .Params.favorGroups }}
+  <section class="section section--tight" aria-labelledby="favor-groups-title">
     <div class="container">
-      {{ partial "section-heading.html" (dict "eyebrow" "Grups de WhatsApp" "title" "Tria el grup que et vingui de gust" "text" "Cada grup és un espai independent: pots entrar-hi, silenciar-lo o sortir-ne quan vulguis." "center" true "id" "grups-title") }}
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "El cor de la Xarxa"
+        "title" "Grups de favors i compartir"
+        "text" "Aquí és on demanem i oferim cops de mà quotidians i donem segona vida a objectes, sempre gratuït i sense quedar en deute."
+        "center" true
+        "id" "favor-groups-title"
+      ) }}
+      <div class="groups-grid groups-grid--featured">
+        {{ range . }}
+          <article class="card group-card group-card--featured">
+            <div class="group-card__top">
+              <span class="icon-badge">
+                {{ partial "icon.html" (dict "name" (.icon | default "heart") "class" "icon") }}
+              </span>
+              <span class="favor-badge">🤝 Nucli de favors</span>
+            </div>
+            <h3>{{ .name }}</h3>
+            <p>{{ .description }}</p>
+            {{ with .example }}
+              <blockquote class="group-card__example">{{ . }}</blockquote>
+            {{ end }}
+            <div class="group-card__actions">
+              {{ if and .directAlguPot site.Params.alguPotURL }}
+                <a
+                  class="button button--whatsapp"
+                  href="{{ site.Params.alguPotURL }}"
+                  data-community-link
+                  data-community-target="algu-pot"
+                  data-community-label="Entra al grup «Algú pot?»"
+                  data-community-source="grups"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+                  <span>Entra directament a «Algú pot?»</span>
+                </a>
+              {{ else if site.Params.whatsappURL }}
+                <a
+                  class="button button--primary"
+                  href="{{ site.Params.whatsappURL }}"
+                  data-community-link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+                  <span>Entra a la Comunitat</span>
+                </a>
+              {{ end }}
+              <a class="button button--ghost" href="{{ "/primer-favor/" | relURL }}">
+                <span>Plantilles i guia</span>
+              </a>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  <section class="section section--brand" aria-labelledby="grups-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "Fer barri i guanyar confiança"
+        "title" "Grups per posar-nos cara"
+        "text" "Les caminades, cafès i trobades serveixen per conèixer-nos en persona: quan ja ens posem cara, demanar i oferir favors surt de manera molt més natural."
+        "center" true
+        "id" "grups-title"
+      ) }}
       <div class="groups-grid">
         {{ range .Params.groups }}
           <article class="card group-card">
@@ -20,5 +88,9 @@
     </div>
   </section>
 
-  {{ partial "cta.html" (dict "title" "Vols entrar a la comunitat?" "text" "Uneix-te a la Comunitat de WhatsApp i tria els grups que t'interessin. Sempre pots començar per un sol grup i participar-hi al teu ritme.") }}
+  {{ partial "cta.html" (dict
+    "title" "T'animes a provar el teu primer favor?"
+    "text" "Pots entrar directament al grup «Algú pot?» o consultar les nostres plantilles de missatge per trencar el gel sense vergonya."
+    "extraAction" (dict "label" "Guia del primer favor" "url" "/primer-favor/" "icon" "sparkle")
+  ) }}
 {{ end }}

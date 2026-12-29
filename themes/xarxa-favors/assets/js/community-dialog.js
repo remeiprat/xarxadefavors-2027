@@ -60,6 +60,41 @@
     });
   }
 
+  // Copiar plantilles de missatge (p. ex. a /primer-favor/)
+  var copyTplBtns = document.querySelectorAll("[data-copy-template]");
+  if (copyTplBtns.length > 0) {
+    var tplLive = document.querySelector("[data-template-copy-live]");
+    copyTplBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest("[data-template-card]");
+        var textNode = card ? card.querySelector("[data-template-text]") : null;
+        var text = textNode ? (textNode.value !== undefined ? textNode.value : textNode.textContent) : (btn.getAttribute("data-copy-template") || "");
+        text = String(text || "").trim();
+        if (!text) return;
+
+        var kind = btn.getAttribute("data-template-kind") || "general";
+        trackGoatCounterEvent("copy-favor-template", "Plantilla copiada (" + kind + ")");
+
+        var label = btn.querySelector("span") || btn;
+        var origText = label.textContent;
+        function markCopied() {
+          label.textContent = "Missatge copiat ✓";
+          if (tplLive) tplLive.textContent = "Missatge copiat al porta-retalls.";
+          window.setTimeout(function () {
+            label.textContent = origText;
+          }, 2200);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            window.prompt("Copia aquest missatge:", text);
+          });
+        } else {
+          window.prompt("Copia aquest missatge:", text);
+        }
+      });
+    });
+  }
+
   var dialog = document.querySelector("[data-community-dialog]");
   if (!dialog || typeof dialog.showModal !== "function") {
     return;
@@ -68,14 +103,19 @@
   var scrollArea = dialog.querySelector("[data-community-scroll]");
   var accept = dialog.querySelector("[data-community-accept]");
   var join = dialog.querySelector("[data-community-join]");
+  var joinLabel = dialog.querySelector("[data-community-join-label]");
+  var tipEl = dialog.querySelector("[data-community-tip]");
   var close = dialog.querySelector("[data-community-close]");
   var status = dialog.querySelector("[data-community-status]");
   if (!scrollArea || !accept || !join || !close || !status) {
     return;
   }
 
-  var joinURL = join.getAttribute("href");
-  if (!joinURL) {
+  var defaultJoinURL = join.getAttribute("href");
+  var defaultJoinLabel = joinLabel ? joinLabel.textContent : "Entra a la Comunitat de WhatsApp";
+  var currentJoinURL = defaultJoinURL;
+  var currentTarget = "comunitat";
+  if (!defaultJoinURL) {
     return;
   }
 
@@ -116,7 +156,7 @@
   }
 
   function unlockJoin() {
-    join.setAttribute("href", joinURL);
+    join.setAttribute("href", currentJoinURL || defaultJoinURL);
     join.removeAttribute("aria-disabled");
     join.removeAttribute("tabindex");
   }
@@ -131,6 +171,16 @@
 
   function openDialog(trigger) {
     activeTrigger = trigger;
+    var triggerHref = trigger && trigger.getAttribute ? trigger.getAttribute("href") : "";
+    var triggerLabel = trigger && trigger.getAttribute ? trigger.getAttribute("data-community-label") : "";
+    currentTarget = (trigger && trigger.getAttribute && trigger.getAttribute("data-community-target")) || "comunitat";
+    currentJoinURL = triggerHref || defaultJoinURL;
+    if (joinLabel) {
+      joinLabel.textContent = triggerLabel || defaultJoinLabel;
+    }
+    if (tipEl) {
+      tipEl.hidden = currentTarget === "algu-pot";
+    }
     dialog.showModal();
     reset();
     accept.focus({ preventScroll: true });
@@ -144,10 +194,16 @@
     if (!trigger) {
       return;
     }
-    trackGoatCounterEvent(
-      "click-whatsapp",
-      "Clic Entra a WhatsApp (" + window.location.pathname + ")"
-    );
+    var commTarget = trigger.getAttribute("data-community-target") || "comunitat";
+    var commSource = trigger.getAttribute("data-community-source") || window.location.pathname;
+    if (commTarget === "algu-pot") {
+      trackGoatCounterEvent("click-algu-pot", "Clic directe a Algú pot? (" + commSource + ")");
+    } else {
+      trackGoatCounterEvent(
+        "click-whatsapp",
+        "Clic Entra a WhatsApp (" + window.location.pathname + ")"
+      );
+    }
     if (hasAcceptedCurrentNorms()) {
       return;
     }

@@ -65,6 +65,15 @@
             <span>{{ $box.buttonLabel | default "Descobreix una altra idea" }}</span>
           </button>
 
+          <div class="idea-box__cta-row">
+            <button class="button button--ghost idea-box__action" type="button" data-idea-action="demanar">
+              <span>✋ Demanar-ne un de semblant</span>
+            </button>
+            <button class="button button--ghost idea-box__action" type="button" data-idea-action="oferir">
+              <span>🤝 Oferir-ho al barri</span>
+            </button>
+          </div>
+
           <p class="visually-hidden" aria-live="polite" data-hero-favours-live></p>
         </div>
       </aside>
@@ -95,17 +104,21 @@
     </div>
   </section>
 
-  <!-- BLOC 2: QUÈ HEM FET ÚLTIMAMENT (activitats passades amb foto) -->
-  {{- $recentPassades := where site.RegularPages "Type" "passades" -}}
-  {{- $recentPassades = sort $recentPassades "Params.eventDate" "desc" -}}
-  {{- $recentPassades = first 3 $recentPassades -}}
+  <!-- BLOC 2: QUÈ HEM FET ÚLTIMAMENT (assegurant sempre prova social d'almenys 1 favor real) -->
+  {{- $allPassades := sort (where site.RegularPages "Type" "passades") "Params.eventDate" "desc" -}}
+  {{- $favorsOnly := where $allPassades "Params.category" "in" (slice "Algú pot?" "De mà en mà") -}}
+  {{- $recentPassades := first 3 $allPassades -}}
+  {{- $hasFavorInRecent := gt (len (where $recentPassades "Params.category" "in" (slice "Algú pot?" "De mà en mà"))) 0 -}}
+  {{- if and (not $hasFavorInRecent) (gt (len $favorsOnly) 0) -}}
+    {{- $recentPassades = (first 2 $allPassades) | append (index $favorsOnly 0) -}}
+  {{- end -}}
   {{ if $recentPassades }}
   <section class="section section--tight" aria-labelledby="recent-title">
     <div class="container">
       {{ partial "section-heading.html" (dict
         "eyebrow" "Comunitat viva"
-        "title" "Què hem fet últimament"
-        "text" "Caminades, trobades, sortides en bici i bones estones compartides entre veïnes i veïns de Terrassa."
+        "title" "Favors i trobades recents"
+        "text" "Petits cops de mà reals entre veïnes i veïns, caminades i bones estones compartides a Terrassa."
         "center" true
         "id" "recent-title"
       ) }}
@@ -114,7 +127,8 @@
         {{ range $recentPassades }}
           {{- $date := .Params.eventDate | default .Date -}}
           {{- $url := .RelPermalink -}}
-          <article class="card post-card{{ if .Params.image }} post-card--with-media{{ end }}">
+          {{- $isFavor := in (slice "Algú pot?" "De mà en mà") (.Params.category | default "") -}}
+          <article class="card post-card{{ if .Params.image }} post-card--with-media{{ end }}{{ if $isFavor }} post-card--favor{{ end }}">
             {{- with .Params.image }}
               <a class="post-card__media recent-card__media" href="{{ $url }}" tabindex="-1" aria-hidden="true">
                 <img src="{{ . | relURL }}" alt="" loading="lazy">
@@ -125,9 +139,14 @@
                 <p class="post-card__meta">
                   <time datetime="{{ partial "date.html" (dict "date" $date "format" "iso") }}">{{ partial "date.html" (dict "date" $date "format" "short") }}</time>
                 </p>
-                {{- with .Params.category }}
-                  <span class="chip post-card__cat">{{ . }}</span>
-                {{- end }}
+                <div class="post-card__badges">
+                  {{- if $isFavor }}
+                    <span class="favor-badge">🤝 Favor real</span>
+                  {{- end }}
+                  {{- with .Params.category }}
+                    <span class="chip post-card__cat">{{ . }}</span>
+                  {{- end }}
+                </div>
               </div>
               <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
               {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
@@ -146,10 +165,13 @@
         {{ end }}
       </div>
 
-      <div class="section-more">
+      <div class="section-more section-more--row">
         <a class="button button--ghost" href="{{ "/blog/passades/" | relURL }}">
           <span>Veure totes les activitats passades</span>
           {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+        </a>
+        <a class="button button--primary" href="{{ "/blog/passades/?mode=favor" | relURL }}">
+          <span>🤝 Comparteix un favor viscut</span>
         </a>
       </div>
     </div>
@@ -212,6 +234,46 @@
           <button type="submit" class="button button--primary" id="homeJoinSubmit">Apuntar-me</button>
         </div>
       </form>
+    </div>
+  </dialog>
+
+  <!-- Modal: Preparar missatge ràpid a partir de la Capsa d'Idees -->
+  <dialog id="ideaComposeDialog" class="home-join-dialog idea-compose-dialog" aria-labelledby="ideaComposeTitle">
+    <div class="home-join-dialog__panel">
+      <div class="home-join-dialog__head">
+        <h2 id="ideaComposeTitle">Prepara el teu missatge</h2>
+        <button type="button" class="community-dialog__close" data-idea-compose-close aria-label="Tancar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <p id="ideaComposeSubtitle" class="home-join-dialog__subtitle">
+        Pots adaptar-lo al teu gust, copiar-lo en un clic i enganxar-lo directament al grup de WhatsApp «Algú pot?».
+      </p>
+      <div class="home-join-field">
+        <label for="ideaComposeText">Missatge proposat (editable)</label>
+        <textarea id="ideaComposeText" class="idea-compose-textarea" rows="4"></textarea>
+      </div>
+      <div class="idea-compose-actions">
+        <button type="button" class="button button--primary" id="ideaCopyBtn">
+          <span>📋 Copia el missatge</span>
+        </button>
+        {{ with site.Params.alguPotURL | default site.Params.whatsappURL }}
+          <a
+            id="ideaGoAlguPotBtn"
+            class="button button--whatsapp"
+            href="{{ . }}"
+            data-community-link
+            data-community-target="algu-pot"
+            data-community-label="Entra al grup «Algú pot?»"
+            data-community-source="capsa-idees"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+            <span>Obre «Algú pot?» i enganxa'l</span>
+          </a>
+        {{ end }}
+      </div>
     </div>
   </dialog>
 
