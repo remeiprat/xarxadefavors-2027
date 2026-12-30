@@ -60,41 +60,6 @@
     });
   }
 
-  // Copiar plantilles de missatge (p. ex. a /primer-favor/)
-  var copyTplBtns = document.querySelectorAll("[data-copy-template]");
-  if (copyTplBtns.length > 0) {
-    var tplLive = document.querySelector("[data-template-copy-live]");
-    copyTplBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var card = btn.closest("[data-template-card]");
-        var textNode = card ? card.querySelector("[data-template-text]") : null;
-        var text = textNode ? (textNode.value !== undefined ? textNode.value : textNode.textContent) : (btn.getAttribute("data-copy-template") || "");
-        text = String(text || "").trim();
-        if (!text) return;
-
-        var kind = btn.getAttribute("data-template-kind") || "general";
-        trackGoatCounterEvent("copy-favor-template", "Plantilla copiada (" + kind + ")");
-
-        var label = btn.querySelector("span") || btn;
-        var origText = label.textContent;
-        function markCopied() {
-          label.textContent = "Missatge copiat ✓";
-          if (tplLive) tplLive.textContent = "Missatge copiat al porta-retalls.";
-          window.setTimeout(function () {
-            label.textContent = origText;
-          }, 2200);
-        }
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
-            window.prompt("Copia aquest missatge:", text);
-          });
-        } else {
-          window.prompt("Copia aquest missatge:", text);
-        }
-      });
-    });
-  }
-
   var dialog = document.querySelector("[data-community-dialog]");
   if (!dialog || typeof dialog.showModal !== "function") {
     return;

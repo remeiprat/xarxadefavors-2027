@@ -54,9 +54,6 @@
                   <span>Entra a la Comunitat</span>
                 </a>
               {{ end }}
-              <a class="button button--ghost" href="{{ "/primer-favor/" | relURL }}">
-                <span>Plantilles i guia</span>
-              </a>
             </div>
           </article>
         {{ end }}
@@ -88,9 +85,5 @@
     </div>
   </section>
 
-  {{ partial "cta.html" (dict
-    "title" "T'animes a provar el teu primer favor?"
-    "text" "Pots entrar directament al grup «Algú pot?» o consultar les nostres plantilles de missatge per trencar el gel sense vergonya."
-    "extraAction" (dict "label" "Guia del primer favor" "url" "/primer-favor/" "icon" "sparkle")
-  ) }}
+  {{ partial "cta.html" (dict "title" "Vols entrar a la comunitat?" "text" "Uneix-te a la Comunitat de WhatsApp i tria els grups que t'interessin. Sempre pots començar per un sol grup i participar-hi al teu ritme.") }}
 {{ end }}

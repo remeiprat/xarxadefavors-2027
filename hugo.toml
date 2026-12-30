@@ -38,12 +38,6 @@ disableKinds = ['taxonomy', 'term']
 
 [[menus.main]]
   parent = 'com-funciona'
-  name = 'El teu primer favor'
-  url = '/primer-favor/'
-  weight = 21
-
-[[menus.main]]
-  parent = 'com-funciona'
   name = 'Normes'
   url = '/normes/'
   weight = 22
