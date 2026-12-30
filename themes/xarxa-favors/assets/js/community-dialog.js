@@ -144,7 +144,7 @@
       joinLabel.textContent = triggerLabel || defaultJoinLabel;
     }
     if (tipEl) {
-      tipEl.hidden = currentTarget === "algu-pot" || currentTarget === "de-ma-en-ma";
+      tipEl.hidden = currentTarget === "algu-pot" || currentTarget === "de-ma-en-ma" || currentTarget === "grup-agenda";
     }
     dialog.showModal();
     reset();
@@ -163,6 +163,8 @@
     var commSource = trigger.getAttribute("data-community-source") || window.location.pathname;
     if (commTarget === "algu-pot") {
       trackGoatCounterEvent("click-algu-pot", "Clic directe a Algú pot? (" + commSource + ")");
+    } else if (commTarget === "grup-agenda") {
+      trackGoatCounterEvent("click-agenda-grup", trigger.getAttribute("data-community-label") || "Clic grup WhatsApp agenda");
     } else if (commTarget === "de-ma-en-ma") {
       trackGoatCounterEvent("click-de-ma-en-ma", "Clic directe a De mà en mà (" + commSource + ")");
     } else {

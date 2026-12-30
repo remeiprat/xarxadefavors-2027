@@ -371,14 +371,59 @@
       '&details=' + encodeURIComponent(detailsText);
   }
 
-  function buildWhatsAppUrl(act) {
-    const pageUrl = window.location.href.split('#')[0];
-    const dateText = isMultiDay(act)
-      ? formatActivityDateLabel(act)
-      : (formatDisplayDate(act.data) + (act.hora ? ((act.hora.startsWith('01:') ? ' a la ' : ' a les ') + act.hora + ' h') : ''));
-    const llocPart = act.lloc ? ', ' + act.lloc : '';
-    const text = 'Ei! Vaig a "' + act.titol + '" (' + dateText + llocPart + '). Qui s\'hi anima?\n' + pageUrl;
-    return 'https://wa.me/?text=' + encodeURIComponent(text);
+  const WHATSAPP_GROUPS = {
+    "Sortides culturals i d'oci": 'https://chat.whatsapp.com/Gx53eReESydBFkT8IdAiJ1',
+    'Quedem?': 'https://chat.whatsapp.com/Hyzwt9VMKILKqZYkbXpbqH',
+    'Jocs de taula': 'https://chat.whatsapp.com/CnC1dFWyQE7DhlPc9ZdK9h',
+    'Caminem': 'https://chat.whatsapp.com/GjXmrvNN67yEIWZsLTcS3V',
+    'Cames i rodes': 'https://chat.whatsapp.com/GPVHYwM5dpFKxc9JiJ8uUq',
+    'Xat de la Xarxa': 'https://chat.whatsapp.com/JaWdZpZP2gc3840uzsmMaj'
+  };
+
+  function normalizeGroupName(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const norm = normalizeText(s);
+    const keys = Object.keys(WHATSAPP_GROUPS);
+    for (let i = 0; i < keys.length; i++) {
+      if (normalizeText(keys[i]) === norm) return keys[i];
+    }
+    if (norm.indexOf('cultural') !== -1 || norm.indexOf('oci') !== -1) return "Sortides culturals i d'oci";
+    if (norm.indexOf('quedem') !== -1) return 'Quedem?';
+    if (norm.indexOf('joc') !== -1) return 'Jocs de taula';
+    if (norm.indexOf('cames') !== -1 || norm.indexOf('rodes') !== -1) return 'Cames i rodes';
+    if (norm.indexOf('camin') !== -1) return 'Caminem';
+    if (norm.indexOf('xat') !== -1) return 'Xat de la Xarxa';
+    return '';
+  }
+
+  function detectWhatsAppGroup(act) {
+    const titleNorm = normalizeText(act && act.titol ? act.titol : '');
+    const fullNorm = normalizeText([act && act.titol, act && act.descripcio, act && act.lloc].filter(Boolean).join(' '));
+    if (/\b(jocs de taula|joc de taula|escacs|domino|cartes|scrabble|trivial|catan|carcassonne)\b/.test(fullNorm) && !/\b(exposicio|runneada|cursa|museu)\b/.test(titleNorm)) {
+      return 'Jocs de taula';
+    }
+    if (/\b(correr|running|runneada|cursa|bici|bicicleta|ciclisme|cames i rodes|pedalar|pedalada)\b/.test(fullNorm)) {
+      return 'Cames i rodes';
+    }
+    if (/\b(caminat\w*|caminad\w*|caminar|passejad\w*|senderism\w*|excursio\w*|bany de bosc|muntanya|ruta a peu|sortida a peu|nordic walking)\b/.test(fullNorm)) {
+      return 'Caminem';
+    }
+    if (/\b(petar la xerrada|churros|xurros|cafe\b|vermut|dinar|sopar|esmorzar|berenar|brindis)\b/.test(titleNorm) && !/\b(poesia|lectura|omnium|exposicio|concert)\b/.test(titleNorm)) {
+      return 'Quedem?';
+    }
+    if (/\b(exposicio|mostra|museu|concert|coral|carillo|audicio|sardan|gala lirica|documental|cinema|audiovisual|teatre|xerrada|conferencia|club de lectura|recital|poesia|pessebre|videomapping|ball folk|portes obertes|cavalcada|adoracio|festa de cap d|trobada tecnologica|presentacio)\b/.test(fullNorm)) {
+      return "Sortides culturals i d'oci";
+    }
+    if (act && act.origen === 'Proposta Xarxa') return 'Quedem?';
+    return "Sortides culturals i d'oci";
+  }
+
+  function resolveWhatsAppGroup(act) {
+    const name = normalizeGroupName(act && act.grup_whatsapp) || detectWhatsAppGroup(act);
+    const explicitUrl = sanitizeUrl(act && act.grup_whatsapp_url);
+    const url = explicitUrl || WHATSAPP_GROUPS[name] || WHATSAPP_GROUPS["Sortides culturals i d'oci"];
+    return { name: name, url: url };
   }
 
   // Filtratge combinat (origen + participació + temàtiques + cerca + data)
@@ -567,6 +612,7 @@
             normalized.lloc,
             normalized.adreca_maps,
             normalized.origen === 'Proposta Xarxa' ? 'proposta xarxa' : 'agenda terrassa',
+            resolveWhatsAppGroup(normalized).name,
             (normalized.apuntats || []).join(' ')
           ].join(' '));
           return normalized;
@@ -677,7 +723,7 @@
       '<div class="agenda-card-actions">' +
         '<a class="agenda-action-btn" href="' + buildMapsUrl(act) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🗺️</span><span>Com arribar</span></a>' +
         '<a class="agenda-action-btn" href="' + buildGCalUrl(act) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🗓️</span><span>Calendari</span></a>' +
-        '<a class="agenda-action-btn agenda-action-btn--wa" href="' + buildWhatsAppUrl(act) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span><span>WhatsApp</span></a>' +
+        (function () { const g = resolveWhatsAppGroup(act); return '<a class="agenda-action-btn agenda-action-btn--wa" href="' + escapeHtml(g.url) + '" target="_blank" rel="noopener noreferrer" data-community-link data-community-target="grup-agenda" data-community-label="Entra al grup «' + escapeHtml(g.name) + '»" title="Obre el grup de WhatsApp: ' + escapeHtml(g.name) + '" aria-label="WhatsApp: grup ' + escapeHtml(g.name) + '"><span aria-hidden="true">💬</span><span class="agenda-wa-btn-text"><span>WhatsApp</span><small class="agenda-wa-btn-group">' + escapeHtml(g.name) + '</small></span></a>'; })() +
       '</div>' +
     '</article>';
   }

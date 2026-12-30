@@ -824,6 +824,22 @@
   background: var(--meadow-40);
 }
 
+.agenda-wa-btn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: left;
+  min-width: 0;
+}
+
+.agenda-wa-btn-group {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.85;
+  overflow-wrap: break-word;
+}
+
 /* Modals */
 .agenda-modal-backdrop {
   display: none;
