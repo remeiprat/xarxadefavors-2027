@@ -1,12 +1,27 @@
 {{- $groups := hugo.Data.faq.groups -}}
+{{- $featured := slice -}}
+{{- range $groups -}}
+  {{- range .items -}}
+    {{- if .featured -}}
+      {{- $featured = $featured | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq (len $featured) 0 -}}
+  {{- range first 2 $groups -}}
+    {{- range first 2 .items -}}
+      {{- $featured = $featured | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 <div class="faq-preview">
-  {{ range first 2 $groups }}
-    {{ range first 2 .items }}
-      <article class="card faq-preview__item">
-        <h3>{{ .question }}</h3>
-        <p>{{ .answer }}</p>
-      </article>
-    {{ end }}
+  {{ range first 4 $featured }}
+    <article class="card faq-preview__item">
+      <h3>{{ .question }}</h3>
+      <div class="faq-preview__body">
+        {{ .answer | markdownify }}
+      </div>
+    </article>
   {{ end }}
 </div>
 <div class="faq-preview__more">

@@ -1,28 +1,81 @@
 groups:
-  - title: "Sobre la filosofia i els favors"
-    icon: heart
+  - id: "web-i-whatsapp"
+    shortTitle: "Web i WhatsApp"
+    title: "Web i WhatsApp: com funcionen junts?"
+    icon: sparkle
     items:
-      - question: "Això és un banc de temps o una xarxa d'intercanvi?"
-        answer: "No. A la Xarxa de Favors de Terrassa no comptem hores, no portem registres ni fem intercanvis d'avui per tu, demà per mi. Tota l'ajuda és completament altruista i voluntària: qui ajuda ho fa perquè li ve de gust, i qui rep suport no queda en deute amb ningú."
-      - question: "I si rebo un favor, però ara mateix no tinc temps, salut o habilitats per tornar-lo?"
-        answer: "Cap problema. No hi ha cap obligació de reciprocitat. A la vida hi ha etapes en què podem cuidar i etapes en què necessitem ser cuidats. Acceptar suport amb senzillesa i un somriure ja és una gran contribució a la xarxa."
-      - question: "Hi ha alguna quota o cost per formar-ne part?"
-        answer: "Cap ni un. És una iniciativa veïnal totalment gratuïta i autogestionada sense afany de lucre. Mai ningú et demanarà diners per participar ni per cap favor que es dugui a terme."
-  - title: "Sobre WhatsApp i com participar-hi"
+      - question: "Quina diferència hi ha entre la web i la Comunitat de WhatsApp?"
+        featured: true
+        answer: |
+          Són dues cares de la mateixa moneda que es complementen:
+
+          - **La web** és el nostre aparador i punt de consulta: hi trobaràs com funciona la Xarxa, [l'agenda d'activitats](/agenda/), les [cròniques](/blog/passades/) del que fem i els enllaços per entrar als [grups](/grups/).
+          - **WhatsApp** és on passa el dia a dia: és l'espai àgil per demanar o oferir favors (*Algú pot?*), regalar objectes (*De mà en mà*), conversar i coordinar les trobades presencials.
+      - question: "Cal crear un compte o recordar contrasenyes per fer servir la web?"
+        answer: |
+          No. La web és oberta i no demana registre, usuari ni contrasenya. Només cal entrar-hi per consultar la informació, apuntar-te a una activitat amb el teu nom o omplir els formularis senzills quan vulguis proposar una activitat o enviar una crònica.
+
+          La primera vegada que cliquis un enllaç cap a WhatsApp des del web, només et demanarem que marquis breument que acceptes les [normes de convivència](/normes/) (el navegador ho recordarà i no t'ho tornarà a demanar).
+
+  - id: "activitats-i-croniques"
+    shortTitle: "Activitats i cròniques"
+    title: "Activitats i cròniques a la web"
+    icon: calendar
+    items:
+      - question: "He vist una activitat a la web que m'interessa. Com hi participo?"
+        featured: true
+        answer: |
+          1. A la targeta de l'activitat a l'[agenda](/agenda/), prem **«M'hi apunto»** i escriu el teu nom per deixar constància que hi vindràs (sense registre ni contrasenya).
+          2. Tot seguit, prem el botó **«WhatsApp»** de la mateixa activitat: t'obrirà directament el **subgrup de WhatsApp corresponent** (*Sortides culturals i d'oci*, *Caminem*, *Cames i rodes*, *Jocs de taula* o *Quedem?*) per posar-te d'acord amb la resta de persones interessades sobre el punt de trobada, l'hora exacta o qualsevol canvi d'última hora.
+      - question: "Puc proposar una activitat a l'agenda de la web?"
+        answer: |
+          I tant! Qualsevol membre pot proposar una passejada, una partida, una visita cultural o una trobada informal, sempre que sigui **100 % gratuïta i sense ànim de lucre**. Només has de prémer **«+ Proposar activitat»** a l'[agenda](/agenda/) i, un cop publicada, compartir-la al grup de WhatsApp corresponent perquè la gent s'hi animi.
+      - question: "Com puc compartir la crònica d'una activitat o d'un favor realitzat?"
+        answer: |
+          A l'apartat d'[Activitats passades](/blog/passades/) trobaràs el botó **«+ Compartir una activitat realitzada»**, on pots explicar breument com ha anat una trobada o un favor rebut/oferit i adjuntar-hi fotos si vols. Compartir aquestes experiències ajuda a encomanar la confiança i a mostrar a noves veïnes i veïns l'ambient real de la Xarxa.
+      - question: "Es publica al moment el que envio? Com es cuida la privacitat i les fotos?"
+        answer: |
+          Per mantenir un espai segur i lliure de publicitat o errors, les propostes d'activitats i les cròniques passen una revisió ràpida de la coordinació abans de sortir publicades al web.
+
+          Pel que fa a la privacitat, **mai publiquem telèfons ni dades personals** (el número de WhatsApp dels formularis només s'utilitza en privat si cal aclarir algun detall), i abans d'enviar una foto on surtin cares reconeixibles, assegura't que totes les persones que hi apareixen t'han donat permís. Pots consultar tots els detalls a la nostra [Política de privacitat](/privacitat/).
+
+  - id: "comunitat-whatsapp"
+    shortTitle: "Comunitat de WhatsApp"
+    title: "Com moure's per la Comunitat de WhatsApp"
     icon: whatsapp
     items:
-      - question: "Com funciona l'entrada? He d'omplir algun formulari?"
-        answer: "No has d'omplir cap formulari ni donar dades bancàries o privades. Només cal clicar a l'enllaç d'invitació de WhatsApp per entrar a la Comunitat oberta. Tan ràpid i senzill com això."
-      - question: "He entrat a la Comunitat de WhatsApp, però només veig el canal d'Avisos. On són els grups?"
-        answer: "Quan entres a una Comunitat de WhatsApp, has de tocar a la part superior sobre el nom de la comunitat. Allà s'obrirà el menú desplegable amb els diferents grups temàtics i podràs afegir-te només a aquells que t'interessin."
-      - question: "Em fa por que el mòbil soni tota l'estona. He d'estar a tots els grups?"
-        answer: "De cap manera. Aquest és el motiu pel qual tenim grups separats. Pots entrar a un sol grup, el que més et convingui, i silenciar les notificacions per consultar els missatges quan tinguis una estona de tranquil·litat."
-  - title: "Sobre confiança, convivència i organització"
-    icon: handshake
+      - question: "Per què no puc escriure al grup d'Avisos? On es demanen els favors?"
+        featured: true
+        answer: |
+          El canal d'*Avisos* és només de lectura perquè no s'hi perdin els comunicats importants. Per participar-hi activament, toca el nom de la Comunitat a la part superior de WhatsApp (o accedeix-hi des de la pàgina de [Grups](/grups/)) i entra als **subgrups temàtics**: per exemple, ***Algú pot?*** per a favors puntuals o ***De mà en mà*** per regalar i demanar objectes. Un cop dins d'un subgrup, ja podràs escriure amb normalitat.
+      - question: "He d'entrar a tots els grups de la Comunitat?"
+        answer: |
+          No cal! Tria només aquells que t'interessin o que encaixin amb les teves aficions. Pots entrar i sortir dels subgrups sempre que vulguis amb total llibertat.
+      - question: "Rebo massa missatges. Com puc silenciar un grup sense sortir-ne?"
+        answer: |
+          És molt fàcil: entra al grup de WhatsApp, toca el nom del grup a dalt de tot i activa l'opció **«Silenciar notificacions»** (pots triar *Sempre*). Continuaràs formant part del grup i podràs llegir-lo tranquil·lament quan et vingui de gust, però el mòbil no et sonarà.
+
+  - id: "filosofia-i-confianca"
+    shortTitle: "Filosofia i confiança"
+    title: "Filosofia, confiança i organització"
+    icon: heart
     items:
+      - question: "Si demano un favor o m'apunto a una activitat, quedo en deute amb algú? Això és un banc de temps?"
+        featured: true
+        answer: |
+          Mai. La Xarxa de Favors es basa en l'**altruisme pur**: no comptem hores, no portem registres ni fem intercanvis d'«avui per tu, demà per mi». Totes les ajudes i activitats són **100 % gratuïtes, voluntàries i sense punts ni reciprocitat**. Si necessites un cop de mà, el demanes; si un dia pots ajudar algú, t'hi ofereixes perquè et ve de gust.
+      - question: "I si rebo un favor, però ara mateix no tinc temps, salut o habilitats per tornar-lo?"
+        answer: |
+          Cap problema. No hi ha cap obligació de reciprocitat. A la vida hi ha etapes en què podem cuidar i etapes en què necessitem ser cuidats. Acceptar suport amb senzillesa i un somriure ja és una gran contribució a la xarxa.
+      - question: "Hi ha alguna quota o cost per formar-ne part?"
+        answer: |
+          Cap ni un. És una iniciativa veïnal totalment gratuïta i autogestionada sense afany de lucre. Mai ningú et demanarà diners per participar ni per cap favor o activitat que es dugui a terme.
       - question: "Em fa una mica de vergonya demanar un favor a persones que encara no conec."
-        answer: "És un sentiment molt comú al principi. T'adonaràs de seguida que el to de la comunitat és càlid, respectuós i sense judicis. Demanar ajuda és normalitzar que tots ens necessitem, i els veïns i veïnes responen amb molta il·lusió."
+        answer: |
+          És un sentiment molt comú al principi. T'adonaràs de seguida que el to de la comunitat és càlid, respectuós i sense judicis. Demanar ajuda és normalitzar que totes ens necessitem, i les veïnes i veïns responen amb molta il·lusió. Si prefereixes posar-nos cara abans, pots venir a qualsevol trobada de l'[agenda](/agenda/)!
       - question: "Com s'evita que algú s'aprofiti de la bona voluntat o trenqui el bon ambient?"
-        answer: "Comptem amb un equip de moderadors veïnals voluntaris que vetllen pel compliment de les normes de convivència. No es permet publicitat comercial, missatges polítics partidistes ni faltes de respecte; qualsevol conducta inadequada comporta l'avís o l'expulsió immediata."
+        answer: |
+          Comptem amb un equip de moderació veïnal voluntari que vetlla pel compliment de les [normes de convivència](/normes/). No es permet publicitat comercial, missatges polítics partidistes ni faltes de respecte; qualsevol conducta inadequada comporta l'avís o l'expulsió immediata.
       - question: "Qui hi ha al darrere de la Xarxa de Favors?"
-        answer: "Som un col·lectiu obert de ciutadans i ciutadanes de Terrassa que treballem amb el suport del Casal de Sant Pere com a entitat paraigües cívica, amb la il·lusió de recuperar els lligams de barri i la solidaritat de proximitat."
+        answer: |
+          Som un col·lectiu obert de ciutadans i ciutadanes de Terrassa que treballem amb el suport del Casal Cívic de Sant Pere com a entitat paraigües cívica, amb la il·lusió de recuperar els lligams a la ciutat i la solidaritat de proximitat. Pots conèixer millor la nostra història a [Qui som](/qui-som/).

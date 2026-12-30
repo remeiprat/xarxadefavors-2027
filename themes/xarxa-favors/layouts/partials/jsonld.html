@@ -15,7 +15,18 @@
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{- else -}}
   {{- $schema := dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "url" .Permalink "description" $description -}}
-  {{- if and .IsPage (eq .Type "entrades") -}}
+  {{- if eq .Type "faq" -}}
+    {{- $entities := slice -}}
+    {{- range hugo.Data.faq.groups -}}
+      {{- range .items -}}
+        {{- $plainAnswer := .answer | markdownify | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+        {{- $entities = $entities | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" $plainAnswer)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $entities) 0 -}}
+      {{- $schema = merge $schema (dict "@type" "FAQPage" "mainEntity" $entities) -}}
+    {{- end -}}
+  {{- else if and .IsPage (eq .Type "entrades") -}}
     {{- $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $organization "publisher" $organization "mainEntityOfPage" .Permalink) -}}
     {{- with $pageImage -}}{{- $schema = merge $schema (dict "image" (. | absURL)) -}}{{- end -}}
   {{- else if and .IsPage (eq .Type "passades") -}}

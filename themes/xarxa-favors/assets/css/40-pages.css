@@ -555,9 +555,51 @@
   text-align: left;
 }
 
+.faq-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.faq-jump__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.faq-jump__link .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--brand-text);
+  flex: none;
+}
+
+.faq-jump__link:hover {
+  background: var(--brand-15);
+  border-color: var(--brand-40);
+  transform: translateY(-1px);
+}
+
 .faq-groups {
   display: grid;
   gap: clamp(2rem, 4vw, 3rem);
+}
+
+.faq-group {
+  scroll-margin-top: 5.5rem;
 }
 
 .faq-group h2 {
@@ -590,6 +632,7 @@
   font-weight: 700;
   line-height: 1.35;
   list-style: none;
+  cursor: pointer;
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -625,6 +668,42 @@
   margin-top: 0;
 }
 
+.faq-item__body > :last-child,
+.faq-preview__body > :last-child {
+  margin-bottom: 0;
+}
+
+.faq-item__body p,
+.faq-preview__body p {
+  margin: 0 0 0.75rem;
+}
+
+.faq-item__body ul,
+.faq-item__body ol,
+.faq-preview__body ul,
+.faq-preview__body ol {
+  margin: 0.45rem 0 0.75rem;
+  padding-left: 1.3rem;
+}
+
+.faq-item__body li + li,
+.faq-preview__body li + li {
+  margin-top: 0.4rem;
+}
+
+.faq-item__body strong,
+.faq-preview__body strong {
+  color: var(--ink);
+}
+
+.faq-item__body a,
+.faq-preview__body a {
+  color: var(--brand-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .faq-preview {
   display: grid;
   gap: 1rem;
@@ -639,9 +718,13 @@
   font-size: 1.1rem;
 }
 
+.faq-preview__body {
+  max-width: 68ch;
+  color: var(--ink-70);
+}
+
 .faq-preview__item p {
   max-width: 68ch;
-  margin-bottom: 0;
   color: var(--ink-70);
 }
 

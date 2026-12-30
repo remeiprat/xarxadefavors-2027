@@ -5,8 +5,21 @@
 
   <section class="section section--tight">
     <div class="container">
+      {{- $groups := hugo.Data.faq.groups -}}
+      {{- if gt (len $groups) 1 }}
+      <nav class="faq-jump" aria-label="Blocs de preguntes freqüents">
+        {{ range $groups }}
+          {{- $gid := .id | default (.title | urlize) -}}
+          <a class="faq-jump__link" href="#{{ $gid }}">
+            {{ partial "icon.html" (dict "name" (.icon | default "heart") "class" "icon") }}
+            <span>{{ .shortTitle | default .title }}</span>
+          </a>
+        {{ end }}
+      </nav>
+      {{- end }}
+
       <div class="faq-groups">
-        {{ range hugo.Data.faq.groups }}
+        {{ range $groups }}
           {{ partial "faq-group.html" (dict "group" .) }}
         {{ end }}
       </div>

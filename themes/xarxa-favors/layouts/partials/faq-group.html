@@ -1,16 +1,17 @@
-<section class="faq-group">
-  <h2>
+{{- $gid := .group.id | default (.group.title | urlize) -}}
+<section class="faq-group" id="{{ $gid }}" aria-labelledby="heading-{{ $gid }}">
+  <h2 id="heading-{{ $gid }}">
     <span class="icon-badge">
       {{ partial "icon.html" (dict "name" (.group.icon | default "heart") "class" "icon") }}
     </span>
-    {{ .group.title }}
+    <span>{{ .group.title }}</span>
   </h2>
   <div class="faq-list">
     {{ range .group.items }}
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary>{{ .question }}</summary>
         <div class="faq-item__body">
-          <p>{{ .answer }}</p>
+          {{ .answer | markdownify }}
         </div>
       </details>
     {{ end }}
