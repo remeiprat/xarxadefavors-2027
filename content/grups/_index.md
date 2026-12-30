@@ -1,9 +1,9 @@
 ---
 title: "Grups de la comunitat"
 lastmod: 2026-12-29
-description: "Coneix els grups de la Xarxa de Favors de Terrassa: «Algú pot?» per a favors directes, «De mà en mà» per regalar objectes i sis grups temàtics per fer barri."
+description: "Coneix els grups de la Xarxa de Favors de Terrassa: «Algú pot?» per a favors directes, «De mà en mà» per regalar objectes i sis grups temàtics per fer ciutat."
 eyebrow: "Comunitat"
-intro: "A la Xarxa ens organitzem en grups temàtics de WhatsApp. Comença pels grups de favors o apunta't als grups de trobades per posar-nos cara i fer barri al teu ritme."
+intro: "A la Xarxa ens organitzem en grups temàtics de WhatsApp. Comença pels grups de favors o apunta't als grups de trobades per posar-nos cara i fer ciutat al teu ritme."
 favorGroups:
   - name: "Algú pot?"
     icon: "heart"

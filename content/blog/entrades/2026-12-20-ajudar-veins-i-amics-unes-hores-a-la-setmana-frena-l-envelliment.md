@@ -19,7 +19,7 @@ Una recerca longitudinal de 20 anys liderada per la Universitat de Texas a Austi
 
 ## Què té a veure amb la Xarxa?
 
-Aquesta recerca confirma el cor del nostre projecte: no calen grans estructures ni horaris rígids per notar-ne els beneficis. Els petits favors informals del barri —ajudar amb un moble, resoldre un dubte amb el mòbil o sortir a caminar plegats— mantenen la ment activa i reforcen la salut de tota la comunitat.
+Aquesta recerca confirma el cor del nostre projecte: no calen grans estructures ni horaris rígids per notar-ne els beneficis. Els petits favors informals a la ciutat —ajudar amb un moble, resoldre un dubte amb el mòbil o sortir a caminar plegats— mantenen la ment activa i reforcen la salut de tota la comunitat.
 
 ## Fitxa científica i fonts
 

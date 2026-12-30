@@ -1,9 +1,9 @@
 ---
 title: "Xarxa de Favors de Terrassa"
-description: "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer barri a Terrassa."
+description: "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer comunitat a Terrassa."
 eyebrow: "Comunitat veïnal a Terrassa"
 heroTitle: "La teva comunitat, més a prop que mai"
-heroText: "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer barri. Sense diners, sense intercanvis i sense quedar en deute amb ningú."
+heroText: "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer ciutat. Sense diners, sense intercanvis i sense quedar en deute amb ningú."
 heroPrimaryLabel: "Entra a WhatsApp"
 heroSecondaryLabel: "Coneix qui som"
 heroSecondaryURL: "/qui-som/"
@@ -28,9 +28,9 @@ steps:
   - title: "Entra a la comunitat"
     text: "Uneix-te a la Comunitat de WhatsApp i tria els grups que t'interessin. Sense formularis ni permanència."
   - title: "Demana o ofereix un cop de mà"
-    text: "Explica què necessites o què pots oferir amb tranquil·litat. Algú del barri et respondrà."
+    text: "Explica què necessites o què pots oferir amb tranquil·litat. Algú de la ciutat et respondrà."
   - title: "Acorda els detalls i agraeix-ho"
-    text: "Pacteu l'hora i la manera que us vagi bé. No hi ha deutes: només ganes de fer barri."
+    text: "Pacteu l'hora i la manera que us vagi bé. No hi ha deutes: només ganes de fer ciutat."
 favourExamples:
   - icon: walk
     title: "Acompanyar una veïna a una visita mèdica."

@@ -1,7 +1,7 @@
 {
   "name": "Xarxa de Favors de Terrassa",
   "short_name": "Xarxa Favors",
-  "description": "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer barri a Terrassa.",
+  "description": "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer comunitat a Terrassa.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FCF7EF",

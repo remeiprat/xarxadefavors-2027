@@ -1,7 +1,7 @@
 ---
 title: "Qui som"
 eyebrow: "Comunitat i arrels a Terrassa"
-intro: "Som veïnes i veïns de Terrassa que ens donem un cop de mà lliurement per teixir amistat i fer barri, carrer a carrer."
+intro: "Som veïnes i veïns de Terrassa que ens donem un cop de mà lliurement per teixir amistat i fer ciutat, carrer a carrer."
 description: "Coneix l'origen, els cinc valors i la manera de funcionar de la Xarxa de Favors de Terrassa, una iniciativa veïnal gratuïta i altruista."
 type: qui-som
 aliases:
@@ -16,7 +16,7 @@ values:
     text: "Demanar ajuda no és una debilitat. És una manera honesta de reconèixer que tots ens necessitem en algun moment de la vida."
   - icon: sparkle
     title: "Gaudi i creativitat"
-    text: "La xarxa també és un espai per riure, compartir aficions, aprendre coses noves i inventar maneres de fer barri."
+    text: "La xarxa també és un espai per riure, compartir aficions, aprendre coses noves i inventar maneres de fer ciutat."
   - icon: users
     title: "Inclusió i comunitat"
     text: "Hi cap tothom qui vulgui sumar amb respecte: totes les edats, totes les realitats i tots els ritmes de participació."
@@ -33,7 +33,7 @@ La Xarxa va néixer de la necessitat humana de tornar a mirar-nos als ulls i con
 
 ### Un taller per riure i créixer plegades
 
-Tot va començar en un taller de risoteràpia i creixement personal al Casal Cívic de Sant Pere. Un grup de dones amb ganes de compartir, riure plegades i ajudar-se en el dia a dia va descobrir que la força del barri ja hi era: només calia posar-la en contacte.
+Tot va començar en un taller de risoteràpia i creixement personal al Casal Cívic de Sant Pere. Un grup de dones amb ganes de compartir, riure plegades i ajudar-se en el dia a dia va descobrir que la força de la comunitat ja hi era: només calia posar-la en contacte.
 
 ### El record de «Cadena de favors»
 

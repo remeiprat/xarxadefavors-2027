@@ -21,7 +21,7 @@ Investigadors de la Mailman School of Public Health de la Universitat de Colúmb
 
 ## Què té a veure amb la Xarxa?
 
-Sentir-se útil i tenir gent a prop amb qui compartir una estona marca la diferència a qualsevol edat, i especialment quan passem més hores sols. A la Xarxa de Favors tothom pot participar al seu ritme, sense compromisos feixucs, trobant companyia als grups i descobrint noves maneres de sumar al barri.
+Sentir-se útil i tenir gent a prop amb qui compartir una estona marca la diferència a qualsevol edat, i especialment quan passem més hores sols. A la Xarxa de Favors tothom pot participar al seu ritme, sense compromisos feixucs, trobant companyia als grups i descobrint noves maneres de sumar a la ciutat.
 
 ## Fitxa científica i fonts
 

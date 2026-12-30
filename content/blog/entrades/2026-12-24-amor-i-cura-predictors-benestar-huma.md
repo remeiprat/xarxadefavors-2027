@@ -19,7 +19,7 @@ L'estudi, basat en dades del Global Flourishing Study amb més de 200.000 partic
 
 ## Què té a veure amb la Xarxa?
 
-Cada cop que algú ofereix regar les plantes d'una veïna, comparteix una estona de conversa o prepara una passejada pel parc, no només fa un bé a qui ho rep: també guanya sentit, connexió i benestar propi. A la Xarxa ho veiem cada setmana en les petites trobades i gestos quotidians que fan barri.
+Cada cop que algú ofereix regar les plantes d'una veïna, comparteix una estona de conversa o prepara una passejada pel parc, no només fa un bé a qui ho rep: també guanya sentit, connexió i benestar propi. A la Xarxa ho veiem cada setmana en les petites trobades i gestos quotidians que fan ciutat.
 
 ## Fitxa científica i fonts
 
