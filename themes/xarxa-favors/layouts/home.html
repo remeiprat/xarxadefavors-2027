@@ -207,6 +207,28 @@
     </div>
   </section>
 
+  <!-- BLOC COMPACTE: COL·LABORA EN L'ORGANITZACIÓ -->
+  <section class="section section--tight" aria-labelledby="home-colabora-title">
+    <div class="container">
+      <div class="card home-colabora">
+        <div class="home-colabora__copy">
+          <span class="eyebrow">
+            {{ partial "icon.html" (dict "name" "handshake" "class" "icon") }}
+            <span>Organització voluntària</span>
+          </span>
+          <h2 id="home-colabora-title">Vols ajudar a fer funcionar la Xarxa?</h2>
+          <p>La Xarxa la sostenim entre totes, sense diners ni compromisos rígids. Hi ha tasques concretes —en línia o presencials— per a tots els ritmes.</p>
+        </div>
+        <div class="home-colabora__action">
+          <a class="button button--primary" href="{{ "/colabora/" | relURL }}">
+            <span>Descobreix com col·laborar</span>
+            {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   {{ partial "cta.html" (dict "title" .Params.ctaTitle "text" .Params.ctaText) }}
 
   <!-- Modal lleuger: Apuntar-se a una trobada des de la portada -->

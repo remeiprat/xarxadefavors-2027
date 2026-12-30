@@ -28,7 +28,7 @@
           </details>
         {{- else -}}
           {{- $active := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
-          <a class="site-nav__link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          <a class="site-nav__link{{ if .Params.highlight }} site-nav__link--highlight{{ end }}{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{- end -}}
       {{ end }}
     </nav>
@@ -74,7 +74,7 @@
             </details>
           {{- else -}}
             {{- $active := or (eq $current .URL) (and (ne .URL "/") (hasPrefix $current .URL)) -}}
-            <a class="mobile-menu__link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            <a class="mobile-menu__link{{ if .Params.highlight }} mobile-menu__link--highlight{{ end }}{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
           {{- end -}}
         {{ end }}
         {{ with site.Params.whatsappURL }}

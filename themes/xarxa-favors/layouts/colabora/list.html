@@ -1,0 +1,285 @@
+{{ define "title" }}{{ .Params.seoTitle | default .Title }} · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{- $data := hugo.Data.colabora -}}
+
+  <!-- BLOC 1: CAPÇALERA -->
+  <header class="page-hero colabora-hero">
+    <div class="container">
+      {{ with .Params.eyebrow }}
+        <span class="eyebrow">
+          {{ partial "icon.html" (dict "name" "handshake" "class" "icon") }}
+          <span>{{ . }}</span>
+        </span>
+      {{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.intro }}
+        <p class="page-hero__lead">{{ . }}</p>
+      {{ end }}
+
+      {{ with .Params.heroImage }}
+        <figure class="colabora-hero__figure">
+          <img src="{{ . | relURL }}" alt="{{ $.Params.heroImageAlt | default "Activitat de la Xarxa de Favors de Terrassa" }}" loading="eager">
+        </figure>
+      {{ end }}
+
+      <p class="colabora-hero__note">
+        Busques demanar o oferir un favor puntual? Ves als <a href="{{ "/grups/" | relURL }}">grups de la Xarxa</a>.
+      </p>
+    </div>
+  </header>
+
+  <!-- BLOC 2: TASQUES D'ORGANITZACIÓ OBERTES -->
+  <section class="section section--tight" id="tasques-organitzacio" aria-labelledby="tasques-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "Tasques obertes"
+        "title" "Com pots donar un cop de mà"
+        "text" "Tria una tasca concreta segons el temps i les ganes que tinguis. Cap d'elles requereix experiència prèvia."
+        "id" "tasques-title"
+      ) }}
+
+      <div class="colabora-task-grid">
+        {{ range $data.tasks }}
+          <article class="card colabora-task-card">
+            <div class="colabora-task-card__head">
+              <span class="icon-badge{{ if eq .format "Presencial" }} icon-badge--sun{{ else }} icon-badge--meadow{{ end }}">
+                {{ partial "icon.html" (dict "name" (.icon | default "handshake") "class" "icon") }}
+              </span>
+              <div class="colabora-task-card__chips">
+                <span class="chip{{ if eq .format "Presencial" }} chip--sun{{ else }} chip--meadow{{ end }}">{{ .format }}</span>
+                <span class="chip">{{ .dedication }}</span>
+              </div>
+            </div>
+
+            <h3>{{ .title }}</h3>
+            <p class="colabora-task-card__desc">{{ .description }}</p>
+
+            <div class="colabora-task-card__foot">
+              <button
+                type="button"
+                class="button button--primary colabora-task-card__btn"
+                data-colabora-select="{{ .title }}"
+              >
+                <span>M'interessa</span>
+                {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+              </button>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC 3: CRIDES PUNTUALS (CONDICIONAL: NO ES RENDERITZA SI ESTÀ BUIDA) -->
+  {{- with $data.urgentCalls -}}
+    {{- if gt (len .) 0 -}}
+      <section class="section section--sun" id="crides-puntuals" aria-labelledby="crides-title">
+        <div class="container">
+          {{ partial "section-heading.html" (dict
+            "eyebrow" "Crides puntuals"
+            "title" "Necessitats concretes amb data"
+            "text" "Ajudes puntuals que ens anirien molt bé en els propers dies."
+            "id" "crides-title"
+          ) }}
+
+          <div class="colabora-urgent-list">
+            {{ range . }}
+              <article class="card colabora-urgent-card">
+                <div class="colabora-urgent-card__body">
+                  {{ with .deadline }}
+                    <span class="chip chip--sun">Per al {{ . }}</span>
+                  {{ end }}
+                  <h3>{{ .title }}</h3>
+                  {{ with .details }}<p>{{ . }}</p>{{ end }}
+                </div>
+                <button
+                  type="button"
+                  class="button button--secondary"
+                  data-colabora-select="{{ .taskRef | default .title }}"
+                  data-colabora-custom-msg="M'interessa ajudar en aquesta crida puntual: {{ .title }}{{ with .deadline }} (per al {{ . }}){{ end }}"
+                >
+                  <span>M'hi ofereixo</span>
+                </button>
+              </article>
+            {{ end }}
+          </div>
+        </div>
+      </section>
+    {{- end -}}
+  {{- end -}}
+
+  <!-- BLOC 4: COM FUNCIONA COL·LABORAR-HI (3 PASSOS CURTS AMB ICONES) -->
+  <section class="section section--brand" aria-labelledby="colabora-steps-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "Sense compromís rígid"
+        "title" "Com funciona col·laborar-hi"
+        "text" "Tres passes senzilles per començar quan t'animi i al teu ritme."
+        "center" true
+        "id" "colabora-steps-title"
+      ) }}
+
+      <div class="step-grid">
+        {{ range $index, $step := $data.steps }}
+          <article class="card step-card colabora-step-card">
+            <div class="colabora-step-card__top">
+              <span class="step-card__number">{{ add $index 1 }}</span>
+              <span class="icon-badge">
+                {{ partial "icon.html" (dict "name" ($step.icon | default "check") "class" "icon") }}
+              </span>
+            </div>
+            <h3>{{ $step.title }}</h3>
+            <p>{{ $step.text }}</p>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC 5: VALORS I NORMES (JUST ABANS DEL FORMULARI) -->
+  <section class="section section--tight" aria-labelledby="colabora-values-title">
+    <div class="container">
+      <div class="card colabora-values-box">
+        <div class="colabora-values-box__head">
+          <span class="icon-badge icon-badge--meadow">
+            {{ partial "icon.html" (dict "name" "shield" "class" "icon") }}
+          </span>
+          <div>
+            <h2 id="colabora-values-title">Els nostres valors i normes</h2>
+            <p class="colabora-values-box__lead">Abans d'escriure'ns, recorda els dos principis que sostenen tota la Xarxa:</p>
+          </div>
+        </div>
+
+        <ul class="colabora-values-list">
+          {{ range $data.values }}
+            <li>
+              {{ partial "icon.html" (dict "name" "check" "class" "icon") }}
+              <span>{{ . }}</span>
+            </li>
+          {{ end }}
+        </ul>
+
+        <div class="colabora-values-links">
+          <a class="button button--ghost" href="{{ "/qui-som/#valors-title" | relURL }}">
+            <span>Llegeix els nostres valors</span>
+            {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+          </a>
+          <a class="button button--ghost" href="{{ "/normes/" | relURL }}">
+            <span>Consulta les normes</span>
+            {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC 6: FORMULARI «VULL AJUDAR A ORGANITZAR» -->
+  <section class="section section--meadow" id="formulari-colabora" aria-labelledby="colabora-form-title">
+    <div class="container">
+      <div class="card colabora-form-card">
+        <div class="colabora-form-card__head">
+          <span class="eyebrow">Sense compromís</span>
+          <h2 id="colabora-form-title">Vull ajudar a organitzar</h2>
+          <p>Explica'ns en què t'agradaria donar un cop de mà i ens posarem en contacte amb tu en pocs dies.</p>
+        </div>
+
+        <form
+          id="colaboraForm"
+          class="colabora-form"
+          data-endpoint="{{ site.Params.passadesSubmitURL }}"
+          novalidate
+        >
+          <!-- Camp anti-spam ocult -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="colabWebsite">No omplis aquest camp</label>
+            <input type="text" id="colabWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="colabora-form__row">
+            <div class="colabora-field">
+              <label for="colabNom">Nom <span class="colabora-req" aria-hidden="true">*</span></label>
+              <input type="text" id="colabNom" name="nom" required maxlength="80" autocomplete="name" placeholder="Com et dius?">
+            </div>
+
+            <div class="colabora-field">
+              <label for="colabContacte">Correu electrònic o telèfon (WhatsApp) <span class="colabora-req" aria-hidden="true">*</span></label>
+              <input type="text" id="colabContacte" name="contacte" required maxlength="120" autocomplete="email" placeholder="Ex: nom@correu.cat o 612 345 678">
+            </div>
+          </div>
+
+          <div class="colabora-form__row">
+            <div class="colabora-field">
+              <label for="colabTasca">Tasca o àmbit d'interès</label>
+              <select id="colabTasca" name="tasca">
+                {{ range $data.tasks }}
+                  <option value="{{ .title }}">{{ .title }}</option>
+                {{ end }}
+                <option value="Altres / Proposta pròpia">Altres / Proposta pròpia</option>
+              </select>
+            </div>
+
+            <div class="colabora-field">
+              <label for="colabDisponibilitat">Disponibilitat aproximada</label>
+              <input type="text" id="colabDisponibilitat" name="disponibilitat" maxlength="100" placeholder="Ex: 1 hora a la setmana o puntual">
+            </div>
+          </div>
+
+          <div class="colabora-field">
+            <label for="colabMissatge">Missatge lliure</label>
+            <textarea id="colabMissatge" name="missatge" rows="4" maxlength="2000" placeholder="Explica'ns breument què t'agradaria fer o qualsevol dubte que tinguis..."></textarea>
+          </div>
+
+          <label class="colabora-consent" for="colabPrivacitat">
+            <input type="checkbox" id="colabPrivacitat" name="privacitat" required>
+            <span>
+              Accepto que les meves dades s'utilitzin únicament per posar-vos en contacte amb mi sobre aquesta col·laboració, d'acord amb la
+              <a href="{{ "/privacitat/" | relURL }}" target="_blank" rel="noopener noreferrer">Política de privacitat</a>.
+              <span class="colabora-req" aria-hidden="true">*</span>
+            </span>
+          </label>
+
+          <div id="colaboraError" class="colabora-status colabora-status--error" role="alert" hidden></div>
+          <div id="colaboraSuccess" class="colabora-status colabora-status--success" role="status" aria-live="polite" hidden>
+            <strong>Gràcies! Et contestarem en pocs dies.</strong>
+            <p>Hem rebut el teu missatge correctament. Si vols, mentre esperes pots fer una ullada a les properes trobades de l'<a href="{{ "/agenda/" | relURL }}">agenda</a>.</p>
+          </div>
+
+          <div class="colabora-form__actions">
+            <button type="submit" id="colabSubmitBtn" class="button button--primary button--large">
+              <span>Enviar proposta de col·laboració</span>
+              {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon") }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC 7: PREGUNTES FREQÜENTS -->
+  <section class="section section--tight" aria-labelledby="colabora-faq-title">
+    <div class="container">
+      {{ partial "section-heading.html" (dict
+        "eyebrow" "Dubtes ràpids"
+        "title" "Preguntes freqüents sobre col·laborar-hi"
+        "id" "colabora-faq-title"
+      ) }}
+
+      <div class="faq-list">
+        {{ range $data.faqs }}
+          <details class="faq-item" name="colabora-faq">
+            <summary>{{ .question }}</summary>
+            <div class="faq-item__body">
+              <p>{{ .answer }}</p>
+            </div>
+          </details>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{- with resources.Get "js/colabora-form.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+{{ end }}

@@ -69,3 +69,10 @@ disableKinds = ['taxonomy', 'term']
   name = 'Agenda'
   url = '/agenda/'
   weight = 50
+
+[[menus.main]]
+  name = 'Col·labora'
+  url = '/colabora/'
+  weight = 60
+  [menus.main.params]
+    highlight = true

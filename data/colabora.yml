@@ -1,0 +1,80 @@
+# Dades de la pàgina /colabora/ — Xarxa de Favors de Terrassa
+# Pots editar, afegir o treure tasques aquí sense tocar HTML.
+
+tasks:
+  - id: "dinamitzar-whatsapp"
+    title: "Dinamitzar un grup de WhatsApp"
+    description: "Donar la benvinguda a les persones noves, recordar com funciona el grup i ajudar a mantenir un ambient càlid i respectuós."
+    dedication: "Una estona a la setmana"
+    format: "En línia"
+    icon: "whatsapp"
+
+  - id: "revisar-propostes"
+    title: "Revisar propostes d'activitats i cròniques"
+    description: "Llegir les propostes que arriben a l'agenda i les cròniques d'activitats passades abans de publicar-les al web."
+    dedication: "1 h/setmana"
+    format: "En línia"
+    icon: "check"
+
+  - id: "fotos-croniques"
+    title: "Fer fotos i escriure cròniques d'activitats"
+    description: "Recollir alguna foto (sempre amb permís) i un resum breu de les trobades perquè el blog reflecteixi l'ambient de la Xarxa."
+    dedication: "Puntual"
+    format: "Presencial"
+    icon: "book"
+
+  - id: "web-xarxes"
+    title: "Ajudar amb la web i les xarxes socials"
+    description: "Donar un cop de mà amb petites millores del web, revisió de textos o difusió digital de les activitats."
+    dedication: "Segons disponibilitat"
+    format: "En línia"
+    icon: "sparkle"
+
+  - id: "difondre-ciutat"
+    title: "Difondre la Xarxa a la ciutat o a la teva entitat"
+    description: "Explicar el projecte boca-orella, portar cartells a equipaments o posar-nos en contacte amb entitats i casals de Terrassa."
+    dedication: "Puntual"
+    format: "Presencial"
+    icon: "users"
+
+  - id: "organitzar-activitat"
+    title: "Organitzar una activitat gratuïta per a l'agenda"
+    description: "Proposar i acompanyar una passejada, una partida de jocs de taula, una visita cultural o una trobada oberta."
+    dedication: "Puntual"
+    format: "Presencial"
+    icon: "calendar"
+
+# Crides puntuals amb data límit.
+# Si la llista és buida ([]), aquest apartat NO apareix a la web.
+# Exemple per activar-ne una:
+# urgentCalls:
+#   - title: "Busquem 2 persones per fer fotos a la trobada de primavera"
+#     deadline: "15 de maig"
+#     details: "Només cal venir una estona amb el mòbil i compartir 3 o 4 fotos amb permís."
+#     taskRef: "Fer fotos i escriure cròniques d'activitats"
+urgentCalls: []
+
+steps:
+  - icon: "check"
+    title: "Tries una tasca"
+    text: "Escull una de les tasques obertes o explica'ns lliurement com t'agradaria donar un cop de mà."
+  - icon: "mail"
+    title: "En parlem"
+    text: "Et contestem en pocs dies per explicar-te com funciona tot i resoldre dubtes, sense cap compromís."
+  - icon: "heart"
+    title: "Al teu ritme"
+    text: "Comences quan et vagi bé i hi dediques el temps que puguis, amb total flexibilitat."
+
+values:
+  - "Sense diners, sense deute i sense intercanvi: tot el que fem és 100 % voluntari i altruista."
+  - "Respecte, compromís realista i avisar amb naturalitat si en algun moment no pots continuar."
+
+faqs:
+  - question: "He de pagar alguna cosa o fer-me soci/a?"
+    answer: "No. La Xarxa de Favors funciona sense diners, sense quotes i sense fer-se soci de res. Tota la col·laboració és voluntària i gratuïta."
+  - question: "Quant de temps m'hi he de comprometre?"
+    answer: "El que tu vulguis. Pots començar provant una tasca puntual, adaptar la dedicació a cada moment i deixar-ho o pausar-ho sempre que ho necessitis."
+  - question: "Necessito experiència prèvia?"
+    answer: "No cal cap experiència prèvia. T'expliquem com funciona cada tasca i t'acompanyem al principi perquè t'hi sentis còmoda des del primer dia."
+  - question: "Puc proposar una altra manera d'ajudar?"
+    answer: "I tant! Tria l'opció «Altres / Proposta pròpia» al formulari, explica'ns la teva idea i en parlem."
