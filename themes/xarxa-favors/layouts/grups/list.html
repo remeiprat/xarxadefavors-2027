@@ -42,6 +42,20 @@
                   {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
                   <span>Entra directament a «Algú pot?»</span>
                 </a>
+              {{ else if and .directDeMaEnMa site.Params.deMaEnMaURL }}
+                <a
+                  class="button button--whatsapp"
+                  href="{{ site.Params.deMaEnMaURL }}"
+                  data-community-link
+                  data-community-target="de-ma-en-ma"
+                  data-community-label="Entra al grup «De mà en mà»"
+                  data-community-source="grups"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
+                  <span>Entra directament a «De mà en mà»</span>
+                </a>
               {{ else if site.Params.whatsappURL }}
                 <a
                   class="button button--primary"

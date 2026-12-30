@@ -12,6 +12,7 @@ favorGroups:
     example: "«Hola veïnes! Algú em podria deixar un trepant demà a la tarda o donar-me un cop de mà per penjar un quadre? Moltes gràcies!»"
   - name: "De mà en mà"
     icon: "handshake"
+    directDeMaEnMa: true
     description: "Un espai per regalar objectes que ja no fem servir i demanar allò que ens cal, donant una segona vida a les coses entre veïnes."
     example: "«Regalo una caixa de contes infantils en molt bon estat i unes cadires plegables. Qui les vulgui, que m'escrigui!»"
 groups:

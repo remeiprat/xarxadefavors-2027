@@ -24,7 +24,7 @@
       {{- $box := .Params.ideaBox -}}
       {{- $favours := slice -}}
       {{- range .Params.favourExamples -}}
-        {{- $favours = $favours | append (dict "icon" .icon "title" .title) -}}
+        {{- $favours = $favours | append (dict "icon" .icon "title" .title "group" (.group | default "algu-pot")) -}}
       {{- end -}}
       {{- $firstIdea := index $favours 0 -}}
       <aside
@@ -141,7 +141,7 @@
                 </p>
                 <div class="post-card__badges">
                   {{- if $isFavor }}
-                    <span class="favor-badge">🤝 Favor real</span>
+                    <span class="favor-badge">🤝 Favor genuí</span>
                   {{- end }}
                   {{- with .Params.category }}
                     <span class="chip post-card__cat">{{ . }}</span>
@@ -238,7 +238,13 @@
   </dialog>
 
   <!-- Modal: Preparar missatge ràpid a partir de la Capsa d'Idees -->
-  <dialog id="ideaComposeDialog" class="home-join-dialog idea-compose-dialog" aria-labelledby="ideaComposeTitle">
+  <dialog
+    id="ideaComposeDialog"
+    class="home-join-dialog idea-compose-dialog"
+    aria-labelledby="ideaComposeTitle"
+    data-algu-pot-url="{{ site.Params.alguPotURL | default site.Params.whatsappURL }}"
+    data-de-ma-en-ma-url="{{ site.Params.deMaEnMaURL | default site.Params.whatsappURL }}"
+  >
     <div class="home-join-dialog__panel">
       <div class="home-join-dialog__head">
         <h2 id="ideaComposeTitle">Prepara el teu missatge</h2>
@@ -270,7 +276,7 @@
             rel="noopener noreferrer"
           >
             {{ partial "icon.html" (dict "name" "whatsapp" "class" "icon") }}
-            <span>Obre «Algú pot?» i enganxa'l</span>
+            <span data-idea-wa-label>Obre «Algú pot?» i enganxa'l</span>
           </a>
         {{ end }}
       </div>

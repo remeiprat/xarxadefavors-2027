@@ -13,6 +13,7 @@ disableKinds = ['taxonomy', 'term']
   description = "Una xarxa veïnal gratuïta i oberta per donar-nos un cop de mà, compartir estones i fer barri a Terrassa."
   whatsappURL = 'https://chat.whatsapp.com/GekxmhnIVbIJYywhRTPf0N'
   alguPotURL = 'https://chat.whatsapp.com/Ji6kHXCslZoJNGE81eXq5P'
+  deMaEnMaURL = 'https://chat.whatsapp.com/CHUWmckNoPo3a2f8PmKtw9'
   email = 'xarxadefavors@gmail.com'
   ogImage = '/brand/og-image.jpg'
   passadesSubmitURL = 'https://script.google.com/macros/s/AKfycbzYwM7k4N41cUhOAmR_gcoZ30pnV3Qe392W7Ij8_x5j7RGUzALX3jFv9kmdbQlBUxaW9A/exec'

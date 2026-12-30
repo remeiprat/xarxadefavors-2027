@@ -144,7 +144,7 @@
       joinLabel.textContent = triggerLabel || defaultJoinLabel;
     }
     if (tipEl) {
-      tipEl.hidden = currentTarget === "algu-pot";
+      tipEl.hidden = currentTarget === "algu-pot" || currentTarget === "de-ma-en-ma";
     }
     dialog.showModal();
     reset();
@@ -163,6 +163,8 @@
     var commSource = trigger.getAttribute("data-community-source") || window.location.pathname;
     if (commTarget === "algu-pot") {
       trackGoatCounterEvent("click-algu-pot", "Clic directe a Algú pot? (" + commSource + ")");
+    } else if (commTarget === "de-ma-en-ma") {
+      trackGoatCounterEvent("click-de-ma-en-ma", "Clic directe a De mà en mà (" + commSource + ")");
     } else {
       trackGoatCounterEvent(
         "click-whatsapp",

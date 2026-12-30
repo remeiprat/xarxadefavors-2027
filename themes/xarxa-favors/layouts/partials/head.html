@@ -4,8 +4,10 @@
 <meta name="description" content="{{ $description }}">
 <meta name="theme-color" content="#FCF7EF">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="icon" href="{{ "brand/favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ "brand/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
+<link rel="icon" href="{{ "brand/favicon.svg?v=2" | relURL }}" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ "brand/icon-192.png" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "brand/apple-touch-icon.png?v=2" | relURL }}">
 <link rel="preload" href="{{ "fonts/google-sans-500.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/quattrocento-sans-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 

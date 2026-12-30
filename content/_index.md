@@ -53,18 +53,25 @@ favourExamples:
   - icon: sparkle
     title: "Un cop de mà per alliberar espai del mòbil i posar ordre a les fotos."
   - icon: handshake
+    group: "de-ma-en-ma"
     title: "Un trepant, una escala de mà o una eina puntual per a una tarda."
   - icon: walk
+    group: "de-ma-en-ma"
     title: "Una maleta gran, uns bastons de caminar o unes cadires plegables per a un cap de setmana."
   - icon: book
+    group: "de-ma-en-ma"
     title: "Donar llibres de lectura, novel·les o contes infantils que ja no es fan servir."
   - icon: dice
+    group: "de-ma-en-ma"
     title: "Oferir jocs de taula complets per a una segona vida en una altra llar."
   - icon: heart
+    group: "de-ma-en-ma"
     title: "Regalar roba de nadó o infantil en bon estat que s'ha quedat petita."
   - icon: handshake
+    group: "de-ma-en-ma"
     title: "Donar mobles auxiliars petits, cadires o prestatgeries que ja no s'utilitzen."
   - icon: leaf
+    group: "de-ma-en-ma"
     title: "Un esqueix d'una planta del balcó o un excedent de l'hort."
   - icon: leaf
     title: "Compartir consells i orientació per començar un petit hort urbà al balcó o terrassa."

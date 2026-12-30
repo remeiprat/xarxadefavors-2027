@@ -12,9 +12,11 @@
   var live = root.querySelector("[data-hero-favours-live]");
   var composeDialog = document.getElementById("ideaComposeDialog");
   var composeTitle = document.getElementById("ideaComposeTitle");
+  var composeSubtitle = document.getElementById("ideaComposeSubtitle");
   var composeText = document.getElementById("ideaComposeText");
   var copyBtn = document.getElementById("ideaCopyBtn");
   var goAlguPotBtn = document.getElementById("ideaGoAlguPotBtn");
+  var goWaLabel = goAlguPotBtn ? goAlguPotBtn.querySelector("[data-idea-wa-label]") : null;
   var toastEl = document.getElementById("homeToast");
   var favours;
 
@@ -95,8 +97,14 @@
     return s.charAt(0).toLowerCase() + s.slice(1);
   }
 
-  function buildMessage(kind, rawIdea) {
+  function buildMessage(kind, rawIdea, groupKey) {
     var idea = cleanIdeaForSentence(rawIdea);
+    if (groupKey === "de-ma-en-ma") {
+      if (kind === "oferir") {
+        return "Hola veïnes i veïns! Tinc això per regalar o deixar a qui li faci servei: " + idea + ". Si algú ho vol o ho necessita, escriviu-me i ens posem d'acord!";
+      }
+      return "Hola veïnes i veïns! Algú tindria o em podria deixar això: " + idea + "? Sense pressa, m'adapto a quan us vagi bé. Moltes gràcies!";
+    }
     if (kind === "oferir") {
       return "Hola veïnes i veïns! M'ofereixo per si a algú li aniria bé això: " + idea + ". Si us fa servei, escriviu-me i ens posem d'acord quan ens vagi bé!";
     }
@@ -107,11 +115,13 @@
     trackEvent("click-capsa-idees", "Capsa d'Idees: nova idea");
   }
 
+  var currentFavour = null;
   function render(idx, announceChange) {
     var favour = favours[idx];
     if (!favour) {
       return;
     }
+    currentFavour = favour;
     textEl.textContent = favour.title;
     if (announceChange && live) {
       live.textContent = "Nova idea de favor: " + favour.title;
@@ -151,20 +161,45 @@
 
   // Llançador d'acció (Demanar / Oferir) a partir de la idea actual
   var currentActionKind = "demanar";
+  var currentGroupKey = "algu-pot";
   if (actionButtons.length > 0 && composeDialog && composeText) {
+    var alguPotUrl = composeDialog.getAttribute("data-algu-pot-url") || "";
+    var deMaEnMaUrl = composeDialog.getAttribute("data-de-ma-en-ma-url") || alguPotUrl;
+
     actionButtons.forEach(function (actBtn) {
       actBtn.addEventListener("click", function () {
         var kind = actBtn.getAttribute("data-idea-action") || "demanar";
         currentActionKind = kind;
+        currentGroupKey = (currentFavour && currentFavour.group === "de-ma-en-ma") ? "de-ma-en-ma" : "algu-pot";
+        var isDeMa = currentGroupKey === "de-ma-en-ma";
+        var groupLabel = isDeMa ? "«De mà en mà»" : "«Algú pot?»";
         var currentText = textEl.textContent || "";
-        trackEvent("idea-box-action", "Capsa d'Idees: " + kind);
+        trackEvent("idea-box-action", "Capsa d'Idees: " + kind + " (" + currentGroupKey + ")");
 
         if (composeTitle) {
-          composeTitle.textContent = kind === "oferir"
-            ? "Ofereix aquest favor a «Algú pot?»"
-            : "Demana aquest favor a «Algú pot?»";
+          if (isDeMa) {
+            composeTitle.textContent = kind === "oferir"
+              ? "Ofereix-ho al grup " + groupLabel
+              : "Demana-ho al grup " + groupLabel;
+          } else {
+            composeTitle.textContent = kind === "oferir"
+              ? "Ofereix aquest favor a " + groupLabel
+              : "Demana aquest favor a " + groupLabel;
+          }
         }
-        composeText.value = buildMessage(kind, currentText);
+        if (composeSubtitle) {
+          composeSubtitle.textContent = "Pots adaptar-lo al teu gust, copiar-lo en un clic i enganxar-lo directament al grup de WhatsApp " + groupLabel + ".";
+        }
+        if (goAlguPotBtn) {
+          goAlguPotBtn.setAttribute("href", isDeMa ? deMaEnMaUrl : alguPotUrl);
+          goAlguPotBtn.setAttribute("data-community-target", currentGroupKey);
+          goAlguPotBtn.setAttribute("data-community-label", "Entra al grup " + groupLabel);
+          if (goWaLabel) {
+            goWaLabel.textContent = "Obre " + groupLabel + " i enganxa'l";
+          }
+        }
+
+        composeText.value = buildMessage(kind, currentText, currentGroupKey);
         if (typeof composeDialog.showModal === "function") {
           composeDialog.showModal();
         } else {
@@ -187,12 +222,13 @@
       copyBtn.addEventListener("click", function () {
         var txt = (composeText.value || "").trim();
         if (!txt) return;
-        trackEvent("copy-favor-template", "Plantilla copiada (capsa-" + currentActionKind + ")");
+        trackEvent("copy-favor-template", "Plantilla copiada (capsa-" + currentActionKind + "-" + currentGroupKey + ")");
+        var groupLabel = currentGroupKey === "de-ma-en-ma" ? "«De mà en mà»" : "«Algú pot?»";
         var span = copyBtn.querySelector("span") || copyBtn;
         var orig = span.textContent;
         function done() {
           span.textContent = "Missatge copiat ✓";
-          showToast("Missatge copiat! Ara el pots enganxar a «Algú pot?»");
+          showToast("Missatge copiat! Ara el pots enganxar a " + groupLabel);
           window.setTimeout(function () { span.textContent = orig; }, 2200);
         }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
