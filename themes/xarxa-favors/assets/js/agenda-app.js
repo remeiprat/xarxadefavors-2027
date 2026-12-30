@@ -191,6 +191,107 @@
     return d.toLocaleDateString('ca-ES', { weekday: 'short', day: 'numeric', month: 'short' });
   }
 
+  function formatShortDayMonth(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) return iso || '';
+    return d.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' });
+  }
+
+  function isMultiDay(act) {
+    return Boolean(act && act.data_fi && act.data && act.data_fi > act.data);
+  }
+
+  function formatActivityDateLabel(act) {
+    const horaPart = act.hora ? ' · ' + act.hora + ' h' : '';
+    if (!isMultiDay(act)) {
+      return formatDisplayDate(act.data) + horaPart;
+    }
+    const todayISO = toISO(new Date());
+    if (act.data <= todayISO) {
+      return 'En curs fins al ' + formatShortDayMonth(act.data_fi) + horaPart;
+    }
+    return 'Del ' + formatShortDayMonth(act.data) + ' al ' + formatShortDayMonth(act.data_fi) + horaPart;
+  }
+
+  function daysBetweenISO(isoA, isoB) {
+    const a = new Date(isoA + 'T00:00:00');
+    const b = new Date(isoB + 'T00:00:00');
+    return Math.round((b.getTime() - a.getTime()) / (24 * 60 * 60 * 1000));
+  }
+
+  function groupMultiDayActivities(list) {
+    const byKey = {};
+    const keyOrder = [];
+    list.forEach(function (act) {
+      const k = normalizeText(act.titol) + '|' + normalizeText(act.lloc) + '|' + normalizeText(act.origen);
+      if (!byKey[k]) {
+        byKey[k] = [];
+        keyOrder.push(k);
+      }
+      byKey[k].push(act);
+    });
+
+    const merged = [];
+    keyOrder.forEach(function (k) {
+      const items = byKey[k].slice().sort(function (a, b) { return a.data.localeCompare(b.data); });
+      const clusters = [];
+      items.forEach(function (it) {
+        if (clusters.length === 0) {
+          clusters.push([it]);
+          return;
+        }
+        const cur = clusters[clusters.length - 1];
+        const prev = cur[cur.length - 1];
+        const prevEnd = prev.data_fi || prev.data;
+        const gap = daysBetweenISO(prevEnd, it.data);
+        const isOpenRun = !it.hora || /exposici|pessebre|mostra/i.test(it.titol || '');
+        if (gap <= 5 || (isOpenRun && gap <= 14)) {
+          cur.push(it);
+        } else {
+          clusters.push([it]);
+        }
+      });
+
+      clusters.forEach(function (cl) {
+        if (cl.length === 1) {
+          merged.push(cl[0]);
+          return;
+        }
+        const rep = cl.find(function (x) { return x.apuntats && x.apuntats.length > 0; }) || cl[0];
+        let minD = cl[0].data;
+        let maxD = cl[0].data_fi || cl[0].data;
+        let bestDesc = rep.descripcio || '';
+        let bestHora = rep.hora || '';
+        const seen = {};
+        const apuntats = [];
+        cl.forEach(function (x) {
+          if (x.data < minD) minD = x.data;
+          const xEnd = x.data_fi || x.data;
+          if (xEnd > maxD) maxD = xEnd;
+          if ((x.descripcio || '').length > bestDesc.length) bestDesc = x.descripcio;
+          if (!bestHora && x.hora) bestHora = x.hora;
+          (x.apuntats || []).forEach(function (nom) {
+            const nk = normalizeName(nom);
+            if (nk && !seen[nk]) {
+              seen[nk] = true;
+              apuntats.push(nom);
+            }
+          });
+        });
+        merged.push(Object.assign({}, rep, {
+          data: minD,
+          data_fi: maxD > minD ? maxD : '',
+          hora: bestHora,
+          descripcio: bestDesc,
+          apuntats: apuntats
+        }));
+      });
+    });
+
+    return merged;
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -256,7 +357,9 @@
       ctzParam = '&ctz=Europe/Madrid';
     } else {
       const startDay = new Date(y, m - 1, d);
-      const nextDay = new Date(y, m - 1, d + 1);
+      let endIso = isMultiDay(act) ? act.data_fi : isoDate;
+      const eParts = endIso.split('-').map(Number);
+      const nextDay = new Date(eParts[0], eParts[1] - 1, eParts[2] + 1);
       datesParam = formatGCalDate(startDay) + '/' + formatGCalDate(nextDay);
     }
 
@@ -270,11 +373,11 @@
 
   function buildWhatsAppUrl(act) {
     const pageUrl = window.location.href.split('#')[0];
-    const horaPart = act.hora
-      ? (act.hora.startsWith('01:') ? ' a la ' : ' a les ') + act.hora + ' h'
-      : '';
+    const dateText = isMultiDay(act)
+      ? formatActivityDateLabel(act)
+      : (formatDisplayDate(act.data) + (act.hora ? ((act.hora.startsWith('01:') ? ' a la ' : ' a les ') + act.hora + ' h') : ''));
     const llocPart = act.lloc ? ', ' + act.lloc : '';
-    const text = 'Ei! Vaig a "' + act.titol + '" (' + formatDisplayDate(act.data) + horaPart + llocPart + '). Qui s\'hi anima?\n' + pageUrl;
+    const text = 'Ei! Vaig a "' + act.titol + '" (' + dateText + llocPart + '). Qui s\'hi anima?\n' + pageUrl;
     return 'https://wa.me/?text=' + encodeURIComponent(text);
   }
 
@@ -297,8 +400,12 @@
     const userName = getSavedName();
 
     return allActivities.filter(function (act) {
-      if (!opts.ignoreDate && selectedDate && act.data !== selectedDate) {
-        return false;
+      if (!opts.ignoreDate && selectedDate) {
+        if (isMultiDay(act)) {
+          if (selectedDate < act.data || selectedDate > act.data_fi) return false;
+        } else if (act.data !== selectedDate) {
+          return false;
+        }
       }
 
       if (!opts.ignoreOrigin) {
@@ -432,18 +539,27 @@
       if (!data.ok) throw new Error(data.error || 'Error carregant dades');
 
       const todayISO = toISO(new Date());
-      allActivities = (data.activitats || [])
+      const normalizedList = (data.activitats || [])
         .map(function (a) {
           const apuntats = Array.isArray(a.apuntats)
             ? a.apuntats.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
             : [];
-          const normalized = Object.assign({}, a, {
-            data: normalizeISO(a.data),
+          const dIni = normalizeISO(a.data);
+          const dFiRaw = normalizeISO(a.data_fi);
+          const dFi = (dFiRaw && dIni && dFiRaw > dIni) ? dFiRaw : '';
+          return Object.assign({}, a, {
+            data: dIni,
+            data_fi: dFi,
             hora: normalizeHora(a.hora),
             hora_fi: extractEndHora(a.hora),
             enllac_font: sanitizeUrl(a.enllac_font),
             apuntats: apuntats
           });
+        })
+        .filter(function (a) { return a.data && (a.data_fi || a.data) >= todayISO; });
+
+      allActivities = groupMultiDayActivities(normalizedList)
+        .map(function (normalized) {
           normalized._themes = detectThemes(normalized);
           normalized._searchBlob = normalizeText([
             normalized.titol,
@@ -451,11 +567,10 @@
             normalized.lloc,
             normalized.adreca_maps,
             normalized.origen === 'Proposta Xarxa' ? 'proposta xarxa' : 'agenda terrassa',
-            apuntats.join(' ')
+            (normalized.apuntats || []).join(' ')
           ].join(' '));
           return normalized;
         })
-        .filter(function (a) { return a.data && a.data >= todayISO; })
         .sort(function (a, b) {
           const dCmp = a.data.localeCompare(b.data);
           if (dCmp !== 0) return dCmp;
@@ -496,7 +611,8 @@
 
     for (let day = 1; day <= daysInMonth; day++) {
       const iso = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      const dayActs = filteredForCal.filter(function (a) { return a.data === iso; });
+      // Els puntets del calendari només marquen actes de dia concret (evita omplir tots els dies amb exposicions)
+      const dayActs = filteredForCal.filter(function (a) { return !isMultiDay(a) && a.data === iso; });
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -542,7 +658,7 @@
 
     return '<article class="card agenda-card ' + (isXarxa ? 'is-xarxa' : '') + '">' +
       '<div class="agenda-card-top">' +
-        '<span class="agenda-date-badge">📅 ' + formatDisplayDate(act.data) + (act.hora ? ' · ' + escapeHtml(act.hora) + ' h' : '') + '</span>' +
+        '<span class="agenda-date-badge">📅 ' + escapeHtml(formatActivityDateLabel(act)) + '</span>' +
         (isXarxa
           ? '<span class="agenda-xarxa-badge">🤝 Quedem amb la Xarxa</span>'
           : '<span class="agenda-city-badge">Activitat gratuïta a la ciutat</span>') +
@@ -571,8 +687,16 @@
     limitDate.setDate(limitDate.getDate() + 7);
     const limitISO = toISO(limitDate);
 
-    const thisWeek = list.filter(function (a) { return a.data <= limitISO; });
-    const later = list.filter(function (a) { return a.data > limitISO; });
+    const singleDay = list.filter(function (a) { return !isMultiDay(a); });
+    const multiDay = list.filter(function (a) { return isMultiDay(a); })
+      .sort(function (a, b) {
+        const endCmp = (a.data_fi || a.data).localeCompare(b.data_fi || b.data);
+        if (endCmp !== 0) return endCmp;
+        return (a.titol || '').localeCompare(b.titol || '', 'ca');
+      });
+
+    const thisWeek = singleDay.filter(function (a) { return a.data <= limitISO; });
+    const later = singleDay.filter(function (a) { return a.data > limitISO; });
 
     let html = '';
     if (thisWeek.length > 0) {
@@ -582,6 +706,10 @@
     if (later.length > 0) {
       html += '<h2 class="agenda-section-title">Pròximament</h2>';
       html += later.map(cardBuilder).join('');
+    }
+    if (multiDay.length > 0) {
+      html += '<h2 class="agenda-section-title agenda-section-title--multiday">🗓️ En curs / diversos dies (' + multiDay.length + ')</h2>';
+      html += multiDay.map(cardBuilder).join('');
     }
     return html;
   }
@@ -625,8 +753,17 @@
 
     let html = '';
     if (selectedDate) {
+      const combined = xarxaList.concat(cityList);
+      const daySingle = combined.filter(function (a) { return !isMultiDay(a); });
+      const dayMulti = combined.filter(function (a) { return isMultiDay(a); });
       html += '<h2 class="agenda-section-title">Activitats del ' + formatDisplayDate(selectedDate) + '</h2>';
-      html += xarxaList.concat(cityList).map(buildCardHtml).join('');
+      if (daySingle.length > 0) {
+        html += daySingle.map(buildCardHtml).join('');
+      }
+      if (dayMulti.length > 0) {
+        html += '<h2 class="agenda-section-title agenda-section-title--multiday">🗓️ També en curs aquest dia (' + dayMulti.length + ')</h2>';
+        html += dayMulti.map(buildCardHtml).join('');
+      }
     } else if (xarxaList.length > 0 && cityList.length > 0) {
       html += '<h2 class="agenda-section-title agenda-section-title--xarxa">🤝 Quedem amb la Xarxa (' + xarxaList.length + ')</h2>';
       html += xarxaList.map(buildCardHtml).join('');

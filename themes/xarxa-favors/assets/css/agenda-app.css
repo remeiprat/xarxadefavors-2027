@@ -545,6 +545,15 @@
   border-top: 1px solid var(--line);
 }
 
+.agenda-section-title--multiday {
+  margin-top: 2rem;
+  background: var(--sun-15);
+  color: var(--ink);
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--orange);
+}
+
 /* Targetes d'activitat */
 .agenda-card {
   padding: clamp(1.15rem, 2.4vw, 1.5rem);

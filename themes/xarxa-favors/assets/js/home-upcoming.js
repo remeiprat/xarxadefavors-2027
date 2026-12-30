@@ -56,6 +56,23 @@
     return d.toLocaleDateString('ca-ES', { weekday: 'short', day: 'numeric', month: 'short' });
   }
 
+  function formatShortDayMonth(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' });
+  }
+
+  function formatCardDate(act) {
+    var horaPart = act.hora ? ' · ' + act.hora + ' h' : '';
+    if (act.data_fi && act.data_fi > act.data) {
+      var todayISO = toISO(new Date());
+      if (act.data <= todayISO) return 'Fins al ' + formatShortDayMonth(act.data_fi) + horaPart;
+      return 'Del ' + formatShortDayMonth(act.data) + ' al ' + formatShortDayMonth(act.data_fi) + horaPart;
+    }
+    return formatDisplayDate(act.data) + horaPart;
+  }
+
   function normalizeName(str) {
     return String(str || '')
       .trim()
@@ -97,7 +114,8 @@
       chosen.push(withPeople[i]);
     }
     if (chosen.length === 0) {
-      return activities.slice(0, 3);
+      var singleDay = activities.filter(function (a) { return !(a.data_fi && a.data_fi > a.data); });
+      return (singleDay.length > 0 ? singleDay : activities).slice(0, 3);
     }
     return chosen;
   }
@@ -126,7 +144,7 @@
         '<article class="card upcoming-card' + (isXarxa ? ' upcoming-card--xarxa' : '') + '">' +
           '<div class="upcoming-card__top">' +
             badgeHtml +
-            '<span class="upcoming-card__date">' + escapeHtml(formatDisplayDate(act.data)) + (act.hora ? ' · ' + escapeHtml(act.hora) + ' h' : '') + '</span>' +
+            '<span class="upcoming-card__date">' + escapeHtml(formatCardDate(act)) + '</span>' +
           '</div>' +
           '<h3 class="upcoming-card__title">' + escapeHtml(act.titol) + '</h3>' +
           (act.lloc ? '<p class="upcoming-card__place">📍 ' + escapeHtml(act.lloc) + '</p>' : '') +
@@ -152,13 +170,17 @@
           var apuntats = Array.isArray(a.apuntats)
             ? a.apuntats.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
             : [];
+          var dIni = normalizeISO(a.data);
+          var dFiRaw = normalizeISO(a.data_fi);
+          var dFi = (dFiRaw && dIni && dFiRaw > dIni) ? dFiRaw : '';
           return Object.assign({}, a, {
-            data: normalizeISO(a.data),
+            data: dIni,
+            data_fi: dFi,
             hora: normalizeHora(a.hora),
             apuntats: apuntats
           });
         })
-        .filter(function (a) { return a.data && a.data >= todayISO; })
+        .filter(function (a) { return a.data && (a.data_fi || a.data) >= todayISO; })
         .sort(function (a, b) {
           var dCmp = a.data.localeCompare(b.data);
           if (dCmp !== 0) return dCmp;
