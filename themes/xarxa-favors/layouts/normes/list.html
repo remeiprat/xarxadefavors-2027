@@ -15,7 +15,7 @@
       <div class="prose">
         {{ range $norms.sections }}
           <h2>{{ .title }}</h2>
-          <p>{{ .text }}</p>
+          <p>{{ .text | markdownify }}</p>
         {{ end }}
       </div>
     </div>
@@ -32,7 +32,7 @@
           <p>{{ .intro }}</p>
           <ul>
             {{ range .items }}
-              <li>{{ . }}</li>
+              <li>{{ . | markdownify }}</li>
             {{ end }}
           </ul>
         </div>

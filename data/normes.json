@@ -2,71 +2,83 @@
   "version": "1.0",
   "title": "Normes de convivència i codi ètic",
   "eyebrow": "Condicions d'ús de la comunitat",
-  "intro": "La Xarxa de Favors és un espai veïnal altruista. En participar a la comunitat de WhatsApp, acceptes aquestes normes per cuidar el bon ambient entre totes.",
+  "intro": "La Xarxa de Favors de Terrassa és un espai veïnal i altruista. En participar-hi —tant a la Comunitat de WhatsApp com a l'agenda web, les cròniques i les trobades presencials— acceptes respectar aquestes normes per cuidar un ambient segur, respectuós i de suport mutu entre totes.",
   "summaryIntro": "Abans d'entrar a la Comunitat de WhatsApp, recorda aquestes 5 idees clau:",
   "summaryItems": [
     {
       "label": "100 % gratuït i sense diners",
-      "text": "tots els favors són voluntaris; mai no es paga ni es cobra res."
+      "text": "tots els favors són voluntaris i en primera persona; mai es paga, es cobra ni es reven res."
     },
     {
       "label": "Sense deutes ni obligacions",
       "text": "qui rep ajuda no l'ha de tornar; cadascú participa al seu ritme."
     },
     {
-      "label": "Respecte i bon ambient",
-      "text": "ens tractem amb cura; si hi ha cap desacord, en parlem en privat."
+      "label": "Respecte i bon ús dels grups",
+      "text": "ens tractem amb cura, escrivim al subgrup adequat i resolem qualsevol desacord en privat."
     },
     {
-      "label": "Privacitat cuidada",
-      "text": "no difonguis adreces, telèfons ni fotos d'altres persones sense permís."
+      "label": "Privacitat, fotos i missatges privats",
+      "text": "no difonguis dades ni fotos sense permís i no escriguis per privat sense un acord vinculat a un favor o activitat."
     },
     {
-      "label": "Sense publicitat ni política",
-      "text": "no es permeten vendes, serveis professionals, spam ni propaganda partidista."
+      "label": "Sense publicitat, política, religió ni pseudociències",
+      "text": "no es permeten vendes, serveis professionals, spam, proselitisme ni teràpies sense evidència científica."
     }
   ],
   "sections": [
     {
       "title": "1. Ajuda 100 % gratuïta, voluntària i sense ànim de lucre",
-      "text": "Tots els favors són gratuïts i voluntaris. Ningú no ha de pagar ni rebre cap compensació econòmica per ajudar. No es permet cap activitat comercial dins la comunitat."
+      "text": "Tots els favors i activitats s'ofereixen de manera gratuïta i voluntària. Mai no es pot demanar, oferir ni acceptar cap compensació econòmica, i no s'hi permet cap activitat comercial ni amb ànim de lucre."
     },
     {
       "title": "2. Sense deute ni obligació de retorn",
-      "text": "Qui rep un favor no queda en deute amb ningú. Demanar ajuda és un dret digne, i rebre-la amb un somriure ja és una contribució a la xarxa."
+      "text": "Rebre un cop de mà no genera cap obligació ni deute moral de tornar-lo. Demanar ajuda quan la necessites és un acte digne, i agrair-la ja és una gran contribució a la Xarxa."
     },
     {
-      "title": "3. Cooperació veïnal, no serveis professionals",
-      "text": "La Xarxa és per a petits favors quotidians i suport de proximitat. No substitueix serveis professionals de fontaneria, electricitat, reformes, gestoria, atenció sanitària o cures continuades."
+      "title": "3. Favors en primera persona i entre majors d'edat — no serveis professionals",
+      "text": "La comunitat és per a persones **majors d'edat (+18)** i per a petits favors quotidians demanats o oferts **en primera persona** (no per fer d'intermediari d'entitats o tercers). En cap cas substitueix serveis professionals com llauneria, electricitat, reformes, gestoria, assistència sanitària, cures continuades o cura de menors sense presència de les persones responsables."
     },
     {
-      "title": "4. Protecció de la salut i rigor",
-      "text": "Si un favor implica risc per a la salut o la seguretat, cal valorar-lo amb prudència i derivar-lo a un professional quan calgui. No es poden oferir tractaments, diagnòstics ni cures que requereixin titulació."
+      "title": "4. Objectes regalats («De mà en mà») i préstecs responsables",
+      "text": "Els objectes que es regalen al grup *De mà en mà* són per a ús personal i mai no es poden agafar per revendre'ls. Si deixes o demanes en préstec una eina, un llibre o un joc, pacteu abans quan i com es tornarà i cuideu-lo com si fos vostre."
     },
     {
-      "title": "5. Respecte i gestió privada de discrepàncies",
-      "text": "Tracta les persones amb respecte, paciència i sense judicis. Si sorgeix un problema, parla'n en privat amb la persona implicada o amb l'equip de moderació. No alimentis discussions públiques ni faltis al respecte."
+      "title": "5. Protecció de la salut, seguretat i rigor",
+      "text": "Si un favor pot comportar algun risc per a la salut o la seguretat, cal actuar amb prudència i derivar-lo als serveis professionals corresponents. No es poden oferir ni recomanar diagnòstics, tractaments, cures que requereixin titulació ni teràpies sense evidència científica comprovada."
     },
     {
-      "title": "6. Privacitat i ús responsable dels contactes",
-      "text": "Comparteix només la informació necessària. No publiquis adreces, telèfons, dades de salut o converses privades sense permís. Els contactes que et facin arribar altres persones són per a aquell favor concret, no per a altres usos."
+      "title": "6. Bon ús dels subgrups i respecte pels horaris de descans",
+      "text": "Publica cada missatge al subgrup corresponent (*Algú pot?* per a favors, *De mà en mà* per a objectes, *Quedem?* per a trobades, *Xat de la Xarxa* per conversar, etc.). Evita enviar missatges a altes hores de la nit (de matinada), cadenes o continguts repetitius que saturin els xats."
     },
     {
-      "title": "Moderació i conseqüències",
-      "text": "L'equip de moderació veïnal vetlla pel compliment d'aquestes normes. Davant d'una conducta inadequada, pot fer un avís o expulsar la persona de la comunitat. L'objectiu no és castigar, sinó protegir un espai segur i amable per a tothom."
+      "title": "7. Respecte i resolució privada de desacords",
+      "text": "Tracta tothom amb respecte, empatia i paciència. Si sorgeix qualsevol diferència o malentès, parla'n en privat amb la persona implicada o contacta amb l'equip de moderació. Evita discussions públiques als grups."
+    },
+    {
+      "title": "8. Privacitat, dret d'imatge i missatges privats",
+      "text": "Comparteix només la informació personal estrictament necessària. No publiquis adreces, telèfons, dades de salut, converses privades ni **fotografies o vídeos d'altres persones** sense el seu consentiment exprés. Les dades facilitades per a un favor només es poden fer servir per a aquella finalitat: queda prohibit escriure per missatge privat a altres membres sense un motiu vinculat a un favor o activitat acordada."
+    },
+    {
+      "title": "9. Moderació i gestió de la comunitat",
+      "text": "L'equip de moderació veïnal vetlla pel compliment d'aquestes normes. Davant de qualsevol incompliment o conducta inadequada, pot fer un advertiment o excloure la persona de la comunitat. L'únic objectiu d'aquestes mesures és protegir un espai segur i de confiança per a tothom."
     }
   ],
   "notAllowed": {
     "title": "Què NO acceptem",
-    "intro": "Per cuidar la comunitat, no es permeten aquestes conductes:",
+    "intro": "Per protegir l'esperit de la Xarxa, estan estrictament prohibides les conductes següents:",
     "items": [
-      "Publicitat comercial, vendes o promoció de serveis professionals.",
-      "Missatges polítics partidistes o propaganda electoral.",
-      "Faltes de respecte, insults, amenaces o discriminació.",
-      "Sol·licituds de diners, préstecs o qualsevol transacció econòmica.",
-      "Atenció sanitària o cures professionals continuades.",
-      "Difondre dades privades d'altres persones sense permís.",
-      "Missatges repetitius, spam o cadenes."
+      "**Publicitat comercial, vendes o promoció** de serveis professionals, comerços o negocis, tant si són propis com de tercers.",
+      "**Agafar objectes gratuïts de «De mà en mà» per revendre'ls.**",
+      "**Peticions o préstecs de diners** i qualsevol altra transacció econòmica.",
+      "**Missatges de contingut polític, partidista o propaganda electoral.**",
+      "**Proselitisme, debats o tractament de temes religiosos.**",
+      "**Informació, continguts o recomanacions sobre pseudociències** o teràpies sense evidència científica comprovada.",
+      "**Sol·licitud o oferta d'atenció sanitària, cures professionals continuades** o cura de menors sense presència dels seus responsables.",
+      "**Insults, faltes de respecte, amenaces, assetjament o qualsevol mena de discriminació.**",
+      "**Difusió de dades personals, converses privades, fotos o vídeos** d'altres persones sense el seu consentiment explícit.",
+      "**Contactar per missatge privat sense acord previ** per vendre, fer captació, insistir o molestar altres membres.",
+      "**Missatges repetitius, correu no desitjat (*spam*) o cadenes de missatges.**"
     ]
   },
   "contact": "Si tens qualsevol dubte sobre aquestes normes, escriu-nos abans de publicar res."
